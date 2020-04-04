@@ -64,20 +64,20 @@ From [IfStatement](./if-statement):
 
 And from [VariableStatement](./variable-statement):
 
-<pre>    <i>OptionalDeclarationList</i>
+<pre>    <i>OptionalDeclarationList</i>:
         <i>OptionalDeclaration</i>
         <i>OptionalDeclarationList</i> , <i>OptionalDeclaration</i>
 
-    <i>OptionalDeclaration</i>
+    <i>OptionalDeclaration</i>:
         <i>Assignable</i>
         <i>VariableTypeExpression</i> <i>Name</i>
 
-    <i>VariableTypeExpression</i>
+    <i>VariableTypeExpression</i>:
         val
         var
         <i>TypeExpression</i>
 
-    <i>Assignable</i>
+    <i>Assignable</i>:
         <i>Name</i>
         <i>TernaryExpression</i> . <i>Name</i>
         <i>TernaryExpression</i> <i>ArrayIndexes</i></pre>
