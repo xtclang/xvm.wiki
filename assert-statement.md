@@ -2,7 +2,7 @@ The AssertStatement is used to test a condition, and to raise an exception if th
 
     assert v != Null;
 
-The condition is optional; omitting the condition is the same as using the constant `False` as the condition. That means that the following simple statement will “_always assert_”:
+The condition is optional; omitting the condition is the same as using the constant `False` as the condition. That means that the following simple statement will always assert:
 
     assert;
 
@@ -26,12 +26,12 @@ By default, an assertion will be verified (i.e. "asserted") each time that it is
 
 | keyword | execution behavior |
 |---|---|
-| `assert:once` | Evaluated only once at runtime |
-| `assert:rnd(x)` | Evaluated on average once ever `x` times it is encountered |
+| `assert:once` | Evaluated only once at runtime, the first time it is encountered |
+| `assert:rnd(_x_)` | Evaluated on average once every `_x_` times it is encountered |
 | `assert:test` | Evaluation only occurs during "test" mode |
-| `assert:debug` | Causes a break-point in a "debug" mode |
+| `assert:debug` | Evaluation only occurs during "debug" mode; assertion results in a breakpoint |
 
-(Note that this behavior is different from the default behavior in most languages, which is to _disable_ assertions at runtime in order to avoid the performance penalty caused by checking assertions. The Ecstasy design made a conscious choice to value predictability and correctness by default over the potential for minor performance gains. Developers can choose to disable assertions at runtime by explicitly using the `assert:test` keyword.)
+(Note that this behavior is different from the default behavior in most languages, which is to _disable_ assertions at runtime in order to avoid any performance penalty caused by checking assertions. The Ecstasy design reflects a conscious effort to prioritize predictability and quality by default over the performance cost of checking assertions. Assertions can be disabled at runtime by explicitly using the `assert:test` keyword.)
 
 When an assertion fails, it provides helpful runtime information that can be used to understand the cause of the failure _after the fact_. For example, consider the following assertion:
 
