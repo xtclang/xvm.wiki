@@ -19,14 +19,14 @@ Constructive contributions to, suggestions about, and requests for clarification
 # Contents
 
 * [Statements](./statements)
-* * [DeclarationStatement](./declaration-statement)
-* * [AssertStatement](./assert-statement)
-* * [AssignmentStatement](./assignment-statement)
-* * [BreakStatement](./break-statement)
-* * [ContinueStatement](./continue-statement)
-* * [DoStatement](./do-statement)
-* * [ExpressionStatement](./expression-statement)
-* * [ForStatement](./for-statement)
+* * [Declaration Statement](./declaration-statement)
+* * [`assert` Statement](./assert-statement)
+* * [Assignment Statement](./assignment-statement)
+* * [`break` Statement](./break-statement)
+* * [`continue` Statement](./continue-statement)
+* * [`do` Statement](./do-statement)
+* * [Expression Statement](./expression-statement)
+* * [`for` Statement](./for-statement)
 * * [`if` Statement](./if-statement)
 * * [`import` Statement](./import-statement)
 * * [Labeled Statement](./labeled-statement)
@@ -37,6 +37,3 @@ Constructive contributions to, suggestions about, and requests for clarification
 * * [`using` Statement](./using-statement)
 * * [Variable Statement](./variable-statement)
 * * [`while` Statement](./while-statement)
-
-
-
