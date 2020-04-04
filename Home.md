@@ -1,0 +1,15 @@
+# Introduction
+
+This is the documentation wiki for the Ecstasy language (xtclang) and the XVM.
+
+Ecstasy is an Apache-licensed, 100% Open Source, general purpose programming language, designed to address the unique challenges of cloud computing and distributed devices. The language is designed to be easily accessible for developers who already know Java, C#, and similar languages. The runtime is designed for just-in-time (JIT), ahead-of-time (AOT), and Hotspot-style profile-driven adaptive compilation.
+
+For articles discussing the language, its background, and a general overview, see the Ecstasy blog at [xtclang.org](https://xtclang.blogspot.com/2016/11/welcome-to-ecstasy-language-first.html).
+
+Ecstasy is composed of:
+
+* The Ecstasy programming language;
+* The Ecstasy core library (_currently in development_);
+* Compiler and assembler;
+* A compact, portable intermediate format (IL/IR);
+* A managed runtime (_currently a proof-of-concept_).
