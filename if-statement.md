@@ -6,7 +6,7 @@ The execution of an `if` statement begins with the evaluation of the ConditionLi
 * Alternatively, the Condition can use an OptionalDeclaration (or OptionalDeclarationList), which defines one or more assignments that result from an expression. The expression must yield at least two values, and the first value must be of type `Boolean`, which will be used as the result of the Condition.
 * In either case, if the Condition expression short-circuits, then `False` will be used as the result of the ConditionList.
 
-For a ConditionList with more than one Condition, evaluation begins with the first Condition. If the Condition evaluates to `False`, then the evaluation of the ConditionList completes at that point with the value `False`. If the Condition evaluates to `True`, then evaluation proceeds to the next Condition; if every Condition, in turn, evaluates to `True`, then the ConditionList evaluates to `True`.
+For a ConditionList with more than one Condition, evaluation begins with the first Condition. If the Condition evaluates to `False` or short-circuits, then the evaluation of the ConditionList completes at that point with the value `False`. If the Condition evaluates to `True`, then evaluation proceeds to the next Condition; if every Condition, in turn, evaluates to `True`, then the ConditionList evaluates to `True`.
 
 This simple example illustrates several of the possibilities discussed above, and uses a simple `Boolean` expression for each of Condition in the two `if` statements:
 
