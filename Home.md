@@ -19,5 +19,5 @@ Constructive contributions to, suggestions about, and requests for clarification
 # Contents
 
 * Statements
-* * `if` statement
+* * [`if` statement](./if-statement)
 
