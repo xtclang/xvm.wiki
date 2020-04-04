@@ -4,15 +4,15 @@ A declaration statement always acts as a structural scope. A declaration stateme
 
 Unlike other statements, a declaration statement is not required to be reachable. A declaration statement completes if and only if it is reachable.
 
-* [Declaration Statement](./declaration-statement)
-* * [module Declaration Statement](./module-declaration-statement)
-* * [package Declaration Statement](./package-declaration-statement)
-* * [class Declaration Statement](./class-declaration-statement)
-* * [const Declaration Statement](./const-declaration-statement)
-* * [enum Declaration Statement](./enum-declaration-statement)
-* * [service Declaration Statement](./service-declaration-statement)
-* * [mixin Declaration Statement](./mixin-declaration-statement)
-* * [interface Declaration Statement](./interface-declaration-statement)
-* * [typedef Declaration Statement](./typedef-declaration-statement)
-* * [Property Declaration Statement](./property-declaration-statement)
-* * [Method Declaration Statement](./method-declaration-statement)
+<pre>    DeclarationStatement:
+        <a href="./module-declaration-statement">ModuleDeclarationStatement</a>
+        <a href="./package-declaration-statement">PackageDeclarationStatement</a>
+        <a href="./class-declaration-statement">ClassDeclarationStatement</a>
+        <a href="./const-declaration-statement">ConstDeclarationStatement</a>
+        <a href="./enum-declaration-statement">EnumDeclarationStatement</a>
+        <a href="./service-declaration-statement">ServiceDeclarationStatement</a>
+        <a href="./mixin-declaration-statement">MixinDeclarationStatement</a>
+        <a href="./interface-declaration-statement">InterfaceDeclarationStatement</a>
+        <a href="./typedef-declaration-statement">TypedefDeclarationStatement</a>
+        <a href="./property-declaration-statement">PropertyDeclarationStatement</a>
+        <a href="./method-declaration-statement">MethodDeclarationStatement</a></pre>
