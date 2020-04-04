@@ -27,7 +27,7 @@ By default, an assertion will be verified (i.e. "asserted") each time that it is
 | keyword | execution behavior |
 |---|---|
 | `assert:once` | Evaluated only once at runtime, the first time it is encountered |
-| `assert:rnd(_x_)` | Evaluated on average once every `_x_` times it is encountered |
+| `assert:rnd(x)` | Evaluated on average once every `x` times it is encountered |
 | `assert:test` | Evaluation only occurs during "test" mode |
 | `assert:debug` | Evaluation only occurs during "debug" mode; assertion results in a breakpoint |
 
