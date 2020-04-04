@@ -13,32 +13,18 @@ Like the `while` statement, a `do` statement labeled by a LabeledStatement provi
 | `first` | `Boolean` | `True` iff this is the first iteration of the loop |
 | `count` | `Int` | The count of completed iterations of the loop |
 
-These label variables are explicitly name-scoped using the label name; for example:
-
-    PrintNames:
-    while (String name := nameIterator.next())
-        {
-        if (!PrintNames.first)
-            {
-            console.print(", ");
-            }
-        console.print(name);
-        }
-
-The ConditionList is reachable if the `while` statement is reachable; the ConditionList completes if it is reachable and the expression completes or short-circuits. The statement block is reachable if the ConditionList expression completes (i.e. if the ConditionList can complete without the expression short-circuiting) and the value of the ConditionList is not the constant `False`. The `while` statement completes if the ConditionList completes and is not the constant `True`, or if a `break` statement that applies to the `while` statement is reachable.
+The statement block is reachable if the `do` statement is reachable. The ConditionList is reachable if the statement block completes, or if a `continue` statement that applies to the `do` statement is reachable; the ConditionList completes if it is reachable and completes or short-circuits. The `do` statement completes if the ConditionList completes and is not the constant `True`, or if a `break` statement that applies to the `do` statement is reachable.
 
 Definite assignment rules:
 
-* The VAS before the ConditionList is the VAS before the `while` statement.
-* The VAS before the statement block is the VAS<sub>T</sub> after the ConditionList.
-* If the ConditionList can short-circuit, then the VAS at each possible point of short-circuiting is joined with the VAS<sub>F</sub> after the ConditionList.
-* The VAS after the `while` statement is the VAS after the statement block joined with the VAS<sub>F</sub> after the ConditionList.
+* The VAS before the statement block is the VAS before the `do` statement.
+* The VAS before the ConditionList is the VAS after the statement block.
+* The VAS after the `do` statement is the VAS after the ConditionList.
 
-The `while` statement provides a local variable scope for any declarations in the ConditionList; that scope exists to the end of the `while` statement, which is to say that the statement block is nested within that scope. The statement block naturally provides a local variable scope, because it is a statement block.
+The `do` statement provides a local variable scope that includes both the statement block and the ConditionList; this scope is used by the statement block in lieu of its own local variable scope, such that variables declared within the statement block are still in scope when the ConditionList executes. This unusual arrangement allows the loop’s ConditionList to reference information otherwise available only within the statement block.
 
-<pre>    <i>WhileStatement</i>:
-        while ( <i>ConditionList</i> ) <i>StatementBlock</i>
-        </pre>
+<pre>    <i>DoStatement</i>:
+        do <i>StatementBlock</i> while ( <i>ConditionList</i> )</pre>
 
 From [IfStatement](./if-statement):
 
@@ -69,5 +55,3 @@ And from [VariableStatement](./variable-statement):
         <i>Name</i>
         <i>TernaryExpression</i> . <i>Name</i>
         <i>TernaryExpression</i> <i>ArrayIndexes</i></pre>
-
-
