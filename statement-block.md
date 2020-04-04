@@ -8,8 +8,8 @@ The VAS provided to the first statement in the statement block is the VAS provid
 
 A statement block provides a local variable scope for the statements in the statement block.
 
-<pre>    StatementBlock:
-        '{' Statements<sub>opt</sub> '}'
-    Statements:
-        Statement
-        Statements Statement</pre>
+<pre>    <i>StatementBlock</i>:
+        { <i>Statements</i><sub>opt</sub> }
+    <i>Statements</i>:
+        <i>Statement</i>
+        <i>Statements</i> <i>Statement</i></pre>
