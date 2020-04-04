@@ -13,3 +13,11 @@ Ecstasy is composed of:
 * Compiler and assembler;
 * A compact, portable intermediate format (IL/IR);
 * A managed runtime (_currently a proof-of-concept_).
+
+Constructive contributions to, suggestions about, and requests for clarification on this wiki are welcome.
+
+# Contents
+
+* Statements
+* * `if` statement
+
