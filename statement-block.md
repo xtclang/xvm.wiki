@@ -10,6 +10,7 @@ A statement block provides a local variable scope for the statements in the stat
 
 <pre>    <i>StatementBlock</i>:
         { <i>Statements</i><sub>opt</sub> }
+
     <i>Statements</i>:
         <i>Statement</i>
         <i>Statements</i> <i>Statement</i></pre>
