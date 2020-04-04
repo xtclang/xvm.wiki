@@ -16,25 +16,22 @@ Generally, when the term scope is used without specifying one of the explicit te
 
 The following sections will detail each of these statement forms:
 
-* [Statements](./statements)
-* * [Declaration Statement](./declaration-statement)
-* * [`assert` Statement](./assert-statement)
-* * [Assignment Statement](./assignment-statement)
-* * [`break` Statement](./break-statement)
-* * [`continue` Statement](./continue-statement)
-* * [`do` Statement](./do-statement)
-* * [Expression Statement](./expression-statement)
-* * [`for` Statement](./for-statement)
-* * [`if` Statement](./if-statement)
-* * [`import` Statement](./import-statement)
-* * [Labeled Statement](./labeled-statement)
-* * [`return` Statement](./return-statement)
-* * [Statement Block](./statement-block)
-* * [`switch` Statement](./switch-statement)
-* * [`try` Statement](./try-statement)
-* * [`using` Statement](./using-statement)
-* * [Variable Statement](./variable-statement)
-* * [`while` Statement](./while-statement)
-
-
-
+<pre>    <i>Statement</i>:
+        <a href="./declaration-statement"><i>DeclarationStatement</i></a>
+        <a href="./assert-statement"><i>AssertStatement</i></a>
+        <a href="./assignment-statement"><i>AssignmentStatement</i></a>
+        <a href="./break-statement"><i>BreakStatement</i></a>
+        <a href="./continue-statement"><i>ContinueStatement</i></a>
+        <a href="./do-statement"><i>DoStatement</i></a>
+        <a href="./expression-statement"><i>ExpressionStatement</i></a>
+        <a href="./for-statement"><i>ForStatement</i></a>
+        <a href="./if-statement"><i>IfStatement</i></a>
+        <a href="./import-statement"><i>ImportStatement</i></a>
+        <a href="./labeled-statement"><i>LabeledStatement</i></a>
+        <a href="./return-statement"><i>ReturnStatement</i></a>
+        <a href="./statement-block"><i>StatementBlock</i></a>
+        <a href="./switch-statement"><i>SwitchStatement</i></a>
+        <a href="./try-statement"><i>TryStatement</i></a>
+        <a href="./using-statement"><i>UsingStatement</i></a>
+        <a href="./variable-statement"><i>VariableStatement</i></a>
+        <a href="./while-statement"><i>WhileStatement</i></a></pre>
