@@ -4,15 +4,15 @@ A declaration statement always acts as a structural scope. A declaration stateme
 
 Unlike other statements, a declaration statement is not required to be reachable. A declaration statement completes if and only if it is reachable.
 
-<pre>    DeclarationStatement:
-        <a href="./module-declaration-statement">ModuleDeclarationStatement</a>
-        <a href="./package-declaration-statement">PackageDeclarationStatement</a>
-        <a href="./class-declaration-statement">ClassDeclarationStatement</a>
-        <a href="./const-declaration-statement">ConstDeclarationStatement</a>
-        <a href="./enum-declaration-statement">EnumDeclarationStatement</a>
-        <a href="./service-declaration-statement">ServiceDeclarationStatement</a>
-        <a href="./mixin-declaration-statement">MixinDeclarationStatement</a>
-        <a href="./interface-declaration-statement">InterfaceDeclarationStatement</a>
-        <a href="./typedef-declaration-statement">TypedefDeclarationStatement</a>
-        <a href="./property-declaration-statement">PropertyDeclarationStatement</a>
-        <a href="./method-declaration-statement">MethodDeclarationStatement</a></pre>
+<pre>    <i>DeclarationStatement</i>:
+        <a href="./module-declaration-statement"><i>ModuleDeclarationStatement</i></a>
+        <a href="./package-declaration-statement"><i>PackageDeclarationStatement</i></a>
+        <a href="./class-declaration-statement"><i>ClassDeclarationStatement</i></a>
+        <a href="./const-declaration-statement"><i>ConstDeclarationStatement</i></a>
+        <a href="./enum-declaration-statement"><i>EnumDeclarationStatement</i></a>
+        <a href="./service-declaration-statement"><i>ServiceDeclarationStatement</i></a>
+        <a href="./mixin-declaration-statement"><i>MixinDeclarationStatement</i></a>
+        <a href="./interface-declaration-statement"><i>InterfaceDeclarationStatement</i></a>
+        <a href="./typedef-declaration-statement"><i>TypedefDeclarationStatement</i></a>
+        <a href="./property-declaration-statement"><i>PropertyDeclarationStatement</i></a>
+        <a href="./method-declaration-statement"><i>MethodDeclarationStatement</i></a></pre>
