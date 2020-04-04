@@ -44,12 +44,15 @@ Definite assignment rules:
 
 The `while` statement provides a local variable scope for any declarations in the ConditionList; that scope exists to the end of the `while` statement, which is to say that the statement block is nested within that scope. The statement block naturally provides a local variable scope, because it is a statement block.
 
-<pre>    <i>WhileStatement</i>:
-        while ( <i>ConditionList</i> ) <i>StatementBlock</i></pre>
+<pre>
+    <i>WhileStatement</i>:
+        while ( <i>ConditionList</i> ) <i>StatementBlock</i>
+</pre>
 
 From [IfStatement](./if-statement):
 
-<pre>    <i>ConditionList</i>:
+<pre>
+    <i>ConditionList</i>:
         <i>Condition</i>
         <i>ConditionList</i> , <i>Condition</i>
 
@@ -60,11 +63,13 @@ From [IfStatement](./if-statement):
 
     <i>ConditionalAssignmentOp</i>:
         :=
-        ?=</pre>
+        ?=
+</pre>
 
 And from [VariableStatement](./variable-statement):
 
-<pre>    <i>OptionalDeclarationList</i>:
+<pre>
+    <i>OptionalDeclarationList</i>:
         <i>OptionalDeclaration</i>
         <i>OptionalDeclarationList</i> , <i>OptionalDeclaration</i>
 
@@ -80,4 +85,5 @@ And from [VariableStatement](./variable-statement):
     <i>Assignable</i>:
         <i>Name</i>
         <i>TernaryExpression</i> . <i>Name</i>
-        <i>TernaryExpression</i> <i>ArrayIndexes</i></pre>
+        <i>TernaryExpression</i> <i>ArrayIndexes</i>
+</pre>
