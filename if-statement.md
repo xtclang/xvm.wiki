@@ -126,33 +126,40 @@ The `if` statement provides a local variable scope for any declarations in the C
 
 <pre>    <i>IfStatement</i>:
         if ( <i>ConditionList</i> ) <i>StatementBlock</i> <i>ElseStatement</i><sub>opt</sub>
+
     <i>ElseStatement</i>:
         else <i>IfStatement</i>
         else <i>StatementBlock</i>
+
     <i>ConditionList</i>:
         <i>Condition</i>
         <i>ConditionList</i> , <i>Condition</i>
+
     <i>Condition</i>:
         <i>Expression</i>
         <i>OptionalDeclaration</i> <i>ConditionalAssignmentOp</i> <i>Expression</i>
         ( <i>OptionalDeclarationList</i> , <i>OptionalDeclaration</i> ) <i>ConditionalAssignmentOp</i> <i>Expression</i>
+
     <i>ConditionalAssignmentOp</i>:
         :=
         ?=</pre>
 
 And from [VariableStatement](./variable-statement):
 
-<pre>    <i>OptionalDeclarationList</i>
+<pre>    <i>OptionalDeclarationList</i>:
         <i>OptionalDeclaration</i>
         <i>OptionalDeclarationList</i> , <i>OptionalDeclaration</i>
-    <i>OptionalDeclaration</i>
+
+    <i>OptionalDeclaration</i>:
         <i>Assignable</i>
         <i>VariableTypeExpression</i> <i>Name</i>
-    <i>VariableTypeExpression</i>
+
+    <i>VariableTypeExpression</i>:
         val
         var
         <i>TypeExpression</i>
-    <i>Assignable</i>
+
+    <i>Assignable</i>:
         <i>Name</i>
         <i>TernaryExpression</i> . <i>Name</i>
         <i>TernaryExpression</i> <i>ArrayIndexes</i></pre>
