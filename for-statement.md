@@ -61,7 +61,7 @@ And from [VariableStatement](./variable-statement):
         <i>TernaryExpression</i> . <i>Name</i>
         <i>TernaryExpression</i> <i>ArrayIndexes</i></pre>
 
-# The C-style ForStatement
+## The C-style ForStatement
 
 The C-style `for` statement uses a three-part ForCondition, any part of which can be left blank:
 
@@ -140,3 +140,71 @@ Definite assignment rules:
 * The VAS after the for statement is the VAS<sub>F</sub> after the test expression joined with the VAS from each reachable break statement that applies to the for statement.
 
 The `for` statement provides a local variable scope for any declarations in the ForCondition; that scope exists to the end of the `for` statement, which is to say that the statement block is nested within that scope. The statement block naturally provides a local variable scope, because it is a statement block.
+
+## The “_for-each_”-style ForStatement
+
+The “for-each” style of the `for` statement is used to loop over a range of values, or the contents of a container type, such as an `Iterator`, `Sequence`, `List`, `Array`, or `Map`. For example:
+
+    for (String name : ["Tom", "Chris", "Caroline"])
+        {
+        console.println(name);
+        }
+
+The supported types of the expression, in order of precedence, are:
+
+* `Iterator` – The `for` statement loops through the contents of the `Iterator`.
+* `Range` – The `for` statement loops through the contents of the `Range` by its `Sequential` `ElementType` (and **not** by using an `Iterator`).
+* `Sequence` – The `for` statement loops through the contents of the `Sequence` using an `Int` index (and **not** by using an `Iterator`).
+* `Map` – The `for` statement creates an `Iterator` over the `keys` `Set` (or the `entries` `Set`, if the `Entry` or the value thereof is required) of the `Map`, and then loops through the contents of the `Iterator`.
+* `Iterable` – The `for` statement requests an `Iterator` from the `Iterable` object, and then loops through the contents of the `Iterator`.
+
+Additionally, if the value from any of the above is a `Tuple`, then the OptionalDeclaration permits assignment from the fields of the `Tuple`. Consider the following example, in which a list contains tuples of first and last names:
+
+    String format(List<Tuple<String, String>> names)
+        {
+        StringBuffer result = "";
+        Append: for ((String first, String last) : names)
+            {
+            if (!Append.first)
+                {
+                result += ", ";
+                }
+            result += $"{first} {last}";
+            }
+        return result.toString();
+        }
+
+The `for` statement operating on an `Iterator` or an `Iterable` container and labeled by a LabeledStatement provides two read-only label variables that expose the state of the loop:
+
+| Name  | Type  | Description |
+|---|---|---|
+| `first` | `Boolean` | `True` iff this is the first iteration of the loop |
+| `count` | `Int` | The count of completed iterations of the loop |
+
+The `for` statement operating on a `Range` or `Sequence` and labeled by a LabeledStatement provides three read-only label variables that expose the state of the loop:
+
+| Name  | Type  | Description |
+|---|---|---|
+| `first` | `Boolean` | `True` iff this is the first iteration of the loop |
+| `last` | `Boolean` | `True` iff this is the last iteration of the loop |
+| `count` | `Int` | The count of completed iterations of the loop |
+
+The `for` statement operating on a `Map<Key,Value>` and labeled by a LabeledStatement provides three read-only label variables that expose the state of the loop:
+
+| Name  | Type  | Description |
+|---|---|---|
+| `first` | `Boolean` | `True` iff this is the first iteration of the loop |
+| `entry` | `Entry` | The current `Map.Entry` being iterated |
+| `count` | `Int` | The count of completed iterations of the loop |
+
+The ForCondition is reachable if the `for` statement is reachable; the ForCondition completes if it is reachable and the expression completes or short-circuits. The statement block is reachable if the ForCondition expression completes (i.e. if the ForCondition can complete without the expression short-circuiting). The `for` statement completes if the ForCondition completes.
+
+Definite assignment rules:
+
+* The VAS before the ForCondition is the VAS before the `for` statement.
+* The VAS before the statement block is the VAS<sub>T</sub> after the ForCondition.
+* If the ForCondition can short-circuit, then the VAS at each possible point of short-circuiting is joined with the VAS<sub>F</sub> after the ForCondition.
+* The VAS after the `for` statement is the VAS after the statement block joined with the VAS<sub>F</sub> after the ForCondition.
+
+The `for` statement provides a local variable scope for any declarations in the ForCondition; that scope exists to the end of the `for` statement, which is to say that the statement block is nested within that scope. The statement block naturally provides a local variable scope, because it is a statement block.
+
