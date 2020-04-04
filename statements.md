@@ -8,9 +8,9 @@ Certain statements, by their nature, interrupt the normal sequential flow of sta
 
 Statements may also introduce _scope_. Scope represents a balanced (i.e. it both opens and closes) domain for declaration.
 
-•	Structural scope – Any statement or expression (such as a DeclarationStatement or a LambdaExpression) that results in an XVM structure (for example, a class, property, or method) represents a _structural scope_; each structure provides a scope within which further nested structures may exist. A nested structure is identified using the identity of its structural scope plus its own _local_ identity, (for example, its name). 
-•	Local variable scope – A nested scope within a block of execution that allows variables to be declared, whose names are visible only with that scope, and whose lifetimes are limited by the extent of that scope.
-•	A statement (or expression) can provide neither, either, or both of the above two forms of scope. A structural scope can additionally act as a capturing scope, which allows it to _capture_ local variables (including `this`) from the containing scope.
+* Structural scope – Any statement or expression (such as a DeclarationStatement or a LambdaExpression) that results in an XVM structure (for example, a class, property, or method) represents a _structural scope_; each structure provides a scope within which further nested structures may exist. A nested structure is identified using the identity of its structural scope plus its own _local_ identity, (for example, its name). 
+* Local variable scope – A nested scope within a block of execution that allows variables to be declared, whose names are visible only with that scope, and whose lifetimes are limited by the extent of that scope.
+* A statement (or expression) can provide neither, either, or both of the above two forms of scope. A structural scope can additionally act as a capturing scope, which allows it to _capture_ local variables (including `this`) from the containing scope.
 
 Generally, when the term scope is used without specifying one of the explicit terms above, then “local variable scope” is implied.
 
