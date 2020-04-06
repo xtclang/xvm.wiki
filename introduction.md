@@ -2,6 +2,12 @@
 
 The Ecstasy language (XTC<sup><a href="#1">[1]</a></sup>) is the reference language implementation for the XVM.
 
+Ecstasy and the XVM exist in a technology field filled with existing knowledge an experience. It was our intention, in designing the Ecstasy language, to leverage as many existing concepts and design idioms as we could from the most-used languages and technologies, so that someone with existing knowledge in the field would immediately feel at home both reading and writing in the Ecstasy language.
+
+However, despite our careful effort to make Ecstasy _look_ and _feel_ like well-known languages, there are dramatic differences in the Ecstasy language and its underlying design, and understanding each of these differences (and the careful design and rationale for each choice) will take both time and effort.
+
+The purpose of this language specification is to organize and enumerate the design of the language, and to act as reference material for the language. Be forewarned: Reading a language specification is a difficult way to learn a language, but on a positive note, it is quite effective.
+
 ## On Priorities
 
 All designs have priorities, but only some designs begin with the end in mind. When priorities are not explicitly stated, it is easy to chase the priorities that most effectively combine compulsive emotional appeal with apparent ease of implementation, in lieu of the priorities that are most valuable to the intended audience of the design. In order to create a coherent design that serves the intended audience, this specification began with a conscious discussion about priorities, and a series of explicit decisions as to what those priorities would be:
