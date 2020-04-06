@@ -16,7 +16,7 @@ Note that the “else” operator groups to the right, which is different from m
 
 <pre>
     <i>ElseExpression</i>:
-        <i>TernaryExpression</i>
+        <i>[TernaryExpression](./ternary-expression)</i>
         <i>TernaryExpression</i> : <i>Expression</i>
 </pre>    
 
