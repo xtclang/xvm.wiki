@@ -1,3 +1,5 @@
+## Introduction
+
 The Ecstasy language (XTC<sup><a href="#1">[1]</a></sup>) is the reference language implementation for the XVM.
 
 ## On Priorities
@@ -27,4 +29,4 @@ None of these ideas occurred in a vacuum. The initial inspiration for this effor
 ***
 
 ###### [1]
-XTC is an abbreviation for XVM Translatable Code, and is also known as “Ecstasy”
+XTC is an abbreviation for XVM Translatable Code, and is also known as “Ecstasy” <a href="#introduction">↩</a>
