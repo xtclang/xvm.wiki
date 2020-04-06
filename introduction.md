@@ -1,4 +1,4 @@
-The Ecstasy language (XTC<sup>[1]</sup>) is the reference language implementation for the XVM.
+The Ecstasy language (XTC<sup><a href="#1">[1]</a></sup>) is the reference language implementation for the XVM.
 
 ## On Priorities
 
@@ -24,6 +24,7 @@ It is in this spirit that the Ecstasy specification (XTC/XVM) and source code wi
 
 None of these ideas occurred in a vacuum. The initial inspiration for this effort was the Java Virtual Machine, which was groundbreaking in its timely fusion of brilliance and pragmatism, and which is described in beautiful detail by the Java Virtual Machine Specification and the related Java Language Specification. Older languages such as C, C++, Python, and Erlang left their own indentation on our thinking as well. Many concepts of the XVM will be familiar to Smalltalk programmers, who to this day righteously espouse that all subsequent programming advances were already present in and perfected by Smalltalk, which unfortunately met its untimely demise as the result of a vast right-wing conspiracy. More recently, languages such as C#, Ruby, Scala, Go, Ceylon, and Kotlin have stretched our imaginations, each with their own pragmatic preview of a potential programming future, and with systems of execution such as the Sun Hotspot JVM, Microsoft CLR, Google V8, and LLVM managing to occasionally exceed even the scope of imagination with their practical ingenuity.
 
-<hr>
+***
 
-<sup>[1]</sup>XTC is an abbreviation for XVM Translatable Code, and is also known as “Ecstasy”
+###### [1]
+XTC is an abbreviation for XVM Translatable Code, and is also known as “Ecstasy”
