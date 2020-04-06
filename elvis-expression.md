@@ -1,4 +1,4 @@
-An Elvis expression (named after the text-based emoticon for Elvis Presley: `?:p`) is a relatively new expression form in languages, and takes the form:
+The "Elvis" expression is named after the text-based emoticon for Elvis Presley: `?:p`. It takes the form:
 
     a ?: b
 
