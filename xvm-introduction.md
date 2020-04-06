@@ -176,36 +176,34 @@ Lastly, the ability to mask and reveal portions of functionality in a reference 
 ***
 
 ###### [1]
-XVM is an abbreviation for the XTC Virtual Machine <a href="#introduction">↩</a>
+XVM is an abbreviation for the XTC Virtual Machine [↩](#introduction)
 
 ###### [2]
-Such contracts are _software legacy_, meaning that the contracts cannot be altered without disclaiming the past; in other words, altering the contracts will break everything. <a href="#on-predictability-vs-performance">↩</a>
+Such contracts are _software legacy_, meaning that the contracts cannot be altered without disclaiming the past; in other words, altering the contracts will break everything. [↩](#on-predictability-vs-performance)
 
 ###### [3]
-See [https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/) <a href="#on-predictability-vs-performance">↩</a>
+See [https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/) [↩](#on-predictability-vs-performance)
 
 ###### [4]
-See [https://en.wikipedia.org/wiki/Sandbox_(computer_security)](https://en.wikipedia.org/wiki/Sandbox_(computer_security)) <a href="#on-god-turtles-balloons-and-sandboxes">↩</a>
+See [https://en.wikipedia.org/wiki/Sandbox_(computer_security)](https://en.wikipedia.org/wiki/Sandbox_(computer_security)) [↩](#on-god-turtles-balloons-and-sandboxes)
 
 ###### [5]
-See [https://en.wikipedia.org/wiki/Privilege_escalation](https://en.wikipedia.org/wiki/Privilege_escalation) <a href="#on-god-turtles-balloons-and-sandboxes">↩</a>
+See [https://en.wikipedia.org/wiki/Privilege_escalation](https://en.wikipedia.org/wiki/Privilege_escalation) [↩](#on-god-turtles-balloons-and-sandboxes)
 
 ###### [6]
-The law of conservation of mass and energy, for example. <a href="#on-god-turtles-balloons-and-sandboxes">↩</a>
+The law of conservation of mass and energy, for example. [↩](#on-god-turtles-balloons-and-sandboxes)
 
 ###### [7]
-Since this was penned, Azul Systems (azul.com) commercialized a true, non-blocking software solution for large shared-mutable stores in their Java Virtual Machine implementation. <a href="#on-processor-performance">↩</a>
+Since this was penned, Azul Systems (azul.com) commercialized a true, non-blocking software solution for large shared-mutable stores in their Java Virtual Machine implementation. [↩](#on-processor-performance)
 
 ###### [8]
-For example, an asynchronous copy-compacting collector allows multiple physical copies to represent the same object. Each individual service can perform its own mark phase, followed by a copy-compact phase (which can be performed by any thread, including a daemon), and any memory that is no longer used can be freed by the next mark phase. <a href="#on-processor-performance">↩</a>
+For example, an asynchronous copy-compacting collector allows multiple physical copies to represent the same object. Each individual service can perform its own mark phase, followed by a copy-compact phase (which can be performed by any thread, including a daemon), and any memory that is no longer used can be freed by the next mark phase. [↩](#on-processor-performance)
 
 ###### [9]
-See [http://hitchhikers.wikia.com/wiki/42](http://hitchhikers.wikia.com/wiki/42) <a href="#on-immutability">↩</a>
+See [http://hitchhikers.wikia.com/wiki/42](http://hitchhikers.wikia.com/wiki/42) [↩](#on-immutability)
 
 ###### [10]
-This example is intended to be illustrative, and should not be viewed as an authoritative explanation of object orientation unless you are attempting to annoy a Smalltalk programmer. <a href="#on-references">↩</a>
+This example is intended to be illustrative, and should not be viewed as an authoritative explanation of object orientation unless you are attempting to annoy a Smalltalk programmer. [↩](#on-references)
 
 ###### [11]
-In this case, the term type is being used to indicate both the interface type and the implementation class. <a href="#on-references">↩</a>
-
-</li></ol>
+In this case, the term type is being used to indicate both the interface type and the implementation class. [↩](#on-references)
