@@ -29,4 +29,4 @@ None of these ideas occurred in a vacuum. The initial inspiration for this effor
 ***
 
 ###### [1]
-XTC is an abbreviation for XVM Translatable Code, and is also known as “Ecstasy” <a href="#introduction">↩</a>
+XTC is an abbreviation for XVM Translatable Code, and is also known as “Ecstasy” [↩](#introduction)
