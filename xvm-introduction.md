@@ -179,9 +179,9 @@ Similar to the goals of the Java Virtual Machine specification, portability is a
 
 | Instruction Set | Operating System | Example |
 |---|---|---|
-| ARM | Android | Phone, tablet, desktop, kiosk, embedded device |
+| ARM | Android | Phone, tablet, notebook, kiosk, embedded device |
 | ARM | iOS | iPhone, iPad, Apple TV |
-| x86/x64 | Linux, macOS, Windows | Desktop, Server |
+| x86/x64 | Linux, macOS, Windows | Server, desktop, notebook, tablet |
 | wasm | * | Browser |
 
 The XVM specification defines a portable binary (aka _byte code_), and the behavioral requirements to execute such a binary. The XVM is not constructed around nor constrained by a particular word size, pointer size, endian byte ordering, or signed/unsigned support of the host CPU; all encodings in the portable binary are either octet (8-bit byte) or variable-length integers.
