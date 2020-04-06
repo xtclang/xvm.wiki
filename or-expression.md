@@ -2,7 +2,7 @@ The logical “or” expression is a well-known expression form:
 
     a || b
 
-Additionally, an exclusive or expression with the `^^` operator shares the same operator precedence level:
+Additionally, an exclusive-or (xor) expression with the `^^` operator shares the same operator precedence level:
 
     a ^^ b
 
