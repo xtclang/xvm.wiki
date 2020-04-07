@@ -23,8 +23,8 @@ Note that the Elvis operator groups to the right, which is different from most o
 
 <pre>
     <i>ElvisExpression</i>:
-        <i><a href="./or-expression">OrExpression</a></i>
-        <i>OrExpression</i> ?: <i>ElvisExpression</i>
+        <i><a href="./prefix-expression">PrefixExpression</a></i>
+        <i>PrefixExpression</i> ?: <i>ElvisExpression</i>
 </pre>    
 
 That means that `a ?: b ?: c` is treated the same as `a ?: (b ?: c)`.
