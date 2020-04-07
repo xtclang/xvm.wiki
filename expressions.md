@@ -22,6 +22,66 @@ Syntactically, the Expression construct represents the trailing “else” (the 
         <i><a href="./else-expression">ElseExpression</a></i>
 </pre>    
 
+## Operator Precedence
+
+| Operator | Description             |Level| Associativity |
+|----------|-------------------------|-----|---------------|
+| `&`      | reference-of            |  1  |               |
+|          |                         |     |               |
+| `++`     | post-increment          |  2  | left to right |
+| `--`     | post-decrement          |     |               |
+| `()`     | invoke a method         |     |               |
+| `[]`     | access array element    |     |               |
+| `?`      | conditional             |     |               |
+| `.`      | access object member    |     |               |
+| `.new`   | postfix object creation |     |               |
+| `.as`    | postfix type assertion  |     |               |
+| `.is`    | postfix type comparison |     |               |
+|          |                         |     |               |
+| `++`     | pre-increment           |  3  | right to left |
+| `--`     | pre-decrement           |     |               |
+| `+`      | unary plus              |     |               |
+| `-`      | unary minus             |     |               |
+| `!`      | logical NOT             |     |               |
+| `~`      | bitwise NOT             |     |               |
+|          |                         |     |               |
+| `?:`     | conditional elvis       |  4  | right to left |
+|          |                         |     |               |
+| `*`      | multiplicative          |  5  | left to right |
+| `/`      |                         |     |               |
+| `%`      |                         |     |               |
+| `/%`     |                         |     |               |
+|          |                         |     |               |
+| `+`      | additive                |  6  | left to right |
+| `-`      |                         |     |               |
+|          |                         |     |               |
+| `<<`     | shift left              |  7  | left to right |
+| `>>`     | shift right             |     |               |
+| `>>>`    | unsigned shift right    |     |               |
+| `&`      | bit and                 |     |               |
+| `\|`     | bit or                  |     |               |
+| `^`      | bit xor                 |     |               |
+|          |                         |     |               |
+| `..`     | range/interval          |  8  | left to right |
+|          |                         |     |               |
+| `<`      | less than               |  9  | left to right |
+| `<=`     | less than or equal      |     |               |
+| `>`      | greater than            |     |               |
+| `>=`     | greater than or equal   |     |               |
+| `<=>`    | order ("space-ship")    |     |               |
+|          |                         |     |               |
+| `==`     | equality                | 10  | left to right |
+| `!=`     |                         |     |               |
+|          |                         |     |               |
+| `&&`     | conditional AND         | 11  | left to right |
+|          |                         |     |               |
+| `^^`     | conditional XOR         | 12  | left to right |
+| `\|\|`   | conditional OR          |     |               |
+|          |                         |     |               |
+| `? :`    | conditional ternary     | 13  | right to left |
+|          |                         |     |               |
+| `:`      | conditional ELSE        | 14  | right to left |
+
 ## Definite Assignment
 
 There are several mechanisms that are used to identify potential “unassigned variable” errors at compile time, and to help the Ecstasy compiler produce the appropriate code for capabilities such as variable capture. The following terms are used through the language specification:
