@@ -19,8 +19,8 @@ The AndExpression groups to the left, so `a && b && c` is treated as `(a && b) &
 
 <pre>
     <i>AndExpression</i>:
-        <i><a href="./bit-or-expression">BitOrExpression</a></i>
-        <i>AndExpression</i> && <i>BitOrExpression</i>
+        <i><a href="./bitwise-expression">BitwiseExpression</a></i>
+        <i>AndExpression</i> && <i>BitwiseExpression</i>
 </pre>    
 
 ***
