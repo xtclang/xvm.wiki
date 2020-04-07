@@ -7,7 +7,7 @@ The bitwise “or”, “xor”, and “and” expressions are well-known expres
     a >> b
     a >>> b
 
-The Ecstasy language places all of these operators together into a single precedence level, treating them all almost as if they were lower-precedence addition and subtraction operations. This choice reflects the number of parenthesis necessary to do common operations in both Java/C# and C/C++ using these operators, and the potential for errors (and unreadability) that arises as a result.
+The Ecstasy language places all of these operators together into a single precedence level, treating them all almost as if they were lower-precedence addition and subtraction operations. This choice reflects the number of parentheses necessary to do common operations in both Java/C# and C/C++ using these operators, and the potential for errors (and unreadability) that arises as a result.
 
 | Op    | Default method name | Description              |
 |-------|---------------------|--------------------------|
