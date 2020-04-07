@@ -1,0 +1,35 @@
+In general, the term _postfix expression_ is used to describe a unary operator that immediately follows an expression. Ecstasy has six operators that it combines into the PostfixExpression construct:
+
+    a()
+    a[]
+    a.
+    a?
+    a++
+    a--
+
+The form `a.` is further sub-divided into four expressions; here is the expanded list of forms:
+
+| Op         | Expression                                         | Description                    |
+|------------|----------------------------------------------------|--------------------------------|
+| `a()`      | [InvocationExpression](./invocation-expression)    | invoke method or function      |
+| `a[]`      | [ArrayAccessExpression](./array-access-expression) | access or update array element |
+| `a.`_name_ | [NameExpression](./name-expression)                | identity or member specifier   |
+| `a.is`     | [TypeCheckExpression](./type-check-expression)     | type test                      |
+| `a.as`     | [TypeCheckExpression](./type-check-expression)     | type assertion                 |
+| `a.new`    | [NewExpression](./NewExpression)                   | virtual child creation         |
+| `a?`       | [NotNullExpression](./not-null-expression)         | arc if value is null           |
+| `a++`      | [SequentialExpression](./sequential-expression)    | post-increment                 |
+| `a--`      | [SequentialExpression](./sequential-expression)    | post-decrement                 |
+
+<pre>
+    <i>PostfixExpression</i>:
+        <i><a href="./postfix-expression">PrimaryExpression</a></i>
+        <i>PostfixExpression</i> ( <i>Arguments</i><sub>opt</sub> )
+        <i>PostfixExpression</i> <i>ArrayIndexes</i>
+        <i>PostfixExpression</i> .is ( <i>TypeExpression</i> )
+        <i>PostfixExpression</i> .as ( <i>TypeExpression</i> )
+        <i>PostfixExpression</i> .new <i>TypeExpression</i> ( <i>Arguments</i><sub>opt</sub> )
+        <i>PostfixExpression</i> <i><b>NoWhitespace</b></i> ?
+        <i>PostfixExpression</i> ++
+        <i>PostfixExpression</i> --
+</pre>
