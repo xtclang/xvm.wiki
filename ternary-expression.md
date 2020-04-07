@@ -24,7 +24,7 @@ Definite assignment rules:
         <i>OrExpression</i> <i><b>Whitespace<b></i> ? <i>OrExpression</i> : <i>TernaryExpression</i>
 </pre>    
 
-Note the unusual requirement for whitespace before the `?` operator, which differentiates this form of expression from the NotNullExpression. Among other inconveniences, it means that the following style of code popular in C will not compile:
+Note the unusual requirement for whitespace before the `?` operator, which differentiates this form of expression from the [NotNullExpression](./not-null-expression). Among other inconveniences, it means that the following style of code popular in C will not compile:
 
     return (flag?1:0)*value;
 
