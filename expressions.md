@@ -30,30 +30,30 @@ Syntactically, the Expression construct represents the trailing “else” (the 
 |          |                         |     |               |
 | `++`     | post-increment          |  2  | left to right |
 | `--`     | post-decrement          |     |               |
-| `()`     | invoke a method         |     |               |
+| `()`     | invocation              |     |               |
 | `[]`     | access array element    |     |               |
-| `?`      | conditional             |     |               |
+| `?`      | conditional not-null    |     |               |
 | `.`      | access object member    |     |               |
-| `.new`   | postfix object creation |     |               |
-| `.as`    | postfix type assertion  |     |               |
-| `.is`    | postfix type comparison |     |               |
+| `.new`   | virtual child creation  |     |               |
+| `.as`    | type assertion          |     |               |
+| `.is`    | type comparison         |     |               |
 |          |                         |     |               |
 | `++`     | pre-increment           |  3  | right to left |
 | `--`     | pre-decrement           |     |               |
 | `+`      | unary plus              |     |               |
 | `-`      | unary minus             |     |               |
-| `!`      | logical NOT             |     |               |
-| `~`      | bitwise NOT             |     |               |
+| `!`      | logical not             |     |               |
+| `~`      | bitwise not             |     |               |
 |          |                         |     |               |
 | `?:`     | conditional elvis       |  4  | right to left |
 |          |                         |     |               |
-| `*`      | multiplicative          |  5  | left to right |
-| `/`      |                         |     |               |
-| `%`      |                         |     |               |
-| `/%`     |                         |     |               |
+| `*`      | multiplication          |  5  | left to right |
+| `/`      | division                |     |               |
+| `%`      | modulo                  |     |               |
+| `/%`     | division and modulo     |     |               |
 |          |                         |     |               |
-| `+`      | additive                |  6  | left to right |
-| `-`      |                         |     |               |
+| `+`      | addition                |  6  | left to right |
+| `-`      | subtraction             |     |               |
 |          |                         |     |               |
 | `<<`     | shift left              |  7  | left to right |
 | `>>`     | shift right             |     |               |
@@ -71,12 +71,12 @@ Syntactically, the Expression construct represents the trailing “else” (the 
 | `<=>`    | order ("space-ship")    |     |               |
 |          |                         |     |               |
 | `==`     | equality                | 10  | left to right |
-| `!=`     |                         |     |               |
+| `!=`     | inequality              |     |               |
 |          |                         |     |               |
-| `&&`     | conditional AND         | 11  | left to right |
+| `&&`     | logical and             | 11  | left to right |
 |          |                         |     |               |
-| `^^`     | conditional XOR         | 12  | left to right |
-| `\|\|`   | conditional OR          |     |               |
+| `\|\|`   | logical or              | 12  | left to right |
+| `^^`     | logical xor             |     |               |
 |          |                         |     |               |
 | `? :`    | conditional ternary     | 13  | right to left |
 |          |                         |     |               |
