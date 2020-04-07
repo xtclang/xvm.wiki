@@ -1,4 +1,4 @@
-The "Elvis" expression is named after the text-based emoticon for Elvis Presley: `?:p`. It takes the form:
+The "Elvis" expression is named after the text-based emoticon for Elvis Presley: `?:p`. It takes the form<sup><a href="#1">[1]</a></sup>:
 
     a ?: b
 
@@ -28,3 +28,9 @@ Note that the Elvis operator groups to the right, which is different from most o
 </pre>    
 
 That means that `a ?: b ?: c` is treated the same as `a ?: (b ?: c)`.
+
+***
+
+###### [1]
+C# uses the `??` "null coalescing" operator for the same purpose, which makes Baby Elvis cry. See [https://en.wikipedia.org/wiki/Null_coalescing_operator](https://en.wikipedia.org/wiki/Null_coalescing_operator) [↩](#)
+
