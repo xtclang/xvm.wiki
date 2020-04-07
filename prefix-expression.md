@@ -15,8 +15,8 @@ Unlike most other expressions, the corresponding internal operations for these o
 | `-`  | `-#`  | `neg`               | negation                           |
 | `!`  | `~`   | `not`               | logical complement                 |
 | `~`  | `~`   | `not`               | bitwise complement                 |
-| `++` |       | `nextValue`         | rewind to previous value           |
-| `--` |       | `prevValue`         | advance to next value              |
+| `++` |       | `nextValue`         | pre-increment                      |
+| `--` |       | `prevValue`         | pre-decrement                      |
 
 First, the unary `+` operator does not do anything past the syntax and type analysis stage of compilation; it is compiled out completely. That is because `+n === n` for all values of `n` that are not otherwise a compiler error.
 
