@@ -29,7 +29,19 @@ The form `a.` is further sub-divided into four expressions; here is the expanded
         <i>PostfixExpression</i> .is ( <i>TypeExpression</i> )
         <i>PostfixExpression</i> .as ( <i>TypeExpression</i> )
         <i>PostfixExpression</i> .new <i>TypeExpression</i> ( <i>Arguments</i><sub>opt</sub> )
+        <i>PostfixExpression</i> . &<sub>opt</sub> <i>Name</i> <i>TypeParameterTypeList</i><sub>opt</sub>
         <i>PostfixExpression</i> <i><b>NoWhitespace</b></i> ?
         <i>PostfixExpression</i> ++
         <i>PostfixExpression</i> --
+
+    <i>TypeParameterTypeList</i>:
+        < <i>TypeExpressionList</i> >
+
+    <i>TypeExpressionList</i>:
+        <i>TypeExpressionListElement</i>
+        <i>TypeExpressionList</i> , <i>TypeExpressionListElement</i>
+    
+    <i>TypeExpressionListElement</i>:
+        <i>TypeParameterTypeList</i>
+        <i><a href="./type-expression">TypeExpression</a>
 </pre>
