@@ -36,7 +36,7 @@ Constructive contributions to, suggestions about, and requests for clarification
 * * * [NotNullExpression](./not-null-expression)
 * * * [TypeCheckExpression](./type-check-expression)
 * * * [SequentialExpression](./sequential-expression)
-* * * [ArrayAccessExpression](./array-access-expression) (wip)
+* * * [ArrayAccessExpression](./array-access-expression)
 * * * [InvocationExpression](./invocation-expression) (wip)
 * * [ReferenceExpression](./reference-expression)
 * * [PrimaryExpression](./primary-expression)
