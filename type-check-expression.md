@@ -27,7 +27,7 @@ The expression uses the default left-to-right definite assignment rules:
 
 <pre>
     <i>IsExpression</i>:
-        <i>PostfixExpression</i> .is ( <i>TypeExpression</i> )
+        <i>PostfixExpression</i> .is ( <i><a href="./type-expression">TypeExpression</a></i> )
 
     <i>AsExpression</i>:
         <i>PostfixExpression</i> .as ( <i>TypeExpression</i> )
