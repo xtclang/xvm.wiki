@@ -46,7 +46,7 @@ Constructive contributions to, suggestions about, and requests for clarification
 * * * [LambdaExpression](./lambda-expression) (wip)
 * * * [StatementExpression](./statement-expression) (wip)
 * * * [SwitchExpression](./switch-expression) (wip)
-* * * [ToDoExpression](./todo-expression) (wip)
+* * * [ToDoExpression](./todo-expression)
 * * [TypeExpression](./type-expression) (wip)
 * [Statements](./statements)
 * * [Declaration Statement](./declaration-statement)
