@@ -16,14 +16,14 @@ The form `a.` is further sub-divided into four expressions; here is the expanded
 | `a.`_name_ | [NameExpression](./name-expression)                | identity or member specifier   |
 | `a.is`     | [TypeCheckExpression](./type-check-expression)     | type test                      |
 | `a.as`     | [TypeCheckExpression](./type-check-expression)     | type assertion                 |
-| `a.new`    | [NewExpression](./NewExpression)                   | virtual child creation         |
+| `a.new`    | [NewExpression](./new-expression)                  | virtual child creation         |
 | `a?`       | [NotNullExpression](./not-null-expression)         | arc if value is null           |
 | `a++`      | [SequentialExpression](./sequential-expression)    | post-increment                 |
 | `a--`      | [SequentialExpression](./sequential-expression)    | post-decrement                 |
 
 <pre>
     <i>PostfixExpression</i>:
-        <i><a href="./postfix-expression">PrimaryExpression</a></i>
+        <i><a href="./primary-expression">PrimaryExpression</a></i>
         <i>PostfixExpression</i> ( <i>Arguments</i><sub>opt</sub> )
         <i>PostfixExpression</i> <i>ArrayIndexes</i>
         <i>PostfixExpression</i> .is ( <i>TypeExpression</i> )
