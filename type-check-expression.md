@@ -1,8 +1,29 @@
-## IsExpression and AsExpression
+The `.is()` and `.as()` forms of the PostfixExpression are used to determine if a reference is of a particular type, or to assume (assert) that a reference is of a particular type.
 
-(Work In Progress)
+    a.is(b)
+    a.as(b)
 
-The `.is` and `.as` forms are used to determine if a reference is of a particular type, or to assume (assert) that a reference is of a particular type:
+The implicit type of the IsExpression is `Boolean`. The expression evaluates to `True` if the expression `a` is of the specified type `b`, and `False` otherwise.
+
+The implicit type of the AsExpression is the specified type. The expression evaluates to a value of the specified type `b` if the expression `a` is of that specified type, and throws a `TypeMismatch` otherwise. (The AsExpression acts as a _type assertion_.)
+
+Here is a simple code example that shows both of these expression forms:
+
+    // if the value is immutable, then assume that the
+    // value is a String, and print the String value
+    if (value.is(immutable Object))
+        {
+        printName(value.as(String));
+        }
+
+While both of these expression forms appear to be method or function invocations, they are not. Furthermore, these are not operators in the same sense as addition or multiplication, which are implemented as methods on the classes of the operands. Instead, these are keywords (`is` and `as`) designed to appear as method invocations, and are implemented by specific XVM instructions, including `JMP_TYPE` and `CAST`.
+
+The expression short-circuits if `a` short-circuits. 
+
+The expression uses the default left-to-right definite assignment rules:
+
+* The VAS before `a` is the VAS before the expression.
+* The VAS after the expression is the VAS after `a`.
 
 <pre>
     <i>IsExpression</i>:
@@ -11,27 +32,3 @@ The `.is` and `.as` forms are used to determine if a reference is of a particula
     <i>AsExpression</i>:
         <i>PostfixExpression</i> .as ( <i>TypeExpression</i> )
 </pre>
-
-The implicit type of the IsExpression is `Boolean`, and the implicit type of the AsExpression is the type specified by the TypeExpression. For example:
-
-    if (value.is(immutable Object))
-        {
-        printName(value.as(String));
-        }
-
-While IsExpression and AsExpression appear similar in their construction to invocations, they are not.
-
-## SequentialExpression
-
-As with the PrefixExpression, neither `++` nor `--` are an operator in the simple sense, because they incur an effect on an L-Value. In order to apply either of these operators, the compiler requires that the type of that L-Value be `Sequential`, which implies the necessary methods `nextValue()` and `prevValue()`.
-
-Despite appearing to be primitive-type operators, Ecstasy has no primitive type system, and the input and output types of these operators are defined entirely by the types against which the operators execute. Specifically, the type of the expression `a` must have an unambiguously single best operator method (selected by the operator symbol and method name -- or not, as described above). The implicit type of the expression is the return type of the operator method, or in the case of the unary `+` operator, the implicit type of the expression is the implicit type of `a`.
-
-Other than the case of the unary `+` operator, the execution of the expression is an invocation of the selected operator method, against a target reference yielded by the expression `a`; the result of the expression is the return value from the operator method.
-
-The expression short-circuits if `a` short-circuits. 
-
-The expression uses the default left-to-right definite assignment rules:
-
-* The VAS before `a` is the VAS before the expression.
-* The VAS after the expression is the VAS after `a`.
