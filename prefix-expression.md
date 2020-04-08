@@ -24,7 +24,7 @@ Second, the compiler searches for the operator string `-#` for negation, because
 
 Third, there is no operator for `!`, because it is just syntactic sugar (reserved for the `Boolean` type) of the more general form, `~`.
 
-Fourth, neither `++` nor `--` are an operator in the simple sense, because they incur an effect on an L-Value. In order to apply either of these operators, the compiler requires that the type of that L-Value be `Sequential`, which already implies the necessary methods `nextValue()` and `prevValue()`.
+Fourth, neither `++` nor `--` are an operator in the simple sense, because they incur an effect on an L-Value. In order to apply either of these operators, the compiler requires that the type of that L-Value be `Sequential`, which implies the presence of the methods `nextValue()` and `prevValue()`.
 
 (On a positive note, the seldom-used `~` operator does specify its runtime operator in the normal, predictable manner.)
 
