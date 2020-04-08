@@ -21,7 +21,7 @@ This expression has four responsibilities:
 
     <i>ArgumentExpression</i>:
         _
-        < <i>TypeExpression</i> > _
+        < <i><a href="./type-expression">TypeExpression</a></i> > _
         <i>Expression</i>
 
     <i>NamedArgument</i>:
