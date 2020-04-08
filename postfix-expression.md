@@ -66,3 +66,14 @@ From InvocationExpression:
         <i>Name</i> =
 </pre>
 
+From ArrayAccessExpression:
+
+<pre>
+    <i>ArrayIndexes</i>:
+        [ <i>ExpressionList</i> ]
+        
+    <i>ExpressionList</i>:
+        <i>Expression</i>
+        <i>ExpressionList</i> , <i>Expression</i>
+</pre>
+
