@@ -39,7 +39,7 @@ Most of these assignment operators are well-known in the field of programming. G
 |---|---|
 | `A &&= B;`   | `if (A) { A = B; }` |
 | `A \|\|= B;` | `if (!A) { A = B; }` |
-| `A ?= B`     | `if (B != Null) { A = B; }` |
+| `A ?= B`     | `A = (B)?` _or_ `if (B != Null) { A = B; }` |
 | `A ?:= B`    | `if (A == Null) { A = B; }` |
 | `A := B`     | `if (val temp := B) { A = temp; }` |
 
