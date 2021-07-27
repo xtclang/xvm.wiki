@@ -31,6 +31,7 @@ Syntactically, the Expression construct represents the trailing “else” (the 
 | `++`     | post-increment          |  2  | left to right |
 | `--`     | post-decrement          |     |               |
 | `()`     | invocation              |     |               |
+| `^()`    | invocation (async)      |     |               |
 | `[]`     | access array element    |     |               |
 | `?`      | conditional not-null    |     |               |
 | `.`      | access object member    |     |               |
