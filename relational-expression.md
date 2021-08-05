@@ -13,7 +13,7 @@ The operators and their result types are as follows:
 | Less Than           | `<`   | `Boolean`      |                    |
 | Greater Than        | `>`   | `Boolean`      |                    |
 | Less Than/Equals    | `<=`  | `Boolean`      | Not Greater Than   |
-| Greater Than/Equals | `<=`  | `Boolean`      | Not Less Than      |
+| Greater Than/Equals | `>=`  | `Boolean`      | Not Less Than      |
 | Order Comparison    | `<=>` | `Ordered`      | Spaceship operator |
 
 The rules for the traditional comparison operators (`<`, `>`, `<=`, `>=`) closely match the rules for the EqualityExpression above, including both input and output types:
