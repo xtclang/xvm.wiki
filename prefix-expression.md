@@ -7,7 +7,7 @@ In general, the term _prefix expression_ is used to describe a unary operator th
     ++a
     --a
 
-Unlike most other expressions, the corresponding internal operations for these operators are not predictable:
+Unlike most other expressions, the corresponding internal operations related to these operators are not completely obvious at first:
 
 | Op   | `@Op` | Default method name | Description                        |
 |------|-------|---------------------|------------------------------------|
@@ -18,13 +18,13 @@ Unlike most other expressions, the corresponding internal operations for these o
 | `++` |       | `nextValue`         | pre-increment                      |
 | `--` |       | `prevValue`         | pre-decrement                      |
 
-First, the unary `+` operator does not do anything past the syntax and type analysis stage of compilation; it is compiled out completely. That is because `+n === n` for all values of `n` that are not otherwise a compiler error.
+* First, the unary `+` operator does not do anything past the syntax and type analysis stage of compilation; it is compiled out completely. That is because `+n === n` for all values of `n` that are not otherwise a compiler error.
 
-Second, the compiler searches for the operator string `-#` for negation, because `-` is already assigned to the numeric subtraction behavior.
+* Second, the compiler searches for the `@Op` operator string `-#` (instead of the obvious `-`) for the negation operator, because the operator string `-` is already assigned to the numeric subtraction behavior.
 
-Third, there is no operator for `!`, because it is just syntactic sugar (reserved for the `Boolean` type) of the more general form, `~`.
+* Third, there is no operator for `!`, because it is just syntactic sugar (reserved for the `Boolean` type) of the more general form, `~`.
 
-Fourth, neither `++` nor `--` are an operator in the simple sense, because they incur an effect on an L-Value. In order to apply either of these operators, the compiler requires that the type of that L-Value be `Sequential`, which implies the presence of the methods `nextValue()` and `prevValue()`.
+* Fourth, neither `++` nor `--` are an operator in the simple sense, because they incur an effect on an L-Value. In order to apply either of these operators, the compiler requires that the type of that L-Value be `Sequential`, which implies the presence of the methods `nextValue()` and `prevValue()`.
 
 (On a positive note, the seldom-used `~` operator does specify its runtime operator in the normal, predictable manner.)
 
