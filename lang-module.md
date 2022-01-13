@@ -140,3 +140,5 @@ It is helpful to think of a module in the way that you would think of a storage 
 * Ecstasy automatically provides an implementation of the [Module](https://github.com/xtclang/xvm/blob/1f4bc0e25a4b99c97bfa1178e64b1e39d04ccf85/ecstasy/src/main/x/reflect/package.x#L120) interface for a module.
 
 * Inside code, a reference to the current module is always available as `this:module`.
+
+Next: [Creating your first package](./lang-package)
