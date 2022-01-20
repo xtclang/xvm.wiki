@@ -152,4 +152,5 @@ MyApp m2 = this:module;
 
 
 Prev: [Introduction to the Ecstasy Language](./lang-intro)
+
 Next: [Your first "Hello World!"](./lang-helloworld)
