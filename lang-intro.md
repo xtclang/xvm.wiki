@@ -97,4 +97,5 @@ A service represents a mutable domain of state. Mutable information can neither 
 
 That list of axioms may seem overwhelming at first, but the design will become increasingly obvious as each new concept is explained. Don't be afraid to come back and re-read this section from time to time as you work through the subsequent chapters.
 
-Next: [Creating your first module](./lang-module)
+| Next: [Creating your first module](./lang-module) 	|
+|-------------------	|
