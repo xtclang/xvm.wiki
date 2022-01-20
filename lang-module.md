@@ -151,4 +151,5 @@ MyApp m2 = this:module;
 * Ecstasy automatically provides an implementation of the [Module](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Module.x) interface for a module, and an implementation of the [Package](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Package.x) interface for a module. Not surprisingly, the `Module` interface extends the `Package` interface.
 
 
-Next: [Creating your first package](./lang-package)
+Prev: [Introduction to the Ecstasy Language](./lang-intro)
+Next: [Your first "Hello World!"](./lang-helloworld)
