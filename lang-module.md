@@ -1,35 +1,36 @@
 # Introduction
 
-An Ecstasy module is the unit of compilation, the unit of versioning, and the unit of deployment. As a result, a module is also a natural unit for project organization. As an example, here's a portion of the layout of the [core "ecstasy" module](https://github.com/xtclang/xvm/tree/master/ecstasy) from the Ecstasy project on GitHub:
+An Ecstasy module is the unit of compilation, the unit of versioning, and the unit of deployment. As a result, a module is also a natural unit for project organization. As an example, here's a small portion of the layout of the [core "ecstasy" module](https://github.com/xtclang/xvm/tree/master/lib_ecstasy) from the Ecstasy project on GitHub:
 
-    ./ecstasy
+    ./lib_ecstasy                  <- project
       |- src
       |  |- main
-      |     |- resources
+      |     |- resources           <- static resources 
       |     |  |- ...
-      |     |- x
-      |        |- module.x
-      |        |- annotations
-      |        |  |- Abstract.x
-      |        |  |- Override.x
-      |        |  |- Transient.x
-      |        |- collections
-      |        |  |- Array.x
-      |        |  |- Collection.x
-      |        |  |- List.x
-      |        |  |- Set.x
-      |        |- Boolean.x
-      |        |- Const.x
-      |        |- Enum.x
-      |        |- Exception.x
-      |        |- Object.x
-      |        |- Service.x
-      |        |- ...
+      |     |- x                   <- source code
+      |        |- ecstasy.x        <- module file
+      |        |- ecstasy
+      |           |- annotations
+      |           |  |- Abstract.x
+      |           |  |- Override.x
+      |           |  |- Transient.x
+      |           |- collections
+      |           |  |- Array.x
+      |           |  |- Collection.x
+      |           |  |- List.x
+      |           |  |- Set.x
+      |           |- Boolean.x
+      |           |- Const.x
+      |           |- Enum.x
+      |           |- Exception.x
+      |           |- Object.x
+      |           |- Service.x
+      |           |- ...
       |- LICENSE
       |- README.md
       |- build.gradle.kts
 
-Ecstasy source code is organized in `.x` files, which are text files using either ASCII or UTF-8 encoding. (An ASCII encoded file can be considered a UTF-8 encoded file that only uses the Unicode code-points up to 0x7F.) Ecstasy source files are organized hierarchically in a directory structure, matching the package structure within the module. In the example above, the "ecstasy" module contains packages such as "annotations" and "collections".
+Ecstasy source code is organized in `.x` files, which are text files using either ASCII or UTF-8 encoding. (All ASCII files are also legal UTF-8 files.) Ecstasy source files are organized hierarchically in a directory structure, matching the package structure within the module. In the example above, the "ecstasy" module contains packages such as "annotations" and "collections".
 
 The compiled form of an Ecstasy module is an `.xtc` file. An `.xtc` file is analogous to a .NET assembly, a Java `.JAR` file, or an executable file (or `.dll`/`.so`) built from C or C++. The file contains a compiled intermediate representation (IR) of the source code, which is portable to any supported machine/OS combination. It also contains all of the resources specified by the source code, including templates, HTML, images, data and configuration files, and even entire directory trees. For most applications, it is desirable that the entire application _could_ be deployable as a single `.xtc` file.
 
@@ -43,9 +44,9 @@ This allows a developer to use a single file for a tiny module, like the "Hello 
 
 Regardless of how that choice is made, and regardless of the number of directories and source files that make up a module, from the language's point of view, a module is treated as single unit, and it is compiled as if it were a single file. In other words, it would be an acceptable pre-processor implementation to take all of those files, and merge them together into one file (following the syntax rules of the language), and the compilation result would be identical (other than the file-name and line-number information used for stack traces and debugging).
 
-There are three different ways to name the file that contains the module declaration code:
+There are two ways to name the file that contains the module declaration code:
 
-* (**Warning**: This organization is planned, but not yet implemented!) The default naming rule for the module file is the unqualified module name, plus the `.x` extension. To split out any packages or classes that are nested within the module, they would be placed in a sub-directory whose name is the unqualified module name _without_ the `.x` extension. The following example shows the module `test`, a nested class `Profile` and package `util`, and a class `Runner` in the `util` package:
+* The default naming rule for the module file is the module name (either qualified like "`ecstasy.xtclang.org`", or unqualified like "`ecstasy`"), plus the `.x` extension. To split out any packages or classes that are nested within the module, they would be placed in a sub-directory whose name is the unqualified module name _without_ the `.x` extension. The following example shows the module `test`, a nested class `Profile` and package `util`, and a class `Runner` in the `util` package:
 
 ```
     ./testapp
