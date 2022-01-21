@@ -63,7 +63,7 @@ There are two ways to name the file that contains the module declaration code:
 
 * If the entire module is stuffed into a single `.x` file, then the name of the file does not have to match the name of the module. In this case, it would not be possible to break out contents of the module into their own separate files in a sub-directory.
 
-In the example above, note how similarly the nested package structure is to the module structure itself. There is one important difference, though: A package is often represented simply by the _presence_ of a directory. In other words, a sub-directory in a source tree implies the presence of a package of that same name. If the `util.x` package source file in the example above were deleted, then the compiler would infer the following code for the package: 
+In the example above, note how similarly the nested package structure is to the module structure itself. There is one important difference, though: A package is often represented simply by the _presence_ of a directory. In other words, a sub-directory in a source tree implies the presence of a package of that same name. If the `util.x` package source file in the example above were deleted, then the compiler would infer the following code for the package:
 
     package util
         {
@@ -132,8 +132,16 @@ Modules and packages can be annotated, extend an existing class, implement inter
 
         // ...
         }
-              
-In the above example, the package statement does create a package with `AddressBookDB` module, but that package is a reference (or redirect) to a different module, in the same way that a file name is used as a _mount point_ in UNIX or Linux. In other words, the `AddressBookDB` module contains an empty `oodb` package that itself acts as a reference to the `oodb.xtclang.org` module. The only two places in the Ecstasy language that allow the use of the qualified module name are in the `module` declaration statement, and in the `package` declaration statement when it specifies a module to import.     
+
+In the above example, the package statement does create a package with `AddressBookDB` module, but that package is a reference (or redirect) to a different module, in the same way that a file name is used as a _mount point_ in UNIX or Linux. In other words, the `AddressBookDB` module contains an empty `oodb` package that itself acts as a reference to the `oodb.xtclang.org` module. The only two places in the Ecstasy language that allow the use of the qualified module name are in the `module` declaration statement, and in the `package` declaration statement when it specifies a module to import.
+
+If you remember back to that initial Ecstasy "list of axioms", one was "_The Ecstasy language provides a core "ecstasy" module, which is automatically present in every type system._" The way that works is that every module implicitly contains a package named `ecstasy`, as if the following line of code were added to each module as part of its compilation:
+
+        package ecstasy import ecstasy.xtclang.org;
+
+Names are resolved by asking the code's _compiler context_ if it knows what the name means, and if it doesn't, then asking the next outer containing context, and so on, all the way out to the context of the module itself. So everywhere within a module, the name "ecstasy" will refer to the  `ecstasy.xtclang.org` module -- unless of course someone re-uses the name `ecstasy` for something else, which will obscure, or _shadow_, the package name.
+
+This approach to name resolution means that you can place constants, functions, type definitions, and even imports onto a package or module, and those names will be available everywhere within that context. It's a powerful way to achieve many of the useful benefits of globally defined names, without the downsides of actually having any "globals". 
 
 # Interesting Details
 
