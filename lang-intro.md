@@ -35,7 +35,7 @@ We're going to fly through these topics, laying out statements of fact without m
 
 ## Containers
 
-All execution of Ecstasy code occurs within an Ecstasy container; if Ecstasy code is running, it is running in an Ecstasy container.
+All execution of Ecstasy code occurs within an Ecstasy container; if Ecstasy code is running, it is running inside of an Ecstasy container.
 
 An Ecstasy container has a type system; all Ecstasy code running in a container is defined by and is part of that type system.
 
@@ -73,7 +73,7 @@ Immutability is an explicit part of the type system. A type knows if it is expli
 
 Each service belongs to a container.
 
-All execution of Ecstasy code occurs within an Ecstasy service; if Ecstasy code is running, it is running in an Ecstasy service in an Ecstasy container.
+All execution of Ecstasy code occurs within an Ecstasy service; if Ecstasy code is running, it is running as part of an Ecstasy service inside of an Ecstasy container.
 
 Each container is a service.
 
@@ -87,9 +87,9 @@ With respect to all other services, each service executes asynchronously, concur
 
 When a call is made to a service proxy, the service represented by the proxy creates a new fiber to execute the incoming call.
 
-All execution of Ecstasy code occurs within a fiber within an Ecstasy service; if Ecstasy code is running, it is running on a fiber in an Ecstasy service in an Ecstasy container.
+All execution of Ecstasy code occurs within a fiber within an Ecstasy service; if Ecstasy code is running, it is running on a fiber as part of an Ecstasy service inside of an Ecstasy container.
 
-Within a given service, only one fiber is permitted to be actively executing at a time.
+Within any service, at most one fiber is permitted to be executing at a time. Many fibers can exist concurrently within a service; when one stops executing (or is waiting for a different service to respond), another may begin executing.
 
 A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to state and all mutation of state can only occur within the service that owns that state. Any attempt to access or modify state of a different service occurs by proxy.
 
