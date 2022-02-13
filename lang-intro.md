@@ -89,7 +89,7 @@ When a call is made to a service proxy, the service represented by the proxy cre
 
 All execution of Ecstasy code occurs within a fiber within an Ecstasy service; if Ecstasy code is running, it is running on a fiber as part of an Ecstasy service inside of an Ecstasy container.
 
-Within any service, at most one fiber is permitted to be executing at a time. Many fibers can exist concurrently within a service; when one stops executing (or is waiting for a different service to respond), another may begin executing.
+Within any service, at most one fiber is permitted to be executing at a time. Many fibers can exist concurrently within a service; when one fiber stops executing (or is waiting for a different service to respond), another fiber within that service may begin executing.
 
 A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to state and all mutation of state can only occur within the service that owns that state. Any attempt to access or modify state of a different service occurs by proxy.
 
