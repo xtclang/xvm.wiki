@@ -29,7 +29,7 @@ And while there may be a few details that raise questions, there is probably not
             }
         }
 
-Yet this simple familiarity also hides some fundamental differences in the underlying model of execution that the Ecstasy language was designed to support. It is that model that we will attempt to briefly describe here, before we proceed to the easy  aspects of language syntax and structure. This fundamental model is important to lay out up front, because understanding it will make almost everything else seem secondary and inevitable -- in a word, obvious.
+Yet this simple familiarity also hides some fundamental differences in the design of the Ecstasy execution model. It is this model that we will briefly describe here, before we proceed on to the easy aspects of the language like _syntax_ and _structure_. This fundamental model is important to lay out up front, because understanding it will make almost everything else seem secondary and inevitable -- in a word, obvious.
 
 We're going to fly through these topics, laying out statements of fact without many supporting details. We promise that each of these topics will be examined in depth later in this language guide, but for now, try to accept these statements as axioms of the language -- even if these points temporarily raise more questions than they answer.
 
