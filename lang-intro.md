@@ -2,7 +2,7 @@
 
 When is the last time that you learned a new language? I mean, legitimately and truly _learned_ a new language, in detail, and in depth?
 
-It's not an easy undertaking for someone to learn a new language. Many of the words used to describe the new language will look and sound like words that you already know, but now each word seems to get a slightly different meaning, and some words contain surprising twists that seem incongruent with the meanings that you are already comfortable with. There may exist an entirely different set of assumptions about what words mean, how things work, what styles should be embraced, and what programming approaches should be avoided.
+It's not an easy undertaking to learn a new language. Many of the words used to describe the new language will look and sound like words that you already know, but now each word seems to have a slightly different meaning, and some words will contain surprising twists that aren't entirely obvious at first. It may seem like there's an entirely different set of assumptions about what words mean, how things work, what styles should be embraced, and what programming approaches should be avoided.
 
 It's this seemingly enormous chasm -- or perhaps, this minor crack in the sidewalk -- that this guide will help you safely cross. It will make the _unfamiliar_ seem simple and natural, and the _new_ and _different_ seem simultaneously obvious and necessary. That's a tall order, and if you think of anything along the way that can make the process simpler and clearer, please let us know on our [discussion forum](https://github.com/xtclang/xvm/discussions). The same goes for questions that you might have, or edits that we should incorporate.
 
@@ -39,9 +39,9 @@ All execution of Ecstasy code occurs within an Ecstasy container; if Ecstasy cod
 
 An Ecstasy container has a type system; all Ecstasy code running in a container is defined by and is part of that type system.
 
-Ecstasy containers are arranged hierarchically, like directories in a file system. But unlike a file system, it is not possible to navigate from a nested container to its parent container; a parent container is invisible and inaccessible to any of the containers nested within it. Nesting is recursive, and can be arbitrarily deep.
+Ecstasy containers are arranged hierarchically, like directories in a file system. But unlike a file system, it is not possible to navigate from a nested container up to its parent container; a parent container is invisible and inaccessible to any of the containers nested within it. Like directories, nesting is recursive, and can be arbitrarily deep.
 
-Type systems are both _closed_ and _immutable_. Closed means that there are no dangling pointers; it is illegal for a type system to not be fully consistent with itself, with all type compositions verifiable by the rules of the XVM. Immutable means that new code cannot be introduced within a type system on the fly; once a container is created, its type system is guaranteed to be immutable.
+Type systems are both _closed_ and _immutable_. Closed means that there are no dangling pointers; it is illegal for a type system to not be fully consistent with itself, and the type compositions in the type system are fully structurally _verifiable_ by the rules of the XVM. Immutable means that new code cannot be introduced within a type system on the fly; once a container is created, its type system is guaranteed to be immutable.
 
 New type systems can be created on the fly, and new nested containers can be created on the fly using those new type systems. As a result, it is possible to safely introduce new code, on the fly, into a running system -- but only in the form of a new container.
 
