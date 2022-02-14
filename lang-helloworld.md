@@ -36,9 +36,9 @@ The `void run()` looks like a function definition in C, but it is actually a _me
 
 The "`@Inject Console console`" declares a property on the module. The property's name is `console`, its type is [Console](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/io/Console.x), and it is annotated such that its value is injected by its parent ("host") container. In other words, the [@Inject](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/annotations/InjectedRef.x) annotation indicates: "This property will magically have a value at runtime".
 
-Support for injection is a fundamental component of the Ecstasy container model. From the original set of axioms, recall that "No native code can exist inside of an Ecstasy container." If it were not possible _inject_ a console into a container, then it would be impossible to print "Hello World" (or anything else) to the screen. Nor would it be possible to create a socket, read or write a file, access a database, and so on. All access to storage, the network, and literally **any** OS or hardware capability must be injected, because otherwise that functionality cannot be present within a container.
+Support for injection is a fundamental component of the Ecstasy container model. From the original set of axioms, recall that "No native code can exist inside of an Ecstasy container." If it were not possible to _inject_ a console into a container, then it would be impossible to print "Hello World" (or anything else) to the screen. Furthermore, it would not be possible to create a socket, read or write a file, access a database, and anything else that would require talking to the operating system or to a native library or application. All access to storage, the network, and literally **any** OS or hardware capability must be injected, because otherwise that functionality cannot be present within a container.
 
-And so that one remaining line of code in the module that calls `console.println` is fairly self-explanatory: It prints out the String "Hello World!", using the injected console capability.
+Finally, we get to that one remaining line of code in the module that calls `console.println`, which is fairly self-explanatory: It prints out the String "Hello World!", using the `Console` capability that was injected into the `console` property.
                                                                                                                                   
 Assuming that this module is stored in a file `HelloWorld.x`, and that you are in a terminal/shell/command window with the current directory already configured to the location of `HelloWorld.x`, then compile the module using the following command:
 
@@ -61,8 +61,8 @@ Note: If you do not have the handy `xtc` and `xec` commands already configured, 
 When we run the `HelloWorld` module from the command line, as shown above, the following things happen:
       
 * The Ecstasy runtime is started, and it creates its root container using a type system that includes the `ecstasy.xtclang.org` module. 
-* The Ecstasy runtime then creates the host container, which will run the host module (which is [host.x](https://github.com/xtclang/xvm/blob/master/lib_host/src/main/x/host.x) in the prototype). This container shares the same `ecstasy.xtclang.org` module that was loaded by its parent container. 
-* The host module then loads the `HelloWorld` module, and constructs a new type system that includes the `HelloWorld` module; it also shares the same `ecstasy.xtclang.org` module that is already loaded.
+* The Ecstasy runtime then creates the host container, which will run the host module (which is [host.x](https://github.com/xtclang/xvm/blob/master/lib_host/src/main/x/host.x) in the prototype). The root container _shares_ the `ecstasy.xtclang.org` module into the host container.
+* The host module then loads the `HelloWorld` module, and constructs a new type system that includes the `HelloWorld` module; to form the new type system, the host also _shares_ the `ecstasy.xtclang.org` module that the root container shared with it.
 * The host constructs a new container using that newly constructed type system.
 * The runtime automatically instantiates the singleton instance of the `HelloWorld` module in that type system.
 * The host invokes the method named `run()` on that singleton instance.
