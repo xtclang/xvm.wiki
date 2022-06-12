@@ -36,13 +36,13 @@ The compiled form of an Ecstasy module is an `.xtc` file. An `.xtc` file is anal
 
 # Organization
 
-Like directories in a file system, modules are hierarchical. A module can contain packages and classes, and packages can in turn contain more packages and classes, and classes can contain more classes. And -- not surprisingly! -- modules and packages are actually just specialized classes themselves.
+Like directories in a file system, modules are hierarchical. A module can contain packages and classes, and packages can in turn contain more packages and classes, and classes can contain more classes. Modules and packages are just two special forms of classes!
 
-An entire module and everything that it contains _can_ be organized within a single `.x` file -- even if it contains thousands of packages and classes! At the other extreme, the module can be maximally spread out across files, with one file for each module, package, and class, organized in a directory hierarchy that corresponds to the module's own hierarchy. Or the organization can fall anywhere between those two extremes, with some packages and classes being split out into their own `.x` files and directories, and others defined "inline" within the parent module, package, or class definition.
+An entire module and everything that it contains _can_ be organized within a single `.x` file -- even if it contains thousands of packages and classes! At the other extreme, the module can be maximally spread out across files, with one file for each module, package, and class, organized in a directory hierarchy that corresponds to the module's own hierarchy. Or the source code organization can fall anywhere between those two extremes, with some packages and classes being split out into their own `.x` files and directories, and others defined "inline" within the parent module, package, or class definition.
 
 This allows a developer to use a single file for a tiny module, like the "Hello World!" example. It also allows very large modules to be organized in a manner that is conducive to team development and version control systems. And it allows for small classes to be defined within the class' enclosing namespace, without requiring each class to be split out into a tiny file of its own.
 
-Regardless of how that choice is made, and regardless of the number of directories and source files that make up a module, from the language's point of view, a module is treated as single unit, and it is compiled as if it were a single file. In other words, it would be an acceptable pre-processor implementation to take all of those files, and merge them together into one file (following the syntax rules of the language), and the compilation result would be identical -- other than the file-name and line-number information used for stack traces and debugging.
+Regardless of how that choice is made, and regardless of the number of directories and source files that make up a module, from the language's point of view, a module is treated as single unit, and it is compiled as if it were a single file. In other words, it would be perfectly acceptable for a compiler pre-processor to take all of those files, and merge them together into one giant file (following the syntax rules of the language), and the compilation result would be identical -- other than the file-name and line-number information used for stack traces and debugging.
 
 There are two ways to name the file that contains the module declaration code:
 
@@ -83,7 +83,10 @@ The syntax for declaring a module or a package is the same syntax as declaring a
         // could be placed right here
         }
 
-As you can imagine, the use of the domain name as part of the qualified module name is intended to support Internet module repositories, private key module signing with public key validation, and so on.
+The use of the domain name as part of the qualified module name is quite purposeful; here are some intended uses for leveraging the domain name:
+
+* The basis for Internet module repositories, and downloading modules by their names; and
+* The basis for private key module signing with public key validation.
 
 It is helpful to think of a module in the way that you would think of a storage drive: The module corresponds to the root of the storage, packages are like directories within that storage, and classes are like files in those directories. The analogy is flawed, but it does provide a basis for visualizing the structure of a module. For example, the following module `M` contains the package `P1` that contains the package `P2` that contains the class `C`:
 
@@ -102,7 +105,7 @@ It is helpful to think of a module in the way that you would think of a storage 
 
 This guide is intended to help developers quickly get acquainted with the language, and not as an exhaustive examination of all possible syntactic variations, so we won't go into arcane `module` and `package` examples with generic type parameters, constructor parameters, and so on. For future reference, just remember that all of the bells and whistles that can be applied to classes, can also be applied to modules and packages, with only a few exceptions.
 
-There is one fundamental syntax difference, which has bitten many first-time Ecstasy programmers: No code is permitted to be outside of the module structure itself, and that means that no statements -- _not even an_ `import` _statement_ -- can occur in the module source code file before the `module` statement itself. For example, this is illegal:
+There is one fundamental syntax difference, which has bitten many first-time Ecstasy programmers: No code is permitted to be outside of the module structure itself, and that means that no statements -- _not even an_ `import` _statement_ -- can occur in the module source code file before the `module` statement itself. (_NOTE: This restriction is likely to be removed._) For example, this is currently illegal:
 
     import ecstasy.collections.ReverseList;     // <- error
     module MyApp
@@ -133,13 +136,13 @@ Modules and packages can be annotated, extend an existing class, implement inter
         // ...
         }
 
-In the above example, the package statement does create a package with `AddressBookDB` module, but that package is a reference (or redirect) to a different module, in the same way that a file name is used as a _mount point_ in UNIX or Linux. In other words, the `AddressBookDB` module contains an empty `oodb` package that itself acts as a reference to the `oodb.xtclang.org` module. The only two places in the Ecstasy language that allow the use of the qualified module name are in the `module` declaration statement itself, and in the `package` declaration statement when it used to specify a module to import.
+In the above example, the package statement does create a package with `AddressBookDB` module, but that package is just a reference (or a _redirect_) to a different module, in the same way that a file name is used as a _mount point_ in UNIX or Linux. In other words, the `AddressBookDB` module contains an empty `oodb` package that itself acts as a reference to the `oodb.xtclang.org` module. The only two places in the Ecstasy language that allow the use of the qualified module name are in the `module` declaration statement itself, and in the `package` declaration statement when it used to specify a module to import.
 
 If you remember back to that initial Ecstasy "list of axioms", one was "_The Ecstasy language provides a core "ecstasy" module, which is automatically present in every type system._" The way that works is that every module implicitly contains a package named `ecstasy`, as if the following line of code were added to each module as part of its compilation:
 
         package ecstasy import ecstasy.xtclang.org;
 
-During compilation, names are resolved by asking the code's _compiler context_ if it knows what the name means, and if it doesn't, then asking the next outer containing context, and so on, all the way out to the context of the module itself. So everywhere within a module, the name "ecstasy" will refer to the `ecstasy.xtclang.org` module -- unless of course someone re-uses the name `ecstasy` for something else, which will obscure, or _shadow_, the package name.
+During compilation, names are resolved by asking the code's _compiler context_ if it knows what the name means, and if it doesn't, then asking the next outer containing context, and so on, all the way out to the context of the module itself. So everywhere within a module, the name "ecstasy" will refer to the `ecstasy.xtclang.org` module -- unless of course someone re-uses the name `ecstasy` for something else, which will obscure (i.e. _shadow_) the package name.
 
 This approach to name resolution means that you can place constants, functions, type definitions, and even imports onto a package or module, and those names will be available everywhere within that context. It's a powerful way to achieve many of the useful benefits of globally defined names, without the downsides of actually having any "globals". 
 
