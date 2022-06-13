@@ -19,7 +19,10 @@ In the previous chapter, we introduced the `module` keyword; its syntax, particu
     static class HelloWorld
             implements immutable Module
         {
-        // paste in reams of code here to implement the entire Module interface
+        // every module contains the "ecstasy" package
+        package ecstasy import ecstasy.xtclang.org;
+
+        // paste in lots of code here that implement the Module interface
         // ...
 
         // and here's the four lines of code for doing "Hello World!"
