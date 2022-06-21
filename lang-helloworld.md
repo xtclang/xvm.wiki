@@ -43,13 +43,7 @@ Support for injection is a fundamental component of the Ecstasy container model.
 
 Finally, we get to that one remaining line of code in the module that calls `console.println`, which is fairly self-explanatory: It prints out the String "Hello World!", using the `Console` capability that was injected into the `console` property.
                                        
-To compile and run this example, you will need the compile (`xtc`) and run (`xec`) commands that come with the Ecstasy Development Kit (XDK). If you haven't already installed the XDK, you can do so using a package manager:
-
-* On macOS, the XDK is installed by [Homebrew](https://brew.sh/); if you don't already have Homebrew, we encourage you to install it, and then run the following command: `brew tap xtclang/xvm && brew install xdk-latest`
-
-* On Linux, you can also use [Homebrew](https://brew.sh/) as described above for macOS. _Both `apt` and `sdk` support are coming soon. In the meantime, clone the [https://github.com/xtclang/xvm/] git repository and build the XDK using Gradle_.
-
-* On Windows, _winget support is coming soon. In the meantime, clone the [https://github.com/xtclang/xvm/] git repository and build the XDK using Gradle_.
+To compile and run this example, you will need the compile (`xtc`) and run (`xec`) commands that are installed with the Ecstasy Development Kit (XDK). If you haven't already installed the XDK, download a release from [Github](https://github.com/xtclang/xvm/releases), or get the latest build from [xtclang.org](https://xtclang.org/xdk-latest.html).
 
 Assuming that this module is stored in a file `HelloWorld.x`, and that you are in a terminal/shell/command window with the current directory already configured to the location of `HelloWorld.x`, then compile the module using the following command:
 
@@ -88,5 +82,5 @@ While the Ecstasy HelloWorld.x module has access to:
 
 And that's it.
 
-| Prev: [Creating your first module](./lang-module) 	| Next: [some awesome topic](./lang-???) 	 |
-|--------------------	|------------------------------------------|
+| Prev: [Creating your first module](./lang-module)	| Next: [Understanding classes](./lang-classes)	|
+|--------------------------------------------------	|----------------------------------------------	|
