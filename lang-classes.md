@@ -19,7 +19,7 @@ Classes are the blueprints for objects.
 
 If an object exists, it exists because there was a blueprint that was used to create it. As in Java and C#, if an object of some class `C` exists, then it probably exists because some code that contains the expression "`new C()`" was executed. There are other ways to create objects, but for now, let's keep it simple, and just pretend that they were all created using `new`.
 
-So, a blueprint for an object is called the object's _class_. And `new`-ing an object is called _instantiation_, as in:
+A blueprint for an object is called the object's _class_. And `new`-ing an object is called _instantiation_, as in:
 
 * "_... the object was instantiated from the class_"
 * "_instantiating the object_ ..."
@@ -27,18 +27,32 @@ So, a blueprint for an object is called the object's _class_. And `new`-ing an o
 * "_creating an instance of the class_ ..."
 * etc.
 
-A _concrete class_ is a set of blueprints that is complete enough to be used to instantiate an object. An _abstract class_ is a set of blueprints that lacks sufficient information on its own to instantiate an object. But don't think of an abstract class as a failure, like not finishing your homework! Instead, think about an abstract class as a useful design that you can use as a piece of a more complete design; in other words, abstract classes are reusable building blocks.
+A _concrete class_ is a set of blueprints that is complete enough to be used to instantiate an object. An _abstract class_ is a set of blueprints that lacks sufficient information on its own to instantiate an object. But don't think of an abstract class as a failure, like not finishing your homework! Instead, think about an abstract class as some useful piece of design that you can use in a more complete design; in other words, abstract classes are reusable building blocks.
 
 There are a few different reasons why a class may be abstract:
 
-* A class that is declared with the `interface` keyword is always abstract, as is the name of an enumeration such as `Boolean`.
-* A mixin is also considered to be abstract, because it needs to be _mixed into_ another class in order to form an instantiable class.
-* A class can be annotated with the `@Abstract` annotation in order to explicitly mark it as abstract.
-* A class may simply be missing some necessary information, in which case the compiler may mark it as abstract instead of producing a compilation error.
+* A class that is declared with the `interface` keyword is always abstract.
+* The class representing an entire enumeration, such as `Boolean`, is always abstract. (The enumeration values, like `True` and `False`, are singleton const concrete sub-classes of the enumeration.)
+* A mixin is abstract, because it needs to be _mixed into_ another class in order to form an instantiable class.
+* A class can be annotated with the `@Abstract` annotation in order to make it explicitly abstract.
+* Instead of producing a compilation error, the compiler may mark a class as abstract if the class is missing some necessary design information, but no one is attempting to instantiate it.
 
-Regardless, all objects come from concrete classes; if an object exists, it has a concrete class.
+There are two truisms related to objects and classes:
 
-In Ecstasy, everything is an object. Even classes. But don't let this confuse you: In Ecstasy, anything that exists and you can do something with is an object. Since classes exist, and you can do something with them, they are objects.
+* All objects are instantiated from concrete classes; if an object exists, it is an instance of a concrete class.
+* Everything is an object -- even classes! But don't let this confuse you: In Ecstasy, anything that exists and you can do something with is an object. Since classes exist, and you can do something with them, they are objects.
+
+And finally, there are only a few ways that classes are used:
+
+* Classes are used for organization. That means that the name of a class can be used to tell the compiler where to look for another name. For example, the compiler understands that `FPNumber.PI` refers to the named value `PI` that is defined within the class `FPNumber`.
+* Classes are used to instantiate objects, such as in the code: `return new User(id);`.
+* Classes are actual objects, such as the name `Boolean` in the code: `Class boolclass = Boolean;`.
+* A class with a singleton value makes that value available via the name of the class. Two obvious examples that we have already discussed are a module class, `Module m = HelloWorld;`, and the values of an enumeration: `Boolean value = True;`.
+* The name of a class can be used to indicate the corresponding _type_. In the example immediately above, `Boolean value = True;`, the class name `Boolean` is used to specify the _type_ of a variable. We'll cover the concept of types in the next chapter.
+
+# Composing Classes: How to build a blueprint
+
+TODO
 
 | Prev: [Your first "Hello World!"](./lang-helloworld)	| Next: [Understanding types](./lang-types)	|
 |-----------------------------------------------------	|----------------------------------------------	|
