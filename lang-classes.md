@@ -53,9 +53,14 @@ And finally, there are only a few ways that classes themselves are used:
 
 # Composing Classes: How to build a blueprint
 
-This guide is meant as an introduction to the Ecstasy language, and not a definitive syntax reference. In other words, we want to somehow convey 95% of the useful information that a definitive syntax reference would give you, while somehow spewing 95% fewer words and unveiling 95% less complexity. To help us get there, we've already explained that many of the syntax choices in Ecstasy were purposefully based on Java and C#; we hope that developers can rely on their existing Java and C# knowledge to _assume_ the correct Ecstasy syntax, when in doubt. But there are certainly some syntactic differences.
+This guide is meant as an introduction to the Ecstasy language, and not a definitive syntax reference. In other words, we want to somehow convey 90% of the useful information that a definitive syntax reference would give you, while somehow spewing 90% fewer words and unveiling 90% less complexity. To help us get there, we've already explained that many of the syntax choices in Ecstasy were purposefully based on Java and C#; we hope that developers can rely on their existing Java and C# knowledge to _assume_ the correct Ecstasy syntax, when in doubt. But of course, there are _some_ syntactic differences.
 
-A class is defined by (i) its form, (ii) its name, (iii) its building blocks, and (iv) its contents. The form of the class includes the keyword (`class`, `const`, `enum`, etc.) used to define it, as well as the optional -- and rarely-used -- modifiers `public`, `private`, `protected`, and `static`. The name of the class is a simple (one part) name; the only exception is the name of a module, which may be qualified like an Internet domain name, such as `MyApp.mycompany.com`. The building blocks may include annotations, a super class, a list of implemented and/or delegated interfaces, and incorporated mixins. The contents of a class may include: type parameters, constructors, methods, functions, properties, constants, typedefs, and classes.
+So how is a class defined?
+
+* The class' _form_ includes the keyword (`class`, `const`, `enum`, etc.) used to define it, as well as the optional -- and rarely-used -- modifiers `public`, `private`, `protected`, and `static`.
+* The class' _name_ is a simple (one part) name; the exception to this rule is the name for a module, which may be qualified like an Internet domain name, such as `MyApp.mycompany.com`.
+* The class' _building blocks_ may include annotations, a super class, a list of implemented and/or delegated interfaces, and incorporated mixins.
+* The class' _contents_ may include: type parameters, constructors, methods, functions, properties, constants, typedefs, and classes.
 
 Let's take a look at how building blocks are used. We'll start with the well-known class, [HashMap](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/HashMap.x), from the Ecstasy core library:
 
