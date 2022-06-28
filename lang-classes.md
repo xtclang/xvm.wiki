@@ -69,9 +69,9 @@ Let's take a look at how building blocks are used. We'll start with the well-kno
             implements Replicable
             incorporates CopyableMap.ReplicableCopier<Key, Value>
 
-Everything here would seem quite at home in either Java (`HashMap<K,V>`) or C# (`Dictionary<TKey,TValue>`), except for the `incorporates` clause. While designing mixins is not a beginner-level topic, you can think of the `incorporates` clause as being similar to the `extends` clause in some ways: `extends` specifies a named _super-class_ that this class _inherits_ from, while `incorporates` specifies a mixin that has functionality that we want to assimilate in a borg-like manner.
+Everything here would seem quite at home in either Java (`HashMap<K,V>`) or C# (`Dictionary<TKey,TValue>`), except for the `incorporates` clause. While designing mixins is not a beginner-level topic, you can think of the `incorporates` clause as being similar to the `extends` clause in some ways: `extends` specifies a named _super-class_ that this class _inherits_ from, while `incorporates` specifies a mixin that has functionality that we want to assimilate in a Borg-like manner.
 
-Stylistically, CamelCase is used for class and type names, and type parameters are named using their natural names (instead of a first letter thereof), and without an extra "T" glued to the front.
+Stylistically, CamelCase is used for class and type names, and type parameters use _natural_ names like "`Key`", instead of a first letter thereof, and they do _not_ have an extra "T" glued to the start of their name. There's a very important point hidden here, so let's make it obvious: There is no difference in Ecstasy between the type of `Key` and the type of `Int`. That's why they are written out in the same manner, capitalized in the same manner, and so on. They are both named types, and to pretend otherwise would be strange and confusing.
 
 Interfaces are defined similarly to Java's syntax, including the use of the `extends` keyword instead of `implements` (or C#'s `:`) when listing super-interfaces; here is the [List](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) interface:
 
