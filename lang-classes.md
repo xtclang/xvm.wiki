@@ -106,9 +106,9 @@ Let's look at where it is used, by the class [ListMap](https://github.com/xtclan
 
 This is, by far, the most complicated example that we have examined. Note that `ListMap` does not require that its `Key` be `Hashable`, but yet it incorporates `ListMapIndex`, which as we just noted requires its `Key` to be `Hashable`! So let's examine that `incorporates` line closely:
 
-    incorporates <b>conditional</b> ListMapIndex<Key extends immutable Hashable, Value>
+    incorporates conditional ListMapIndex<Key extends immutable Hashable, Value>
 
-Note the `conditional` keyword: `ListMap` is defining a blueprint that says: "If my `Key` type is an `immutable Hashable` type, then (and only then) automatically incorporate the `ListMapIndex` into the class." Pause for a moment to think about what is happening here: It is _as if_ the class is altered based on the type of `Key` that the `ListMap` is instantiated with!
+Note the addition of the `conditional` keyword: `ListMap` is defining a blueprint that says: "If my `Key` type is an `immutable Hashable` type, then (and only then!) automatically incorporate the `ListMapIndex` into my class." Pause for a moment to think about what is happening here: It is _as if_ the class is being automatically altered _based on the type of_ `Key` that the `ListMap` is instantiated with!
 
 There is one more way to specify a building block, which is the `delegates` clause, seen here in the [const ChickenOrEggMapping](https://github.com/xtclang/xvm/blob/master/lib_json/src/main/x/json/mappings/ChickenOrEggMapping.x) class, shown here in full:
 
@@ -123,7 +123,7 @@ There is one more way to specify a building block, which is the `delegates` clau
             }
         }
 
-The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code.
+The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts justd like a chicken, even though it was constructed with only an egg! 
 
 # Class Contents
 
