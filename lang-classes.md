@@ -54,7 +54,7 @@ And finally, there are only a few ways that classes are used:
 
 This guide is meant as an introduction to the Ecstasy language, and not a definitive syntax reference. In other words, we want to somehow convey 95% of the useful information that a definitive syntax reference would give you, while somehow spewing 95% fewer words and unveiling 95% less complexity. To help us get there, we've already explained that many of the syntax choices in Ecstasy were purposefully based on Java and C#; we hope that developers can rely on their existing Java and C# knowledge to _assume_ the correct Ecstasy syntax, when in doubt. But there are certainly some syntactic differences.
 
-A class is defined by (i) its form, (ii) its name, (iii) its building blocks, and (iv) its contents. The form of the class includes the keyword (`class`, `const`, `enum`, etc.) used to define it, as well as the optional -- and rarely-used -- modifiers `public`, `private`, `protected`, and `static`. The name of the class is a simple (one part) name; the only exception is the name of a module, which may be qualified like an Internet domain name, such as `MyApp.mycompany.com`. The building blocks may include annotations, a super class, a list of implemented and/or delegated interfaces, and incorporated mixins. The contents of a class may include: constructors, methods, functions, properties, constants, typedefs, and classes.
+A class is defined by (i) its form, (ii) its name, (iii) its building blocks, and (iv) its contents. The form of the class includes the keyword (`class`, `const`, `enum`, etc.) used to define it, as well as the optional -- and rarely-used -- modifiers `public`, `private`, `protected`, and `static`. The name of the class is a simple (one part) name; the only exception is the name of a module, which may be qualified like an Internet domain name, such as `MyApp.mycompany.com`. The building blocks may include annotations, a super class, a list of implemented and/or delegated interfaces, and incorporated mixins. The contents of a class may include: type parameters, constructors, methods, functions, properties, constants, typedefs, and classes.
 
 Let's take a look at how building blocks are used. We'll start with the well-known class, [HashMap](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/HashMap.x), from the Ecstasy core library:
 
@@ -104,7 +104,7 @@ This is, by far, the most complicated example that we have examined. Note that `
 
 Note the `conditional` keyword: `ListMap` is defining a blueprint that says: "If my `Key` type is an `immutable Hashable` type, then (and only then) automatically incorporate the `ListMapIndex` into the class." Pause for a moment to think about what is happening here: It is _as if_ the class is altered based on the type of `Key` that the `ListMap` is instantiated with!
 
-There is one more way to specify a building block, which is the `delegates` clause, seen here in the [const ChickenOrEggMapping](https://github.com/xtclang/xvm/blob/master/lib_json/src/main/x/json/mappings/ChickenOrEggMapping.x) class:
+There is one more way to specify a building block, which is the `delegates` clause, seen here in the [const ChickenOrEggMapping](https://github.com/xtclang/xvm/blob/master/lib_json/src/main/x/json/mappings/ChickenOrEggMapping.x) class, shown here in full:
 
     const ChickenOrEggMapping<Serializable>(function Mapping<Serializable>() egg)
             delegates Mapping<Serializable>(chicken)
@@ -117,9 +117,20 @@ There is one more way to specify a building block, which is the `delegates` clau
             }
         }
 
-The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read line of code.
+The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code.
 
 # Class Contents
+
+As stated above, the contents of a class are: type parameters, constructors, methods, functions, properties, constants, typedefs, and classes. Let's split these into two groups:
+
+| `class`-level<br/>(`static`, no `this` required)  | `object` instance-specific<br/>(`this` required) |
+| ------------------------------------------------- | ------------------------------------------------ |
+|                                                   | type parameters                                  |
+|                                                   | constructors                                     |
+| functions                                         | methods                                          |
+| constants                                         | properties                                       |
+| typedefs*                                         | typedefs*                                        |
+| static child classes                              | virtual child classes                            |
 
 TODO
 
