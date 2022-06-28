@@ -12,7 +12,7 @@ To begin learning the Ecstasy language, start here: [Introduction to the Ecstasy
 * [Understanding classes](./lang-classes) (_in progress_)
 * [Understanding types](./lang-types) (_in progress_)
 
-For additional articles discussing the language, its background, and a general overview, see the Ecstasy blog at [xtclang.org](https://xtclang.blogspot.com/2016/11/welcome-to-ecstasy-language-first.html):
+For additional articles discussing the language, its background, and a general overview, see the Ecstasy blog at [xtclang.blogspot.com](https://xtclang.blogspot.com/2016/11/welcome-to-ecstasy-language-first.html):
 
 * [Introduction](https://xtclang.blogspot.com/2019/04/signs-of-spring.html)
 * [Modules Overview](https://xtclang.blogspot.com/2019/04/ecstasy-modules.html)
