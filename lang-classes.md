@@ -156,12 +156,16 @@ There's a lot to explain here, and there's no simple way to explain it. Let's st
 
 Notice that each one of these items is unrelated to its containing class, other than happening to exist syntactically within it:
 
-* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`. And in case you are wondering: Yes, the name `addOne` references an actual function object.
-* The constant `One` has a value unrelated to any instance of `Example`.
-* The typedef `Text` is always a `String`, and is not based on or related to any instance of the `Example` class.
-* The const class `Point` can be constructed without having an instance of `Example`, and it does not have a reference to any instance of the `Example` class.
+* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`. And in case you are wondering: Yes, the name `Example.addOne` references an actual function object.
+* The constant `Example.One` has a value unrelated to any instance of `Example`.
+* The typedef `Example.Text` is always a `String`, and is not based on or related to any instance of the `Example` class.
+* The const class `Example.Point` can be constructed without having an instance of `Example`, and it does not have a reference to any instance of the `Example` class.
 
-Each of these items can be referenced directly without having an instance of `Example`. These are examples of the `Example` class being used as a means of organization ("_somewhere to put stuff_"), and not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is just an organizational container of other stuff. As we covered previously, classes within a package can be pasted inside the body of the package code itself, just like `Point` is located inside of `Example`, and the relationship is very similar. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above.
+Each of these items can be referenced directly without having an instance of `Example`. This is an `Example` (no pun intended) of a class being used as a means of organization ("_somewhere to put stuff_"), and is not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is an organizational container of other stuff. As we covered previously, classes within a package can be pasted inside the body of the package code itself, just like `Point` is located inside of `Example`, and the relationship is very similar. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above!
+
+So with that out of the way, let's look at the instance-specific contents of a class.
+
+# Instance-Specific Class Contents
 
 TODO
 
