@@ -104,7 +104,7 @@ Let's look at where it is used, by the class [ListMap](https://github.com/xtclan
             incorporates conditional ListMapIndex<Key extends immutable Hashable, Value>
             incorporates conditional MapFreezer<Key extends immutable Object, Value extends Shareable>
 
-This is, by far, the most complicated example that we have examined. Note that `ListMap` does not require that its `Key` be `Hashable`, but yet it incorporates `ListMapIndex`, which as we just noted requires its `Key` to be `Hashable`! So let's examine that `incorporates` line closely:
+This is, by far, the most complicated example that we have examined. Note that `ListMap` does not require that its `Key` be `Hashable`, but yet it incorporates `ListMapIndex`, which as we just noted **requires** its `Key` to be `Hashable`! So let's examine that `incorporates` line closely:
 
     incorporates conditional ListMapIndex<Key extends immutable Hashable, Value>
 
@@ -123,7 +123,7 @@ There is one more way to specify a building block, which is the `delegates` clau
             }
         }
 
-The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts justd like a chicken, even though it was constructed with only an egg! 
+The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts just like a chicken, even though it was constructed with only an egg! 
 
 # Class Contents
 
@@ -138,7 +138,7 @@ As stated above, the contents of a class are: type parameters, constructors, met
 | typedefs*                                         | typedefs*                                        |
 | static child classes                              | virtual child classes                            |
 
-There's a lot to explain here, and there's no simple way to explain it. Let's start by illustrating the "no `this` required" column:
+There's a lot to explain here, and there's no simple way to explain it. Let's start by illustrating the "no `this` required" column, which is the simple part of this topic:
 
     class Example
         {
@@ -154,13 +154,14 @@ There's a lot to explain here, and there's no simple way to explain it. Let's st
         static const Point(Int x, Int y);
         }
 
-Notice that each one of these is unrelated to its containing class:
+Notice that each one of these items is unrelated to its containing class, other than happening to exist syntactically within it:
 
-* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`.
-* The constant `One` has a value unrelated to any instance of `Example`, and it can be obtained without having an instance of `Example`.
-* The typedef `Text` is always a `String`, and is not based on an instance of `Example`.
-* The const class `Point` can be constructed without having an instance of `Example`.
+* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`. And in case you are wondering: Yes, the name `addOne` references an actual function object.
+* The constant `One` has a value unrelated to any instance of `Example`.
+* The typedef `Text` is always a `String`, and is not based on or related to any instance of the `Example` class.
+* The const class `Point` can be constructed without having an instance of `Example`, and it does not have a reference to any instance of the `Example` class.
 
+Each of these items can be referenced directly without having an instance of `Example`. These are examples of the `Example` class being used as a means of organization ("_somewhere to put stuff_"), and not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is just an organizational container of other stuff. As we covered previously, classes within a package can be pasted inside the body of the package code itself, just like `Point` is located inside of `Example`, and the relationship is very similar. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above.
 
 TODO
 
