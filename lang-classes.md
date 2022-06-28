@@ -132,7 +132,32 @@ As stated above, the contents of a class are: type parameters, constructors, met
 | typedefs*                                         | typedefs*                                        |
 | static child classes                              | virtual child classes                            |
 
+There's a lot to explain here, and there's no simple way to explain it. Let's start by illustrating the "no `this` required" column:
+
+    class Example
+        {
+        static Int addOne(Int n)
+            {
+            return n+One;
+            }
+            
+        static Int One = 1;
+        
+        typedef String as Text;
+        
+        static const Point(Int x, Int y);
+        }
+
+Notice that each one of these is unrelated to its containing class:
+
+* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`.
+* The constant `One` has a value unrelated to any instance of `Example`, and it can be obtained without having an instance of `Example`.
+* The typedef `Text` is always a `String`, and is not based on an instance of `Example`.
+* The const class `Point` can be constructed without having an instance of `Example`.
+
+
 TODO
+
 
 | Prev: [Your first "Hello World!"](./lang-helloworld)	| Next: [Understanding types](./lang-types)	|
 |-----------------------------------------------------	|----------------------------------------------	|
