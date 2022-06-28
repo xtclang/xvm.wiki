@@ -71,26 +71,26 @@ Let's take a look at how building blocks are used. We'll start with the well-kno
 
 Everything here would seem quite at home in either Java (`HashMap<K,V>`) or C# (`Dictionary<TKey,TValue>`), except for the `incorporates` clause. While designing mixins is not a beginner-level topic, you can think of the `incorporates` clause as being similar to the `extends` clause in some ways: `extends` specifies a named _super-class_ that this class _inherits_ from, while `incorporates` specifies a mixin that has functionality that we want to assimilate in a Borg-like manner.
 
-Stylistically, CamelCase is used for class and type names, and type parameters use _natural_ names like "`Key`", instead of a first letter thereof, and they do _not_ have an extra "T" glued to the start of their name. There's a very important point hidden here, so let's make it obvious: There is no difference in Ecstasy between the type of `Key` and the type of `Int`. That's why they are written out in the same manner, capitalized in the same manner, and so on. They are both named types, and to pretend otherwise would be strange and confusing.
+Stylistically, CamelCase is used for class and type names, and type parameters use _natural_ names like "`Key`", instead of a first letter thereof, and they do _not_ have an extra "T" glued to the start of their name. There's a very important point hidden here, so let's make it obvious: There is no conceptual difference in Ecstasy between the type of `Key` and the type of `Int`. That's why they are written out in the same manner, capitalized in the same manner, and so on. They are both named types, and to pretend otherwise would be strange and confusing.
 
-Interfaces are defined similarly to Java's syntax, including the use of the `extends` keyword instead of `implements` (or C#'s `:`) when listing super-interfaces; here is the [List](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) interface:
+Interfaces are defined similarly to Java's syntax, including the use of the `extends` keyword instead of `implements` (or C#'s `:`) when listing super-interfaces. Here is the well-known [List](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) interface, for example:
 
     interface List<Element>
             extends Collection<Element>
             extends UniformIndexed<Int, Element>
             extends Sliceable<Int>
 
-In addition to the items already covered, one thing immediately stands out compared to Java and C#: In Ecstasy, `Int` is a class, and as such, it is capitalized with CamelCase just like every other type and class name. Ecstasy does not have an "int" or any other "primitive" types; all Ecstasy values are objects, including things as simple as bits, bytes, booleans, characters, and integers, and those objects all have classes from which they are instantiated.
+In addition to the items already covered, one thing immediately stands out compared to Java and C#: In Ecstasy, `Int` is a class, and as such, it is capitalized with CamelCase just like every other type and class name. Ecstasy does not have an "int" or any other "primitive" types; all Ecstasy values are objects, including things as simple as bits, bytes, booleans, characters, and integers, and those objects all have classes from which they are instantiated. To communicate this to the reader of the code, we write out and capitalize `Int` and `Boolean`, just as we did with `Key`.
 
-Here is an example declaration of a mixin, [ListFreezer](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListFreezer.x), whose job it is to add the ability to freeze to any `List`: 
+Here is an example declaration of a mixin, [ListFreezer](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListFreezer.x), whose job it is to add the ability to freeze (i.e. "_make it immutable_") to any `List`: 
 
     mixin ListFreezer<Element extends Shareable>
             into List<Element> + CopyableCollection<Element>
             implements Freezable
 
-Correction: Not _any_ `List`. The `Element` type of the `List` must be `Shareable`, and the `into` clause specifies that the mixin can only be applied to a `List` that is also a `CopyableCollection`; this is how a mixin defines its constraints on what it can be plugged into. As you can see, though, the mixin is itself a form of class, specifying that it implements the `Freezable` interface, for example. When the mixin is incorporated into a `List`, that `List` will then automatically pick up those additional traits, such as implementing the `Freezable` interface. For now, don't focus on _how_ this happens; we'll discuss those details in a subsequent chapter.
+Correction: Not _any_ `List`: The `Element` type of the `List` must be `Shareable`, and the `into` clause specifies that the mixin can only be applied to a `List` that is also a `CopyableCollection`. This is how a mixin defines its constraints on what it can be incorporated into. As you can see, though, the mixin is itself a form of class, specifying that it implements the `Freezable` interface, for example. So when the mixin is incorporated into a `List`, the resulting `List` class will automatically pick up those additional building blocks, such as implementing the `Freezable` interface. For now, don't focus on _how_ this happens; we'll discuss those details in a subsequent chapter.
 
-Here's another mixin, [ListMapIndex](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListMapIndex.x). Again, it specifies that it can only be mixed into a `ListMap`, and more specifically, into one whose `Key` type is `Hashable`:
+Here's another mixin, [ListMapIndex](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListMapIndex.x), which is used to add a fast-lookup index to a ListMap. Look at its `into` clause and its type parameter declaration: It specifies that it can only be mixed into a `ListMap`, and more specifically, into one whose `Key` type is `Hashable`:
 
     mixin ListMapIndex<Key extends Hashable, Value>
             into ListMap<Key, Value>
@@ -104,9 +104,9 @@ Let's look at where it is used, by the class [ListMap](https://github.com/xtclan
             incorporates conditional ListMapIndex<Key extends immutable Hashable, Value>
             incorporates conditional MapFreezer<Key extends immutable Object, Value extends Shareable>
 
-This is, by far, the most complicated example that we have examined. Note that `ListMap` does not require that its `Key` be `Hashable`, but yet it incorporates `ListMapIndex`, which as we just noted requires its `Key` to be `Hashable`! Let's examine that `incorporates` line closely:
+This is, by far, the most complicated example that we have examined. Note that `ListMap` does not require that its `Key` be `Hashable`, but yet it incorporates `ListMapIndex`, which as we just noted requires its `Key` to be `Hashable`! So let's examine that `incorporates` line closely:
 
-    incorporates conditional ListMapIndex<Key extends immutable Hashable, Value>
+    incorporates <b>conditional</b> ListMapIndex<Key extends immutable Hashable, Value>
 
 Note the `conditional` keyword: `ListMap` is defining a blueprint that says: "If my `Key` type is an `immutable Hashable` type, then (and only then) automatically incorporate the `ListMapIndex` into the class." Pause for a moment to think about what is happening here: It is _as if_ the class is altered based on the type of `Key` that the `ListMap` is instantiated with!
 
