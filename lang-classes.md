@@ -182,17 +182,17 @@ Breaking this down:
 * No explicit building blocks are used to define the class. However, all classes automatically implement [Object](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Object.x), and all `const` classes automatically implement the [Const interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Const.x), which is itself composed of [Orderable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Orderable.x), [Hashable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Hashable.x), [Comparable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Comparable.x), [Stringable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/Stringable.x), and [Cloneable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Cloneable.x).
 * The declaration ends with `(Int x, Int y)`, which is short-hand notation for declaring two properties and defining an initializing constructor; the long-hand equivalent may be more familiar:
 
-    const Point
-        {
-        Int x;
-        Int y;
+      const Point
+          {
+          Int x;
+          Int y;
 
-        construct(Int x, Int y)
-            {
-            this.x = x;
-            this.y = y;
-            }
-        }
+          construct(Int x, Int y)
+              {
+              this.x = x;
+              this.y = y;
+              }
+          }
 
 We'll cover properties in greater detail in a later chapter, but the important thing to keep in mind at this point is that each property on an object is itself an object that holds (or at least provides) a value; it is not a _field_. Let's add another property that measures the area of the region from the origin `(0, 0)` to the point:
 
@@ -236,11 +236,11 @@ There are a few important reasons for showing this example at this point:
 * To show how one constructor can delegate to another using the short-hand notation; and
 * To have an excuse to show the long-hand form of the constructor:
 
-    construct(Int x, Int y, Int z)
-        {
-        this.z = z;
-        construct Point(x, y);
-        }
+      construct(Int x, Int y, Int z)
+          {
+          this.z = z;
+          construct Point(x, y);
+          }
 
 There are various rules about what you can and cannot do from a constructor, and these rules are stricter in Ecstasy than in most languages. In an Ecstasy constructor, the object being instantiated does not yet exist; the `this` that the constructor has access to is not a `Point` object, but is a _structure_ that will be used to instantiate the `Point` object after the constructors are all finished. The structure contains only the fields (the raw memory storage) for the Point, so the code `this.z = z` in the constructor is not setting a property, but is simply storing the value in the structure's field in memory. Similarly, the constructor cannot call any of Point's methods on `this`, because there no `Point` object exists during the constructor. We'll get into more details about constructors later on, but if you're playing around with code examples, these details will hopefully save you some frustration.
 
