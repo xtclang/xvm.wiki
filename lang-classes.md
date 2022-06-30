@@ -135,7 +135,7 @@ As stated above, the contents of a class are: type parameters, constructors, met
 |                                                   | constructors                                     |
 | functions                                         | methods                                          |
 | constants                                         | properties                                       |
-| typedefs*                                         | typedefs*                                        |
+| typedefs*                                         | typedefs                                         |
 | static child classes                              | virtual child classes                            |
 
 There's a lot to explain here, and there's no simple way to explain it. Let's start by illustrating the "no `this` required" column, which is the simple part of this topic:
@@ -161,14 +161,109 @@ Notice that each one of these items is unrelated to its containing class, other 
 * The typedef `Example.Text` is always a `String`, and is not based on or related to any instance of the `Example` class.
 * The const class `Example.Point` can be constructed without having an instance of `Example`, and it does not have a reference to any instance of the `Example` class.
 
-Each of these items can be referenced directly without having an instance of `Example`. This is an `Example` (no pun intended) of a class being used as a means of organization ("_somewhere to put stuff_"), and is not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is an organizational container of other stuff. As we covered previously, classes within a package can be pasted inside the body of the package code itself, just like `Point` is located inside of `Example`, and the relationship is very similar. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above!
+Each of these items can be referenced directly without having an instance of `Example`. This is an `Example` -- no pun intended! -- of a class being used as a means of organization ("_somewhere to put stuff_"), and is not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is an organizational container of other stuff. As we covered previously, classes within a package can be pasted inside the body of the package code itself, just like `Point` is located inside of `Example`, and the relationship is very similar. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above!
 
-So with that out of the way, let's look at the instance-specific contents of a class.
+You can see from this `Example` that you can place these kinds of items within a class, and access them either from code within the class, or by specifying the class name. But these items are not part of the object instances of the class. So with this out of the way, let's move on to the more interesting topic of the things that are related to actual instances of the class.
 
 # Instance-Specific Class Contents
 
-TODO
+What we mean by _instance-specific_ is simply that these contents can vary from instance to instance of a class, and that an instance of the class is required in order to access these contents. Let's start with a simple example:
 
+    const Point(Int x, Int y);
+
+Breaking this down:
+
+* The form of the class is a `const`, which defines a class whose objects are immutable by the time that they complete construction.
+* The name of the class is `Point`, likely referring to a Cartesian coordinate system.
+* No explicit building blocks are used to define the class. However, all classes automatically implement [Object](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Object.x), and all `const` classes automatically implement the [Const interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Const.x), which is itself composed of [Orderable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Orderable.x), [Hashable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Hashable.x), [Comparable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Comparable.x), [Stringable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/Stringable.x), and [Cloneable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Cloneable.x).
+* The declaration ends with `(Int x, Int y)`, which is short-hand notation for declaring two properties and defining an initializing constructor; the long-hand equivalent may be more familiar:
+
+    const Point
+        {
+        Int x;
+        Int y;
+
+        construct(Int x, Int y)
+            {
+            this.x = x;
+            this.y = y;
+            }
+        }
+
+We'll cover properties in greater detail in a later chapter, but the important thing to keep in mind at this point is that each property on an object is itself an object that holds (or at least provides) a value; it is not a _field_. Let's add another property that measures the area of the region from the origin `(0, 0)` to the point:
+
+    const Point(Int x, Int y)
+        {
+        Int areaFromOrigin
+            {
+            Int get()
+                {
+                return x.abs() * y.abs();
+                }
+            }
+        }
+
+This new property whose type is `Int` and whose name is `areaFromOrigin` looks a lot like a class inside of the `Point` class -- and it is! Fortunately, there is a short-hand syntax for defining a single method (in this case, `get`) for the property:
+
+    const Point(Int x, Int y)
+        {
+        Int areaFromOrigin.get()
+            {
+            return x.abs() * y.abs();
+            }
+        }
+
+For purposes of making an example, and without involving any cats or dogs (a requirement in all books about Object Oriented programming), let's introduce a sub-class that works in three-dimensional space. Before we get to the example itself, we apologize for abusing sub-classing in this manner; if we didn't need an example, we would not have done this:
+
+    const Point3D(Int x, Int y, Int z)
+            extends Point(x, y)
+        {
+        @Override
+        Int areaFromOrigin.get()
+            {
+            // technically this is volume, not area
+            return x.abs() * y.abs() * z.abs();
+            }
+        }
+
+There are a few important reasons for showing this example at this point:
+
+* To illustrate the use of the `@Override` annotation, which is required when overriding an instance member (e.g. method or property) of a class;
+* To show how one constructor can delegate to another using the short-hand notation; and
+* To have an excuse to show the long-hand form of the constructor:
+
+    construct(Int x, Int y, Int z)
+        {
+        this.z = z;
+        construct Point(x, y);
+        }
+
+There are various rules about what you can and cannot do from a constructor, and these rules are stricter in Ecstasy than in most languages. In an Ecstasy constructor, the object being instantiated does not yet exist; the `this` that the constructor has access to is not a `Point` object, but is a _structure_ that will be used to instantiate the `Point` object after the constructors are all finished. The structure contains only the fields (the raw memory storage) for the Point, so the code `this.z = z` in the constructor is not setting a property, but is simply storing the value in the structure's field in memory. Similarly, the constructor cannot call any of Point's methods on `this`, because there no `Point` object exists during the constructor. We'll get into more details about constructors later on, but if you're playing around with code examples, these details will hopefully save you some frustration.
+
+Methods in Ecstasy follow a syntax that is based closely on Java and C#; continuing the `Point` example from above:
+
+    void print()
+        {
+        @Inject Console console;
+        console.println($"point={this}");
+        }
+
+    Point double()
+        {
+        return new Point(x*2, y*2);
+        }
+
+If you're paying attention, we have now created a huge mess, because `Point3D` will return a `Point` from the `double()` method. But there's something hidden here that should be explained: When the class `Point` has a method that says it takes or returns a `Point`, the compiler assumes that the method does not actually take or return an object of the exact class `Point`, but rather it takes or returns an object of the _current_ class, also known as `this:class`. So on Point3D, we need simply to add this implementation:
+
+    @Override
+    Point3D double()
+        {
+        return new Point3D(x*2, y*2, z*2);
+        }
+
+This is called auto-narrowing: The `Point` type when used in a declaration on the `Point` class will be assumed to automatically narrow on sub-classes. The syntax to tell the compiler that we meant the exact `Point` class, and to not auto-narrow it, is to use the type `Point!`, as in, "I really mean `Point`!" And remember, that the `@Override` annotation on the method is required here; to avoid common programming errors, overriding a method is a conscious and explicit decision.
+
+TODO type parameters
 
 | Prev: [Your first "Hello World!"](./lang-helloworld)	| Next: [Understanding types](./lang-types)	|
 |-----------------------------------------------------	|----------------------------------------------	|
