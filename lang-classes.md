@@ -125,6 +125,10 @@ There is one more way to specify a building block, which is the `delegates` clau
 
 The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts just like a chicken, even though it was constructed with only an egg! 
 
+# Enumerations
+
+TODO
+
 # Class Contents
 
 As stated above, the contents of a class are: type parameters, constructors, methods, functions, properties, constants, typedefs, and classes. Let's split these into two groups:
@@ -261,9 +265,61 @@ If you're paying attention, we have now created a huge mess, because `Point3D` w
         return new Point3D(x*2, y*2, z*2);
         }
 
-This is called auto-narrowing: The `Point` type when used in a declaration on the `Point` class will be assumed to automatically narrow on sub-classes. The syntax to tell the compiler that we meant the exact `Point` class, and to not auto-narrow it, is to use the type `Point!`, as in, "I really mean `Point`!" And remember, that the `@Override` annotation on the method is required here; to avoid common programming errors, overriding a method is a conscious and explicit decision.
+This is called auto-narrowing: The `Point` type when used in a declaration on the `Point` class will be assumed to automatically narrow on sub-classes. The syntax to tell the compiler that we meant the exact `Point` class, and to **not** auto-narrow it, is to use the type `Point!`, as in, "I really mean `Point`!" And remember, that the `@Override` annotation on the method is required here; to avoid common programming errors, overriding a method is a conscious and explicit decision. We'll cover these topics in more depth when we get to the virtual behavior and the virtual child class topics.
 
-TODO type parameters
+# Type Parameters
+
+We've already seen some examples of type parameters, and even how they can affect the shape of the resulting class due to conditional incorporation. Type parameters in Ecstasy are similar to type parameters in C# and template parameters in C++, and the syntax is also very similar to type parameters in Java, although Java type parameters are _erased_ (the type information only exists at compile time). The `List` and `Map` examples earlier in this chapter provide a sufficient overview of the similarities with other languages, so let's just look at some specific design considerations with Ecstasy type parameters:
+
+* Each type parameter also implies a property of the same name. For example, `class Bag<Element extends Replicable>` implies a property `Type<Hashable> Element` which will hold the actual type provided to the type parameter.
+* Type parameters can be used both as "left hand side" and "right hand side" types. For example, continuing with the `class Bag<Element extends Replicable>` example above, it would be legal to write: `Element e = new Element();`, even though the actual type of `Element` is not known by the compiler. (The terms "left hand side" and "right hand side" do not have a single definition, but they are often used to specify the use of a type or a variable either on the left hand or the right hand side of an assignment operation; the concepts are also related to the terms "l-value" and "r-value", referring to something that can be assigned to, and something that can be assigned from, respectively.)
+* Type parameters make new classes. As already explained, `List<Element>` is a class, and while `List<String>` is still a `List` class, it actually defines a different class than `List<Element>`. The term "specializes" is sometimes used in languages with type parameters; for example, "`List<String>` _is a specialization of the_ `List` _class._" But that is not what we mean; it's not that the class is specialized; it is that `List<String>` is a separate, different, unique class.
+* Type parameters are _shared_ by a class with its virtual child classes. Consider the interface [Map<Key, Value>](https://github.com/xtclang/xvm/blob/ecdab5768a8bde7ae6c5d684aba68fde8ee43e97/lib_ecstasy/src/main/x/ecstasy/collections/Map.x#L15) and its virtual child interface [Entry](https://github.com/xtclang/xvm/blob/ecdab5768a8bde7ae6c5d684aba68fde8ee43e97/lib_ecstasy/src/main/x/ecstasy/collections/Map.x#L615): The `Entry` interface does not have its own `Key` and `Value` type parameters, because its class exists contextually within a `Map` class. This is a subtle but important difference: There is a class `Map<Int, String>.Entry`, but there is no such class as `Map.Entry<Int, String>`.
+
+# Virtual Child Classes
+
+We just introduced the concept of a virtual child class with the simple and well-known `Map.Entry` example, but the capability goes much deeper than the sharing of type parameters. While we won't go into a great amount of technical details at this point, virtual (i.e. non-`static`) child classes are virtual in much the same manner that virtual methods are virtual.
+
+    module VirtualChildExample
+        {
+        @Inject Console console;
+    
+        void run()
+            {
+            new SuperClass().doSomething();
+            new SubClass().doSomething();
+            }
+    
+        class SuperClass
+            {
+            void doSomething()
+                {
+                new Child().printSomething();
+                }
+    
+            class Child(String name="super")
+                {
+                void printSomething()
+                    {
+                    console.println($"{name} child");
+                    }
+                }
+            }
+    
+        class SubClass
+                extends SuperClass
+            {
+            @Override
+            class Child(String name="sub");
+            }
+        }
+
+Despite no code ever saying `new SubClass.Child()`, the output from this test is:
+
+    super child
+    sub child
+
+At this point, we've only covered a small fraction of the topic of how classes are defined, but it should be enough to provide context for the subsequent chapters. Now we're ready to introduce the Ecstasy type system.
 
 | Prev: [Your first "Hello World!"](./lang-helloworld)	| Next: [Understanding types](./lang-types)	|
 |-----------------------------------------------------	|----------------------------------------------	|
