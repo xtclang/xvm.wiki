@@ -226,7 +226,7 @@ For purposes of making an example, and without involving any cats or dogs (a req
         Int areaFromOrigin.get()
             {
             // technically this is volume, not area
-            return x.abs() * y.abs() * z.abs();
+            return (x * y * z).abs();
             }
         }
 
