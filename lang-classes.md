@@ -127,7 +127,27 @@ The "egg" function is provided as part of the constructor, and then the "chicken
 
 # Enumerations
 
-TODO
+Enumerations in Ecstasy are fairly straight-forward. The syntax is largely based on Java's `enum` syntax, and is easy to read for common use cases; for example:
+
+    enum Event {Created, Modified, Deleted}
+
+In this example, the `Event` class is compiled as an `@Abstract const` class, and the class object for the enumeration implements [the `Enumeration` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Enumeration.x), allowing easy programmatic access to the values of the enumeration, such as iterating through all of the enumeration's values:
+
+    for (Event event : Event.values)
+        {
+        console.println($"event={event}");
+        }
+
+Each enumeration value is a singleton `const` class that extends the enumeration class and implements [the `Enum` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Enum.x); in the example, `Created` is a singleton `const` that extends `Event`. This allows for simple and obvious usage of enumerations, such as:
+
+    Event event = Created;
+
+And:
+
+    if (event != Deleted)
+        {
+        process(event);
+        }
 
 # Class Contents
 
