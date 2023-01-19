@@ -10,7 +10,7 @@ We already showed the "Hello World" code in the introductory chapter of this gui
 
         void run()
             {
-            console.println("Hello World!");
+            console.print("Hello World!");
             }
         }
 
@@ -29,7 +29,7 @@ In the previous chapter, we introduced the `module` keyword; its syntax, particu
         @Inject Console console;
         void run()
             {
-            console.println("Hello World!");
+            console.print("Hello World!");
             }
         }
 
@@ -41,21 +41,23 @@ The "`@Inject Console console`" declares a property on the module. The property'
 
 Support for injection is a fundamental component of the Ecstasy container model. From the original set of axioms, recall that "No native code can exist inside of an Ecstasy container." If it were not possible to _inject_ a console into a container, then it would be impossible to print "Hello World" (or anything else) to the screen. Furthermore, it would not be possible to create a socket, read or write a file, access a database, or anything else that would require talking to the operating system or other native code. All access to storage, the network, and literally **any** OS or hardware capability must be injected, because otherwise that functionality cannot be present within a container.
 
-Finally, we get to that one remaining line of code in the module that calls `console.println`, which is fairly self-explanatory: It prints out the String "Hello World!", using the `Console` capability that was injected into the `console` property.
+Finally, we get to that one remaining line of code in the module that calls `console.print`, which is fairly self-explanatory: It prints out the String "Hello World!", using the `Console` capability that was injected into the `console` property.
                                        
 To compile and run this example, you will need the compile (`xtc`) and run (`xec`) commands that are installed with the Ecstasy Development Kit (XDK). If you haven't already installed the XDK, download a release from [Github](https://github.com/xtclang/xvm/releases), or get the latest build from [xtclang.org](https://xtclang.org/xdk-latest.html).
 
 Assuming that this module is stored in a file `HelloWorld.x`, and that you are in a terminal/shell/command window with the current directory already configured to the location of `HelloWorld.x`, then compile the module using the following command:
 
-    xtc HelloWorld.x
+    xtc HelloWorld
 
-The `xtc` command will compile the `HelloWorld.x` source file to the `HelloWorld.xtc` compiled module file. To run the resulting `HelloWorld.xtc` file:
+The `xtc` command will compile the `HelloWorld.x` source file to the `HelloWorld.xtc` compiled module file. (You can always specify the full name of the file; the command `xtc HelloWorld.x` will also compile it.) To run the resulting `HelloWorld.xtc` file:
 
-    xec HelloWorld.xtc
+    xec HelloWorld
                            
 Which should print out:
 
     Hello World!
+
+(Again, you can always specify the full name of the file; either of the commands `xec HelloWorld.x` or `xec HelloWorld.xtc` will run it.)
 
 When we run the `HelloWorld` module from the command line, as shown above, the following things happen:
       
