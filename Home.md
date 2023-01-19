@@ -9,7 +9,7 @@ To begin learning the Ecstasy language, start here: [Introduction to the Ecstasy
 * [Introduction to the Ecstasy Language](./lang-intro)
 * [Creating your first module](./lang-module)
 * [Your first "Hello World!"](./lang-helloworld)
-* [Understanding classes](./lang-classes) (_in progress_)
+* [Understanding classes](./lang-classes)
 * [Understanding types](./lang-types) (_in progress_)
 
 For additional articles discussing the language, its background, and a general overview, see the Ecstasy blog at [xtclang.blogspot.com](https://xtclang.blogspot.com/2016/11/welcome-to-ecstasy-language-first.html):
