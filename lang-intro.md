@@ -4,7 +4,7 @@ When is the last time that you learned a new language? I mean, legitimately and 
 
 It's not an easy undertaking to learn a new language. Many of the words used to describe the new language will look and sound like words that you already know, but now each word seems to have a slightly different meaning, and some words will contain surprising twists that aren't entirely obvious at first. It may seem like there's an entirely different set of assumptions about what words mean, how things work, what styles should be embraced, and what programming approaches should be avoided.
 
-It's this seemingly enormous chasm -- or perhaps, this minor crack in the sidewalk -- that this guide will help you safely cross. It will make the _unfamiliar_ seem simple and natural, and the _new_ and _different_ seem simultaneously obvious and necessary. That's a tall order, and if you think of anything along the way that can make the process simpler and clearer, please let us know on our [discussion forum](https://github.com/xtclang/xvm/discussions). The same goes for questions that you might have, or edits that we should incorporate.
+It's this enormous chasm -- or maybe just this minor crack in the sidewalk -- that this guide will help you safely cross. We will work to make the _unfamiliar_ seem simple and natural, and the _new_ and _different_ seem simultaneously obvious and necessary. That's a tall order, and if you think of anything along the way that can make the process simpler and clearer, please let us know on our [discussion forum](https://github.com/xtclang/xvm/discussions). The same goes for questions that you might have, or edits that we should incorporate.
 
 And now, without further ado ...
 
@@ -25,7 +25,7 @@ And while there may be a few details that raise questions, there is probably not
         @Inject Console console;
         void run()
             {
-            console.println("Hello World!");
+            console.print("Hello World!");
             }
         }
 
