@@ -53,7 +53,7 @@ And finally, there are only a few ways that classes themselves are used:
 
 # Composing Classes: How to build a blueprint
 
-This guide is meant as an introduction to the Ecstasy language, and not a definitive syntax reference. In other words, we want to somehow convey 90% of the useful information that a definitive syntax reference would give you, while somehow spewing 90% fewer words and unveiling 90% less complexity. To help us get there, we've already explained that many of the syntax choices in Ecstasy were purposefully based on Java and C#; we hope that developers can rely on their existing Java and C# knowledge to _assume_ the correct Ecstasy syntax, when in doubt. But of course, there are _some_ syntactic differences.
+This guide is meant as an introduction to the Ecstasy language, and not a definitive syntax reference. In other words, we want to convey 90% of the useful information that a definitive syntax reference would give you, while somehow using 90% fewer words and unveiling 90% less complexity. To help us get there, we've already explained that many of the syntax choices in Ecstasy were purposefully based on Java and C#; we hope that developers can rely on their existing Java and C# knowledge to assume the correct Ecstasy syntax, and most of the time the assumptions should work. But of course, there are _some_ syntactic differences.
 
 So how is a class defined?
 
@@ -71,7 +71,7 @@ Let's take a look at how building blocks are used. We'll start with the well-kno
 
 Everything here would seem quite at home in either Java (`HashMap<K,V>`) or C# (`Dictionary<TKey,TValue>`), except for the `incorporates` clause. While designing mixins is not a beginner-level topic, you can think of the `incorporates` clause as being similar to the `extends` clause in some ways: `extends` specifies a named _super-class_ that this class _inherits_ from, while `incorporates` specifies a mixin that has functionality that we want to assimilate in a Borg-like manner.
 
-Stylistically, CamelCase is used for class and type names, and type parameters use _natural_ names like "`Key`", instead of a first letter thereof, and they do _not_ have an extra "T" glued to the start of their name. There's a very important point hidden here, so let's make it obvious: There is no conceptual difference in Ecstasy between the type of `Key` and the type of `Int`. That's why they are written out in the same manner, capitalized in the same manner, and so on. They are both named types, and to pretend otherwise would be strange and confusing.
+Stylistically, CamelCase is used for class and type names, and type parameters use _natural_ names like "`Key`", instead of a first letter thereof, and they do _not_ have an extra "T" glued to the start of their name. There's a very important point hidden here, so let's make it obvious: There is no conceptual difference in Ecstasy between the type of `Key` and the type of `Int`. That's why they are written out in the same manner, capitalized in the same manner, and so on. They are both "named types", and in Ecstasy it would be a bit strange and confusing to arbitrarily assign some weird naming convention for either one of them.
 
 Interfaces are defined similarly to Java's syntax, including the use of the `extends` keyword instead of `implements` (or C#'s `:`) when listing super-interfaces. Here is the well-known [List](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) interface, for example:
 
@@ -80,9 +80,9 @@ Interfaces are defined similarly to Java's syntax, including the use of the `ext
             extends UniformIndexed<Int, Element>
             extends Sliceable<Int>
 
-In addition to the items already covered, one thing immediately stands out compared to Java and C#: In Ecstasy, `Int` is a class, and as such, it is capitalized with CamelCase just like every other type and class name. Ecstasy does not have an "int" or any other "primitive" types; all Ecstasy values are objects, including things as simple as bits, bytes, booleans, characters, and integers, and those objects all have classes from which they are instantiated. To communicate this to the reader of the code, we write out and capitalize `Int` and `Boolean`, just as we did with `Key`.
+In addition to the items already covered, one thing immediately stands out compared to Java and C#: In Ecstasy, `Int` is a class, and as such, it is capitalized with CamelCase just like every other type and class name. Ecstasy does not have an "`int`" type, or any other "primitive" types; all Ecstasy values are objects, including things as simple as bits, bytes, booleans, characters, and integers. And as we discussed earlier, those objects must all have classes from which they are instantiated. And since they're just normal classes, the names are written out in the same manner as other classes, capitalized in the same manner, and so on.
 
-Here is an example declaration of a mixin, [ListFreezer](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListFreezer.x), whose job it is to add the ability to freeze (i.e. "_make it immutable_") to any `List`: 
+Moving on to mixins, here is an example declaration of a mixin, [ListFreezer](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListFreezer.x), whose job it is to add the ability to freeze (i.e. "_make something immutable_") to any `List`:
 
     mixin ListFreezer<Element extends Shareable>
             into List<Element> + CopyableCollection<Element>
