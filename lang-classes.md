@@ -31,7 +31,7 @@ A _concrete class_ is a set of blueprints that is complete enough to be used to 
 There are a few different reasons why a class may be abstract:
 
 * A class that is declared with the `interface` keyword is always abstract.
-* The class representing an entire enumeration, such as `Boolean`, is always abstract. On the other hand, the actual values of the enumeration, like `True` and `False` for the `Boolean` enumeration, concrete classes; specifically, _enumeration values_ are singleton const classes, each of which is a sub-class of the _enumeration_ class.
+* The class representing an entire enumeration, such as `Boolean`, is always abstract. On the other hand, the actual values of the enumeration, like `True` and `False` for the `Boolean` enumeration, are concrete classes; specifically, _enumeration values_ are singleton const classes, each of which is a sub-class of the _enumeration_ class.
 * A mixin is abstract, because it needs to be _mixed into_ another class in order to form an instantiable class.
 * A class can be annotated with the `@Abstract` annotation in order to make it explicitly abstract.
 * Instead of producing a compilation error, the compiler may mark a class as abstract if the class is missing some necessary design information, but no code is being compiled that actually attempts to instantiate it.
