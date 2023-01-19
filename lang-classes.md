@@ -228,9 +228,9 @@ We'll cover properties in greater detail in a later chapter, but the important t
             }
         }
 
-This new property whose type is `Int` and whose name is `areaFromOrigin` looks a lot like a class inside of the `Point` class -- and it is! (Every read-only property automatically extends a class that implements [the `Ref` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Ref.x), and every read/write property automatically extends a class that implements [the `Var` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Var.x), which itself extends the `Ref` interface.)
+This new property whose type is `Int` and whose name is `areaFromOrigin` looks a lot like a class inside of the `Point` class -- and it is! Every read-only property automatically extends a class that implements [the `Ref` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Ref.x), and every read/write property automatically extends a class that implements [the `Var` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Var.x), which itself extends the `Ref` interface. While the class that implements read-only and read/write properties is _unknowable_, it must exist -- because properties exist, and they are objects, and objects come from classes.
 
-Fortunately, there is a short-hand syntax for defining a single method (in this case, `get`) for the property:
+The above example code is a bit too wordy, though. Fortunately, there is a short-hand syntax for defining a single method (in this case, `get`) on a property:
 
     const Point(Int x, Int y)
         {
@@ -240,7 +240,7 @@ Fortunately, there is a short-hand syntax for defining a single method (in this 
             }
         }
 
-For purposes of making an example, and without involving any cats or dogs (a requirement in all books about Object Oriented programming), let's introduce a sub-class that works in three-dimensional space. Before we get to the example itself, we apologize for abusing sub-classing in this manner; if we didn't need an example, we would not have done this:
+For purposes of making an example, and without involving any cats or dogs (which seems to be a requirement for books focused on Object Oriented programming), let's introduce a sub-class that works in three-dimensional space. Before we get to the example itself, we apologize for abusing sub-classing in this manner; if we didn't need a easy-to-understand example, we would never have done this:
 
     const Point3D(Int x, Int y, Int z)
             extends Point(x, y)
