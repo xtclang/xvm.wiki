@@ -55,15 +55,15 @@ There are two ways to name the file that contains the module declaration code:
             |- x/
                |- MyApp.x          <- module "MyApp"
                |- MyApp/
-                  |- Profile.x     <- class "test.Profile"
-                  |- util.x        <- package "test.util"
+                  |- Profile.x     <- class "MyApp.Profile"
+                  |- util.x        <- package "MyApp.util"
                   |- util/
-                     |- Runner.x   <- class "test.util.Runner"
+                     |- Runner.x   <- class "MyApp.util.Runner"
 ```
 
-* If the entire module is stuffed into a single `.x` file, then the name of the file does not have to match the name of the module. In this case, it would not be possible to break out contents of the module into their own separate files in a sub-directory.
+* If the entire module is stuffed into a single `.x` file, then the name of the file does not have to match the name of the module. In this case, it would not be possible to break out contents of the module into their own separate files in a sub-directory without first matching the module file name to the name of the module itself, as illustrated above in the `MyApp` example.
 
-In the example above, note how similarly the nested package structure is to the module structure itself. There is one important difference, though: A package is often represented simply by the _presence_ of a directory. In other words, a sub-directory in a source tree implies the presence of a package of that same name. If the `util.x` package source file in the example above were deleted, then the compiler would infer the following code for the package:
+In the `MyApp` example above, note how similarly the nested package structure is to the module structure itself. There is one important difference, though: A package is often represented simply by the _presence_ of a directory. In other words, a sub-directory in a source tree implies the presence of a package of that same name. If the `util.x` package source file in the example above were deleted, then the compiler would infer the following code for the package:
 
     package util
         {
