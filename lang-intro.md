@@ -10,7 +10,7 @@ And now, without further ado ...
 
 # Introduction to the Ecstasy Language
 
-Ecstasy is a programming language that will seem very familiar in many ways to any programmer who knows Java, C#, or C++. Its syntax design is intentionally similar to these languages, with bits and pieces influenced by other languages in the same general family, including Kotlin, Ceylon, Scala, and even Python. We wanted the syntax to feel familiar, like a well-worn glove. And we wanted it to be a joy to pick up as a new language, both in its familiarity, and also in its thoughtful innovations.
+Ecstasy is a programming language that will seem very familiar in many ways to any programmer who knows Java, C#, or C++. Its syntax design is intentionally similar to these languages, with bits and pieces influenced by other languages in the same general family, including Kotlin, Ceylon, Scala, and even Python. We wanted the syntax to feel familiar, like a favorite well-worn glove. And we wanted it to be a joy to learn and use as a new language, both in its familiarity, and also in its thoughtful innovations.
 
 To illustrate this sense of familiarity, we're pretty sure that you won't need a detailed explanation to grok the basics of this Ecstasy code:
 
@@ -29,7 +29,7 @@ And while there may be a few details that raise questions, there is probably not
             }
         }
 
-Yet this simple familiarity also hides some fundamental differences in the design of the Ecstasy execution model. It is this model that we will briefly describe here, before we proceed on to the easy aspects of the language like _syntax_ and _structure_. This fundamental model is important to lay out up front, because understanding it will make almost everything else seem secondary and inevitable -- in a word, obvious.
+Yet this simple familiarity also hides some fundamental differences in the design of the Ecstasy execution model. It is this model that we will briefly describe here, before we proceed on to the easy aspects of the language like _syntax_ and _structure_. This fundamental model is important to lay out up front, because understanding it will make almost everything else seem obvious.
 
 We're going to fly through these topics, laying out statements of fact without many supporting details. We promise that each of these topics will be examined in depth later in this language guide, but for now, try to accept these statements as axioms of the language -- even if these points temporarily raise more questions than they answer.
 
@@ -67,7 +67,7 @@ Objects can be immutable. Immutable state cannot be modified.
 
 An object can be instantiated immutable, or an object can be made immutable. Once an object is immutable, it cannot be made mutable again.
 
-Immutability is an explicit part of the type system. A type knows if it is explicitly immutable. An object can be tested to determine if it is immutable.
+Immutability is an explicit part of the type system. A type knows if it is explicitly immutable. An immutable object is always of an explicitly immutable type, so it is always easy to determine if an object is mutable or immutable.
 
 ## Services
 
@@ -81,7 +81,7 @@ Each service is an object, and has a class.
 
 Any object passed into a service from another service goes through a _service boundary_. The only objects that can go through a service boundary are either (i) other services, or (ii) immutable objects.
 
-When a reference to a service object is passed through a service boundary, the object that appears inside the target service boundary is a service _proxy_. Any call made to a service proxy will go back through the service boundary to the service represented by the proxy.
+When a reference to a service object is passed through a service boundary, the object that appears inside the target service boundary is a service _proxy_. Any call made to a service proxy will go back out through the service boundary to the other service represented by the proxy.
 
 With respect to all other services, each service executes asynchronously, concurrently, and when possible, in parallel.
 
@@ -91,7 +91,7 @@ All execution of Ecstasy code occurs within a fiber within an Ecstasy service; i
 
 Within any service, at most one fiber is permitted to be executing at a time. Many fibers can exist concurrently within a service; when one fiber stops executing (or is waiting for a different service to respond), another fiber within that service may begin executing.
 
-A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to state and all mutation of state can only occur within the service that owns that state. Any attempt to access or modify state of a different service occurs by proxy.
+A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to state and all mutation of state can only occur within the service that owns that state. Any attempt to access or modify state of a different service must occur by proxy.
 
 ## Moving on ...
 
