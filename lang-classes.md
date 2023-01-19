@@ -240,7 +240,7 @@ The above example code is a bit too wordy, though. Fortunately, there is a short
             }
         }
 
-For purposes of making an example, and without involving any cats or dogs (which seems to be a requirement for books focused on Object Oriented programming), let's introduce a sub-class that works in three-dimensional space. Before we get to the example itself, we apologize for abusing sub-classing in this manner; if we didn't need a easy-to-understand example, we would never have done this:
+For purposes of making an example, and without involving any cats or dogs (which seems to be a requirement for books focused on Object Oriented programming), let's introduce a sub-class that works in three-dimensional space. Before discussing the example, we do need to apologize for abusing sub-classing in this manner; if we didn't need an easy-to-explain example, we would never have done this:
 
     const Point3D(Int x, Int y, Int z)
             extends Point(x, y)
@@ -267,12 +267,12 @@ There are a few important reasons for showing this example at this point:
 
 There are various rules about what you can and cannot do from a constructor, and these rules are stricter in Ecstasy than in most languages. In an Ecstasy constructor, the object being instantiated does not yet exist; the `this` that the constructor has access to is not a `Point` object, but is a _structure_ that will be used to instantiate the `Point` object after the constructors are all finished. The structure contains only the fields (the raw memory storage) for the Point, so the code `this.z = z` in the constructor is not setting a property, but is simply storing the value in the structure's field in memory. Similarly, the constructor cannot call any of Point's methods on `this`, because no `Point` object exists during the constructor. We'll get into more details about constructors later on, but if you're playing around with code examples, these details will hopefully save you some frustration.
 
-Methods in Ecstasy follow a syntax that is based closely on Java and C#; continuing the `Point` example from above:
+Methods in Ecstasy follow a syntax that is based closely on Java and C#. Continuing the `Point` example from above, let's add two methods:
 
     void print()
         {
         @Inject Console console;
-        console.println($"point={this}");
+        console.print($"point={this}");
         }
 
     Point double()
@@ -280,7 +280,7 @@ Methods in Ecstasy follow a syntax that is based closely on Java and C#; continu
         return new Point(x*2, y*2);
         }
 
-If you're paying attention, we have now created a huge mess, because `Point3D` will return a `Point` from the `double()` method. But there's something hidden here that should be explained: When the class `Point` has a method that says it takes or returns a `Point`, the compiler assumes that the method does not actually take or return an object of the exact class `Point`, but rather it takes or returns an object of the _current_ class, also known as `this:class`. So on Point3D, we need simply to add this implementation:
+If you're paying attention, we have now created a huge mess, because `Point3D` will return a `Point` from the `double()` method. Or does it? There's a subtle detail here that needs to be explained: When the class `Point` has a method that says it takes or returns a `Point`, the compiler assumes that the method does not actually take or return an object of the exact class `Point`, but rather the method takes or returns an object of the _current_ class (the reference to which is the predefined variable `this:class`). So on Point3D, we need simply to add this implementation:
 
     @Override
     Point3D double()
@@ -288,7 +288,7 @@ If you're paying attention, we have now created a huge mess, because `Point3D` w
         return new Point3D(x*2, y*2, z*2);
         }
 
-This is called auto-narrowing: The `Point` type when used in a declaration on the `Point` class will be assumed to automatically narrow on sub-classes. The syntax to tell the compiler that we meant the exact `Point` class, and to **not** auto-narrow it, is to use the type `Point!`, as in, "I really mean `Point`!" And remember, that the `@Override` annotation on the method is required here; to avoid common programming errors, overriding a method is a conscious and explicit decision. We'll cover these topics in more depth when we get to the virtual behavior and the virtual child class topics.
+This behavior is called _auto-narrowing_: The `Point` type when used in a declaration on the `Point` class will be assumed to automatically narrow on sub-classes. If that assumed behavior is wrong, then the syntax to tell the compiler that we meant the exact `Point` class (and **not** the auto-narrowing class) is to use the type `Point!`, as in, "I really mean `Point`!" And remember that the `@Override` annotation on the method is required here; to avoid common programming errors, overriding a method in Ecstasy is a conscious and explicit decision. We'll cover these topics in more depth when we get to the virtual behavior and the virtual child class topics.
 
 # Type Parameters
 
