@@ -39,7 +39,7 @@ There are a few different reasons why a class may be abstract:
 There are two truisms related to objects and classes:
 
 * All objects are instantiated from concrete classes; if an object exists, it is an instance of a concrete class.
-* Everything is an object -- even classes! But don't let this confuse you: In Ecstasy, anything that exists and you can do something with is an object. Since classes exist, and you can do something with them, they are objects.
+* Everything is an object; even a class is an object. But this is simpler than it sounds: In Ecstasy, anything that exists and you can do something with is an object. And since classes exist, and since you can do something with them, they must be objects.
 
 And finally, there are only a few ways that classes themselves are used:
 
@@ -47,8 +47,8 @@ And finally, there are only a few ways that classes themselves are used:
 * Classes are used for organization. That means that the name of a class can be used to tell the compiler where to look for another name. For example, the compiler understands that `FPNumber.PI` refers to the named constant `PI` that is defined within the class `FPNumber`.
 * Classes are actual objects, such as the name `Boolean` in the code: `Class boolclass = Boolean;`.
 * A singleton class makes its singleton instance available via the name of the class. Here are two obvious examples that we have already discussed:
-  * A module class: `Module m = HelloWorld;`
-  * The values of an enumeration: `Boolean value = True;`
+  * A module class: `Module m = HelloWorld;` (the name "`HelloWorld`" identifies the singleton instance of the module)
+  * The values of an enumeration: `Boolean value = True;` (the name "`True`" identifies the singleton instance of the enum value)
 * The name of a class can be used to indicate the corresponding _type_. In the example immediately above, `Boolean value = True;`, the class name `Boolean` is used to specify the _type_ of the variable. We'll cover the concept of types in the next chapter.
 
 # Composing Classes: How to build a blueprint
