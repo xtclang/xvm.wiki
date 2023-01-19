@@ -88,7 +88,7 @@ Moving on to mixins, here is an example declaration of a mixin, [ListFreezer](ht
             into List<Element> + CopyableCollection<Element>
             implements Freezable
 
-A small clarification is needed: This mixin does not actually apply to just _any_ `List`. Specifically, it only applies to `List` that has an `Element` type that is `Shareable`, and the `into` clause specifies that the mixin can only be applied to a `List` that is also a `CopyableCollection`. This is how a mixin defines its _constraints_ on what classes it can be incorporated into. As you can see, though, the mixin is itself a form of class, specifying that it implements the `Freezable` interface, for example. So when the mixin is incorporated into a `List`, the resulting `List` class will automatically pick up those additional building blocks, such as implementing the `Freezable` interface. For now, don't focus on _how_ this happens; we'll discuss those details in a subsequent chapter.
+A small clarification is needed: This mixin does not actually apply to just _any_ `List`. Specifically, it only applies to a `List` class that has an `Element` type that is `Shareable`, and the `into` clause specifies that the mixin can only be applied to a `List` class that is also a `CopyableCollection`. This is how a mixin defines its _constraints_ on what classes it can be incorporated into. As you can see, though, the mixin is itself a form of class, specifying that it implements the `Freezable` interface, for example. So when the mixin is incorporated into a `List`, the resulting `List` class will automatically pick up those additional building blocks, such as implementing the `Freezable` interface. For now, don't focus on _how_ this happens; we'll discuss those details in a subsequent chapter.
 
 Here's another mixin, [ListMapIndex](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListMapIndex.x), which is used to add a fast-lookup index to a ListMap. Look at its `into` clause and its type parameter declaration: It specifies that it can only be mixed into a `ListMap`, and more specifically, into one whose `Key` type is `Hashable`:
 
@@ -108,7 +108,7 @@ This is, by far, the most complicated example that we have examined. Note that `
 
     incorporates conditional ListMapIndex<Key extends immutable Hashable, Value>
 
-Note the addition of the `conditional` keyword: `ListMap` is defining a blueprint that says: "If my `Key` type is an `immutable Hashable` type, then (and only then!) automatically incorporate the `ListMapIndex` into my class." Pause for a moment to think about what is happening here: It is _as if_ the class is being automatically altered _based on the type of_ `Key` that the `ListMap` is instantiated with!
+Note the addition of the `conditional` keyword: `ListMap` is defining a blueprint that says: "If my `Key` type is an `immutable Hashable` type, then (and only then!) automatically incorporate the `ListMapIndex` mixin into my class." Pause for a moment to think about what is happening here: It is _as if_ the class is being automatically altered _based on the type of_ `Key` that the `ListMap` is instantiated with!
 
 There is one more way to specify a building block, which is the `delegates` clause, seen here in the [const ChickenOrEggMapping](https://github.com/xtclang/xvm/blob/master/lib_json/src/main/x/json/mappings/ChickenOrEggMapping.x) class, shown here in full:
 
@@ -123,7 +123,7 @@ There is one more way to specify a building block, which is the `delegates` clau
             }
         }
 
-The "egg" function is provided as part of the constructor, and then the "chicken" is created the first time that it is needed, by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It then automatically redirects all of the calls coming to the `ChickenOrEggMapping`, and sends them to the newly hatched `chicken`. The `delegates` clause implements an interface by routing all of the interface methods to another object -- and it does all that in one simple-to-read and -understand line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts just like a chicken, even though it was constructed with only an egg! 
+The "egg" function is provided as part of the constructor, and then the "chicken" is lazily created the first time that it is needed -- by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It will then automatically redirects all of the calls coming into the `ChickenOrEggMapping`, and it will send them to the newly hatched `chicken`. In other words, the `delegates` clause implements an entire interface by routing all of the interface methods to another object -- and it does all that in one simple and obvious line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts just like a chicken, even though it was constructed with only an egg. And by delegating to a `@Lazy` property, the first such delegating call to come in, will automatically cause the chicken to be hatched from that egg!
 
 # Enumerations
 
@@ -135,7 +135,7 @@ In this example, the `Event` class is compiled as an `@Abstract const` class, an
 
     for (Event event : Event.values)
         {
-        console.println($"event={event}");
+        console.print($"event={event}");
         }
 
 Each enumeration value is a singleton `const` class that extends the enumeration class and implements [the `Enum` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Enum.x); in the example, `Created` is a singleton `const` that extends `Event`. This allows for simple and obvious usage of enumerations, such as:
@@ -180,14 +180,14 @@ There's a lot to explain here, and there's no simple way to explain it. Let's st
 
 Notice that each one of these items is unrelated to its containing class, other than happening to exist syntactically within it:
 
-* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`. And in case you are wondering: Yes, the name `Example.addOne` references an actual function object.
+* The function `addOne` operates only on the value passed to it, and it can be called without having an instance of `Example`. And yes, the name `Example.addOne` references an actual function object (of type `Function<<Int>, <Int>>`).
 * The constant `Example.One` has a value unrelated to any instance of `Example`.
 * The typedef `Example.Text` is always a `String`, and is not based on or related to any instance of the `Example` class.
-* The const class `Example.Point` can be constructed without having an instance of `Example`, and it does not have a reference to any instance of the `Example` class.
+* The const class `Example.Point` can be constructed without having an instance of `Example`, and it does not capture (i.e. it does not have) a reference to any instance of the `Example` class.
 
-Each of these items can be referenced directly without having an instance of `Example`. This is an `Example` -- no pun intended! -- of a class being used as a means of organization ("_somewhere to put stuff_"), and is not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is an organizational container of other stuff. As we covered previously, classes within a package can be pasted inside the body of the package code itself, just like `Point` is located inside of `Example`, and the relationship is very similar. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above!
+Each of these items can be referenced directly without having an instance of `Example`. This is an `Example` -- no pun intended! -- of a class being used as a means of organization ("_somewhere to put stuff_"), and is not some highfalutin Object Oriented concept. In some ways, `Example` is being used just like a `package` is often used: It is an organizational container of other stuff. As we explained in a previous section, classes within a package can be pasted inside the body of the package code itself, just like the `Point` above is found inside of `Example`. In fact, it would be perfectly legal in Ecstasy to simply change `class` to `package` in the `Example` code above!
 
-You can see from this `Example` that you can place these kinds of items within a class, and access them either from code within the class, or by specifying the class name. But these items are not part of the object instances of the class. So with this out of the way, let's move on to the more interesting topic of the things that are related to actual instances of the class.
+You can see from this `Example` that you can place these kinds of items within a class, and access them either from code within the class, or by specifying the class name. But these items are not part of the object instances of the class. So with this simple part of the topic out of the way, let's move on to the more interesting topic of the things that are related to actual instances of the class.
 
 # Instance-Specific Class Contents
 
@@ -220,6 +220,7 @@ We'll cover properties in greater detail in a later chapter, but the important t
         {
         Int areaFromOrigin
             {
+            @Override
             Int get()
                 {
                 return x.abs() * y.abs();
@@ -227,7 +228,9 @@ We'll cover properties in greater detail in a later chapter, but the important t
             }
         }
 
-This new property whose type is `Int` and whose name is `areaFromOrigin` looks a lot like a class inside of the `Point` class -- and it is! Fortunately, there is a short-hand syntax for defining a single method (in this case, `get`) for the property:
+This new property whose type is `Int` and whose name is `areaFromOrigin` looks a lot like a class inside of the `Point` class -- and it is! (Every read-only property automatically extends a class that implements [the `Ref` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Ref.x), and every read/write property automatically extends a class that implements [the `Var` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Var.x), which itself extends the `Ref` interface.)
+
+Fortunately, there is a short-hand syntax for defining a single method (in this case, `get`) for the property:
 
     const Point(Int x, Int y)
         {
