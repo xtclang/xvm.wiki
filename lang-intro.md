@@ -45,7 +45,7 @@ Type systems are both _closed_ and _immutable_. Closed means that there are no d
 
 New type systems can be created on the fly, and new nested containers can be created on the fly using those new type systems. As a result, it is possible to safely introduce new code, on the fly, into a running system -- but only in the form of a new container.
 
-The deliberate safety of the container model is the result of the new container having no access to its parent container, or to its runtime environment, including the machine, the OS, the network, the local storage, and so on, _unless that access is explicitly injected into the new container by its parent container_. Furthermore, all access injected into a container is injected _by interface_, such that no other reflective details exist.
+The deliberate safety of the container model is the result of the new container having no access to its parent container, or to its runtime environment, including the machine, the OS, the network, the local storage, and so on, _unless that access is explicitly injected into the new container by its parent container_. Furthermore, all access injected into a container is injected _by interface_, such that no other reflective details exist -- even using reflection, only the members of the interface exist on the injected object.
 
 Ecstasy does not have a Foreign Function Interface (FFI); this was a careful and purposeful decision. **No native code** can exist inside of an Ecstasy container. All potentially-native operations, including all OS capabilities, can only be represented within a container by injected interfaces.
 
