@@ -296,12 +296,14 @@ We've already seen some examples of type parameters, and even how they can affec
 
 * Each type parameter automatically creates a property of the same name. For example, `class Bag<Element extends Replicable>` means that `Bag` will have an `Element` property of type `Type<Replicable>` that will contain the actual type provided to the type parameter.
 * Type parameters can be used both as "left hand side" and "right hand side" types. For example, continuing with the `class Bag<Element extends Replicable>` example above, it would be legal to write: `Element e = new Element();`, even though the actual type of `Element` is not known by the compiler. (The terms "left hand side" and "right hand side" do not have a single definition, but they are often used to specify the use of a type or a variable either on the left hand or the right hand side of an assignment operation; the concepts are also related to the terms "l-value" and "r-value", referring to something that can be assigned to, and something that can be assigned from, respectively.)
-* Type parameters make new classes. As already explained, `List<Element>` is a class, and while `List<String>` is still a `List` class, it actually defines a different class than `List<Element>`. The term "specializes" is sometimes used in languages with type parameters when the compiler automatically cut-and-pastes all of the `List` code for you for every single different `Element` type; for example, "`List<String>` _is a specialization of the_ `List` _class._" But that is not what we mean; it's not that the class is cut-and-pasted; it is that `List<String>` is a separate, different, unique class.
+* Type parameters make new classes. As already explained, `List<Element>` is a class, and while `List<String>` is still a `List` class, it actually defines a different class than `List<Element>`. The term "specializes" is sometimes used in languages with type parameters when the compiler automatically cut-and-pastes all of the `List` code for you for every single different `Element` type; for example, "`List<String>` _is a specialization of the_ `List` _class._" But that is not what we mean; it's not that the class is cut-and-pasted; it's just that `List<String>` is a separate, different, unique class.
 * Type parameters are _shared_ by a class with its virtual child classes. Consider the interface [Map<Key, Value>](https://github.com/xtclang/xvm/blob/ecdab5768a8bde7ae6c5d684aba68fde8ee43e97/lib_ecstasy/src/main/x/ecstasy/collections/Map.x#L15) and its virtual child interface [Entry](https://github.com/xtclang/xvm/blob/ecdab5768a8bde7ae6c5d684aba68fde8ee43e97/lib_ecstasy/src/main/x/ecstasy/collections/Map.x#L615): The `Entry` interface does not have its own `Key` and `Value` type parameters, because its class exists contextually within a `Map` class. This is a subtle but important difference: There is a class `Map<Int, String>.Entry`, but there is no such class as `Map.Entry<Int, String>`.
 
 # Virtual Child Classes
 
 We just introduced the concept of a virtual child class with the simple and well-known `Map.Entry` example, but the capability goes much deeper than the sharing of type parameters. While we won't go into a great amount of technical details at this point, virtual (i.e. non-`static`) child classes are virtual in much the same manner that virtual methods are virtual.
+
+Instead of going into depth on this topic here, we'll just give one example to whet your appetite:
 
     module VirtualChildExample
         {
@@ -320,11 +322,11 @@ We just introduced the concept of a virtual child class with the simple and well
                 new Child().printSomething();
                 }
     
-            class Child(String name="super")
+            class Child(String name="superclass")
                 {
                 void printSomething()
                     {
-                    console.println($"{name} child");
+                    console.print($"{name} child");
                     }
                 }
             }
@@ -333,14 +335,16 @@ We just introduced the concept of a virtual child class with the simple and well
                 extends SuperClass
             {
             @Override
-            class Child(String name="sub");
+            class Child(String name="subclass");
             }
         }
 
-Despite no code ever saying `new SubClass.Child()`, the output from this test is:
+Look carefully at the code: Nowhere does it ever say `new SubClass.Child()`. Yet when it's run, the output indicates otherwise:
 
-    super child
-    sub child
+    superclass child
+    subclass child
+
+The line of code that says "new Child()" instantiates the child class, _virtually_.
 
 At this point, we've only covered a small fraction of the topic of how classes are defined, but it should be enough to provide context for the subsequent chapters. Now we're ready to introduce the Ecstasy type system.
 
