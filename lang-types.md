@@ -20,19 +20,19 @@ So let's get the type system basics out of the way:
 
 # Defining a "type"
 
-So now that we know, more or less, what a type system is, or at least what it's supposed to do, we need to define what a type _is_. This is a bit harder than it sounds, so we're going to approach it from three different directions:
+So now that we have defined what a type system is, or at least what it's supposed to do, we need to define what a type is. This is a bit harder than it sounds, so we're going to approach it from three different directions:
 
 1. A type is about its composition. Ecstasy types are defined by how they are formed:
 
   * **Nominative**. If there is a class called [`Int`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int.x), then there is a type called [`Int`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int.x).
+  * **Access**. With a nominative type, the default type view of the class is the _public interface_, but it is possible to specify any of four pre-defined types exposed by a class: `public`, `protected`, `private`, and `struct`. The first three of these are self-explanatory; the `struct` access refers to the underlying structure type of the class, which provides the underlying passive field storage for each property of the class that may hold a value. (The `struct` type will be covered in more detail in a subsequent chapter.)
+  * **Immutable**. TODO
+  * **Annotated**. A type annotation in Ecstasy is when a mixin is used to add information to another type. For example, the Unchecked mixin can be applied to an Int64 to make TODO
   * **Parameterized**. A parameterized type is parameterized using other types. For example, the [`List`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) interface is declared as parameterized by an `Element` type, so parameterizing the nominative [`List`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) type with the nominative [`Int`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int.x) type results in the `List<Int>` parameterized type.
+  * **Tuple**. A [`Tuple`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Tuple.x) is a specially parameterized type form, which supports zero or more fields, each of which is identified by a zero-based index and is defined with its own type. For example, a `Tuple<Int, String>` is a tuple with two fields (also called a _pair_), with field `[0]` being an [`Int`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int.x) and field `[1]` being a [`String`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/String.x).
   * **Union**. [`String`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/String.x) is a `const` class, and [`Nullable`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy.x#L21) is an `enum` class. If a variable can hold either the `Null` value or a [`String`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/String.x), we say that the variable type is a union `Nullable|String`, pronounced as "nullable or string". Because that "`Nullable|`" prefix is so common, there exists a short-hand that means the same thing: `String?`.
   * **Intersection**. As mentioned above, [`List`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) is parameterized by `Element`. There is also an interface called [`Freezable`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Freezable.x); an `Element` that is also known to be [`Freezable`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Freezable.x) can be asserted to have the intersection type `Element+Freezable`; you can see this type at work in the [`ListFreezer`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListFreezer.x) implementation.
-  * **Annotated**.
-  * **Difference**.
-  * **Tuple**.
-  * **Immutable**.
-  * **Access**.
+  * **Difference**. TODO
 
 2. A type is about its capabilities. Ecstasy types are defined by what they can do:
 
