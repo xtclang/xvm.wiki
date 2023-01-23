@@ -22,7 +22,7 @@ So let's get the type system basics out of the way:
 
 So now that we have defined what a type system is, or at least what it's supposed to do, we need to define what a type is. This is a bit harder than it sounds, so we're going to approach it from three different directions:
 
-1. A type is about its composition. Ecstasy types are defined by how they are formed:
+1. A type is about its _composition_. Ecstasy types are defined by how they are formed:
 
   * **Nominative**. If there is a class called [`Int`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int.x), then there is a type called [`Int`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int.x). This includes any `class`, `interface`, `mixin`, `const`, `enum`, `module`, `package`, `service`, or `typedef` name.
   * **This Type**. Within a class, when a method or property declaration refers to its own class name, the implied type is the "_auto-narrowing this type_", which is a special form of a nominative type. For example, the `toUnchecked()` method on [`Int64`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int64.x) returns an `@Unchecked Int64`, which means "this type, unchecked".
@@ -35,7 +35,7 @@ So now that we have defined what a type system is, or at least what it's suppose
   * **Intersection**. An _intersection type_ is used to refer to the combination of two different types, as in "type A _plus_ type B", or "both type A _and_ type B". As mentioned above, [`List`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) is parameterized by `Element`. There is also an interface called [`Freezable`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Freezable.x); an `Element` that is also known to be [`Freezable`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Freezable.x) can be asserted to have the intersection type `Element+Freezable`; you can see this type at work in the [`ListFreezer`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/ListFreezer.x) implementation.
   * **Difference**. A _difference type_ is used to refer to the absence of a type, as in "type A _minus_ type B", or "type A _and not_ type B". For example, the `toChecked()` method on [`Int64`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int64.x) returns the `(Int64 - Unchecked)` type, which means "this type, and not `Unchecked`".
 
-2. A type is about its capabilities. Ecstasy types are defined by what they can do:
+2. A type is about its _capabilities_. Ecstasy types are defined by what they can do:
 
   * A type contains _type members_. To simplify slightly, the members are the properties and the methods of the type.
   * If the type of a reference has a readable property (the property, exposed as a [`Ref`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Ref.x)), then anyone with that reference can use it to read the value of that property on the object.
@@ -43,8 +43,11 @@ So now that we have defined what a type system is, or at least what it's suppose
   * If the type of a reference has a method, then anyone with that reference can use it to invoke that method on the object.
   * In each of these cases, it doesn't matter if the members are `public`, `protected`, or `private`; these keywords are used for organization, and not for security. The actual type of the reference is what determines what is allowed to be done using the reference.
 
+3. A type is about _constraints_. Ecstasy types are used to constrain behavior:
 
-TODO
+  * If a property or a variable has a certain type, then only references of that type can be stored in that property or variable.
+  * If a method or function declares a parameter of a certain type, then only arguments of that type can be passed.
+  * Similarly, a type parameter can declare a type constraint, and the class can only be parameterized by types that match that type constraint.
 
 | Prev: [Understanding classes](./lang-classes)	| Next: [Basic building blocks](./core-types)	|
 |----------------------------------------------	|----------------------------------------------	|
