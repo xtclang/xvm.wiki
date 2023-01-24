@@ -91,6 +91,10 @@ With that information, let's review the above examples to understand why each wa
 * The assignment `Enum e = Null` is legal, because `Null` _is-a_ `Enum`.
 * The assignment `HasASizeProperty example = "Hello!"` is legal, because the `String` type _is-a_ `HasASizeProperty` (by duck typing).
 
+| :warning: WARNING          |
+|:---------------------------|
+| Technically advanced topic |
+
 The full definition of the _is-a_ relationship is technically complex, but we can cover 99% of its complexity in a small number of statements; for two types, `A` and `B`, type `B` _is-a_ type `A` if any of the following are true:
 
 * `A` and `B` are the same exact type;
@@ -112,7 +116,34 @@ The full definition of the _is-a_ relationship is technically complex, but we ca
 
 # Type Variance
 
-With each of the above rules, it is possible to prove _absolutely_ that some type `B` _is-a_ type `A`. There are are also cases in which it is possible to _weakly_ predict that some type `B` _is-a_ type `A` at compile time, even though such a prediction could turn out to be wrong at runtime. The technical reason why such a condition is permitted to exist is known as _variance_; variance occurs when the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility, so the compiler chooses to defer the remaining portion of the type compatibility check to either the link-time or the run-time. These instances of rule-bending are carved out explicitly in order to allow common and useful programming practices, TODO example
+With each of the above rules, it is possible to prove _absolutely_ that some type `B` _is-a_ type `A`. There are are also cases in which it is possible to _weakly_ prove that some type `B` _is-a_ type `A` at compile time; it is a _weak_ proof because it may actually be proven wrong at runtime. The technical reason why such a condition is permitted to exist is known as _type variance_; variance occurs when a type is permitted to vary, including (1) in a sub-class, (2) when an interface is implemented, (3) when a type is parameterized. Let's look at an example in which type variance is extremely safe:
+
+    interface Lookup
+        {
+        Object find(String key);
+        }
+
+    class StringCache
+            implements Lookup
+        {
+        @Override
+        String find(String key) {...}
+        }
+
+The interface defined a `find()` method that returned _any_ `Object`, but the class (which implemented the interface) explicitly narrowed the return type to `String`. The simple rule involved here is that variance is generally considered to be safe when _narrowing_ a return type or _widening_ a parameter type; this seems to agree with Postel's law: "Be liberal in what you accept, and conservative in what you send."
+
+Ecstasy defines two terms for this purpose:
+ * **Consumes**: A type _consumes_ another type `T` iff it contains a method or property that consumes `T`.
+ * **Produces**: A type _produces_ another type `T` iff it contains a method or property that produces `T`.
+
+A method consumes `T`:
+
+
+  the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility. In most cases, the compiler raises an error when it cannot prove type compatibility, but there are several common use cases in which type variance at runtime is both desirable and correct, so the compiler chooses to defer the remaining portion of the type compatibility proof until run-time (or earlier at link-time, if possible). These purposeful instances of compiler rule-bending are created to allow some common and useful programming practices, without dramatically increasing the complexity of the source code.
+
+| :warning: WARNING          |
+|:---------------------------|
+| Technically advanced topic |
 
     static void sort(List<Orderable> list)
 
