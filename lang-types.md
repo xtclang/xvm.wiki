@@ -130,20 +130,22 @@ With each of the above rules, it is possible to prove _absolutely_ that some typ
         String find(String key) {...}
         }
 
-The interface defined a `find()` method that returned _any_ `Object`, but the class (which implemented the interface) explicitly narrowed the return type to `String`. The simple rule involved here is that variance is generally considered to be safe when _narrowing_ a return type or _widening_ a parameter type; this seems to agree with Postel's law: "Be liberal in what you accept, and conservative in what you send."
+The interface defined a `find()` method that returned _any_ `Object`, but the class (which implemented the interface) explicitly narrowed the return type to `String`. The simple rule involved here is that variance is generally considered to be safe when _narrowing_ a return type or _widening_ a parameter type; this seems to agree with Postel's law: "Be liberal in what you accept, and conservative in what you send." Another "law" states: "Contra-variant parameters; covariant returns", which means: When narrowing a type, such as by extending a class or implementing an interface, method parameters can safely widen and return values can safely narrow.
 
-Ecstasy defines two terms for this purpose:
- * **Consumes**: A type _consumes_ another type `T` iff it contains a method or property that consumes `T`.
- * **Produces**: A type _produces_ another type `T` iff it contains a method or property that produces `T`.
-
-A method consumes `T`:
-
-
-  the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility. In most cases, the compiler raises an error when it cannot prove type compatibility, but there are several common use cases in which type variance at runtime is both desirable and correct, so the compiler chooses to defer the remaining portion of the type compatibility proof until run-time (or earlier at link-time, if possible). These purposeful instances of compiler rule-bending are created to allow some common and useful programming practices, without dramatically increasing the complexity of the source code.
+* **Invariance** - When a type narrows (e.g. when a class is subclassed) and the parameter and return types do not change, they are considered _invariant_.
+* **Covariance** - When a type narrows and either the parameter and/or return types narrow as well, they are considered _covariant_ (because they are varying in the same direction).
+* **Contra-variance** - When a type narrows and either the parameter and/or return types widen, they are considered _contra-variant_ (because they are varying in the opposite direction).
 
 | :warning: WARNING          |
 |:---------------------------|
 | Technically advanced topic |
+
+Ecstasy defines two supporting terms to help clarify the variance rules:
+
+ * **Consumes**: A type _consumes_ another type `T` iff it contains a method or property that consumes `T`. A method consumes `T` iff (i) it has a parameter of type `T`; (ii) it has a parameter of a type that produces `T`; or (iii) it has a return of a type that consumes `T`. A property consumes `T` iff (i) the type of the property is `T` and the property is settable; (ii) the type of the property produces `T` and the property is settable; or (iii) the type of the property consumes `T`.
+ * **Produces**: A type _produces_ another type `T` iff it contains a method or property that produces `T`. A method produces `T` iff (i) it has a return of type `T`; (ii) it has a parameter of a type that consumes `T`; or (iii) it has a return of a type that produces `T`. A property produces `T` iff (i) the type of the property is `T`; (ii) the type of the property consumes `T` and the property is settable; or (iii) the type of the property produces `T`.
+
+TODO  the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility. In most cases, the compiler raises an error when it cannot prove type compatibility, but there are several common use cases in which type variance at runtime is both desirable and correct, so the compiler chooses to defer the remaining portion of the type compatibility proof until run-time (or earlier at link-time, if possible). These purposeful instances of compiler rule-bending are created to allow some common and useful programming practices, without dramatically increasing the complexity of the source code.
 
     static void sort(List<Orderable> list)
 
