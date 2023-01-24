@@ -43,11 +43,78 @@ So now that we have defined what a type system is, or at least what it's suppose
   * If the type of a reference has a method, then anyone with that reference can use it to invoke that method on the object.
   * In each of these cases, it doesn't matter if the members are `public`, `protected`, or `private`; these keywords are used for organization, and not for security. The actual type of the reference is what determines what is allowed to be done using the reference.
 
-3. A type is about _constraints_. Ecstasy types are used to constrain behavior:
+3. A type is about _constraints_ and _guarantees_. Here are the most common examples:
 
-  * If a property or a variable has a certain type, then only references of that type can be stored in that property or variable.
-  * If a method or function declares a parameter of a certain type, then only arguments of that type can be passed.
-  * Similarly, a type parameter can declare a type constraint, and the class can only be parameterized by types that match that type constraint.
+  * If a property or a variable has a certain type, then only references of that type can be stored in that property or variable, and it is guaranteed that any reference obtained from the property or variable will be of that type.
+  * If a method or function declares a parameter of a certain type, then only arguments of that type can be passed, and from the method or functions point of view, it is guaranteed that the arguments will be of the defined types.
+  * If a method or function declares a return value of a certain type, then only values of that type can be returned by the code in the method or function, and from the caller's point of view, it is guaranteed that any returned values will be of the defined type.
+  * If a class defines a type parameter with a type constraint, then the class can only be parameterized by types that match that type constraint. For example, in the definition `class NumList<Element extends Number> extends List<Element>`, it is guaranteed that the type `Element` _is a_ `Type<Number>`, which is an excellent segue to the next topic ...
+
+# Defining _"is a"_ and _"assignable to"_
+
+We've already explained that assigning a `Null` value to a non-`Nullable` type is not legal:
+
+    String s = Null;     // error: String required; Nullable found
+
+It's also obvious that you can't do things like this:
+
+    Int n = "Hello!";    // error: Int required; String found
+    if (n) {...}         // error: Boolean required; Int found
+
+Yet some similar code would be legal:
+
+    // even though the variable is not declared explicitly as being Nullable,
+    // it is declared as being an Object, and the Null value is an Object
+    // (because "everything is an Object")
+    Object o = Null;
+
+    // similarly, since Nullable is an enum containing the single value Null,
+    // the Null value is an Enum value
+    Enum e = Null;
+
+    // the String class doesn't now anything about this interface,
+    // but the String class does have a "size" property of type Int
+    interface HasASizeProperty { @RO Int size; }
+    HasASizeProperty example = "Quack!";
+
+There are two fundamental relationships that define which of the above are legal vs illegal, and why:
+
+* The _is-a_ relationship defines a relationship between two types, such that if type `B` _is-a_ type `A`, then an reference of type `B` can be used anywhere that a reference to type `A` is required. The cliché example of an _is-a_ relationship in a an object-oriented language is when type `B` is a sub-class of type `A`, but that is just one of many examples of an _is-a_ relationship in Ecstasy.
+* The _assignable-to_ relationship defines a relationship between two types, such that for type `B` to be _assignable-to_ type `A`, that either (1) type `B` _is-a_ type `A`, or (2) type `B` has an `@Auto` conversion method that returns a type that _is-a_ type `A`. Just like there are no "primitive" hard-wired types in the language, there are also no compiler "hard wired" conversions; the only way that an object can be converted to a different type is for the class of that object to define a method that performs the conversion.
+
+With that information, let's review the above examples to understand why each was either legal or illegal:
+
+* The assignment `String s = Null` is illegal, because `Null` is not a `String`, and `Null` has no `@Auto` conversion method to `String`.
+* The assignment `Int n = "Hello!"` is illegal, because `String` is not an `Int`, and `String` has no `@Auto` conversion method to `Int`.
+* The statement `if (n) {...}` is illegal, because `Int` is not a `Boolean`, and `Int` has no `@Auto` conversion method to `Boolean`.
+* The assignment `Object o = Null` is legal, because `Null` _is-a_ `Object`.
+* The assignment `Enum e = Null` is legal, because `Null` _is-a_ `Enum`.
+* The assignment `HasASizeProperty example = "Hello!"` is legal, because the `String` type _is-a_ `HasASizeProperty` (by duck typing).
+
+The full definition of the _is-a_ relationship is technically complex, but we can cover 99% of its complexity in a small number of statements; for two types, `A` and `B`, type `B` _is-a_ type `A` if any of the following are true:
+
+* `A` and `B` are the same exact type;
+* `A` and `B` are both class types, and `B` is a sub-class of `A`;
+* `A` is an interface, and `B` implements or delegates an interface that _is-a_ `A`;
+* `A` is an interface, and `B` _duck-types_ that interface;
+* `A` is a mixin, and `B` is annotated by (or _incorporates_) that mixin;
+* `B` is a mixin, and it mixes _into_ a type that _is-a_ `A`
+* `A` is an union type of two types `A1` and `A2`, and `B` _is-a_ `A1` and/or `B` _is-a_ `A2`;
+* `A` is an intersection type of two types `A1` and `A2`, and `B` _is-a_ `A1` **and** `B` _is-a_ `A2`;
+* `A` is an explicitly `immutable A1`, and `B` _is-a_ `A1` **and** `B` is implicitly immutable (a `const`, `enum`, `package`, or `module`);
+* `B` is an explicitly `immutable B1`, and `B1` _is-a_ `A`;
+* `B` specifies a public/protected/private access such as `(protected B1)` and `A` does not specify an access, and `B1` _is-a_ `A`;
+* Both `A` and `B` specify a public/protected/private access on `A1` and `B1` respectively, and the level of access specified for `B` is greater than or equal to the level of access specified for `A` **and** `B1` _is-a_ `A1`;
+* `B` specifies a `struct` access and `A` does not specify an access, and the type `Struct` _is-a_ `A`;
+* Both `A` and `B` specify a `struct` access on `A1` and `B1` respectively, and `B1` _is-a_ `A1`;
+* `B` is a parameterized `B1` and `A` is not parameterized, and `B1` _is-a_ `A`;
+* `B` is a parameterized `B1` and `A` is a parameterized `A1`, and `B1` _is-a_ `A1` **and** for each parameter `Pb` of `B`, either `A` has no corresponding parameter `Pa`, or `Pa` and `Pb` are the same exact type.
+
+With each of the above rules, it is possible to prove _absolutely_ that some type `B` _is-a_ type `A`. There are are also cases in which it is possible to _weakly_ predict that some type `B` _is-a_ type `A` at compile time, even though such a prediction could turn out to be wrong at runtime. The technical reason why such a condition is permitted to exist is known as _variance_; variance occurs when the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility, so the compiler chooses to defer the remaining portion of the type compatibility check to either the link-time or the run-time. These instances of rule-bending are carved out explicitly in order to allow common and useful programming practices, TODO example
+
+    static void sort(List<Orderable> list)
+
+* `B` is a parameterized `B1` and `A` is a parameterized `A1`, and `B1` _is-a_ `A1` **and** for each parameter `Pb` of `B`, either `A` has no corresponding parameter `Pa`, or `Pa` _is-a_ `Pb` ... TODO explain co-variance and contra-variance, and consumes/produces
 
 | Prev: [Understanding classes](./lang-classes)	| Next: [Basic building blocks](./core-types)	|
 |----------------------------------------------	|----------------------------------------------	|
