@@ -110,6 +110,8 @@ The full definition of the _is-a_ relationship is technically complex, but we ca
 * `B` is a parameterized `B1` and `A` is not parameterized, and `B1` _is-a_ `A`;
 * `B` is a parameterized `B1` and `A` is a parameterized `A1`, and `B1` _is-a_ `A1` **and** for each parameter `Pb` of `B`, either `A` has no corresponding parameter `Pa`, or `Pa` and `Pb` are the same exact type.
 
+# Type Variance
+
 With each of the above rules, it is possible to prove _absolutely_ that some type `B` _is-a_ type `A`. There are are also cases in which it is possible to _weakly_ predict that some type `B` _is-a_ type `A` at compile time, even though such a prediction could turn out to be wrong at runtime. The technical reason why such a condition is permitted to exist is known as _variance_; variance occurs when the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility, so the compiler chooses to defer the remaining portion of the type compatibility check to either the link-time or the run-time. These instances of rule-bending are carved out explicitly in order to allow common and useful programming practices, TODO example
 
     static void sort(List<Orderable> list)
