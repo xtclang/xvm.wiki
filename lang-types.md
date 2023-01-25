@@ -91,9 +91,8 @@ With that information, let's review the above examples to understand why each wa
 * The assignment `Enum e = Null` is legal, because `Null` _is-a_ `Enum`.
 * The assignment `HasASizeProperty example = "Hello!"` is legal, because the `String` type _is-a_ `HasASizeProperty` (by duck typing).
 
-| :warning: WARNING          |
-|:---------------------------|
-| Technically advanced topic |
+| :warning: Advanced topic |
+|:-------------------------|
 
 The full definition of the _is-a_ relationship is technically complex, but we can cover 99% of its complexity in a small number of statements; for two types, `A` and `B`, type `B` _is-a_ type `A` if any of the following are true:
 
@@ -130,26 +129,116 @@ With each of the above rules, it is possible to prove _absolutely_ that some typ
         String find(String key) {...}
         }
 
-The interface defined a `find()` method that returned _any_ `Object`, but the class (which implemented the interface) explicitly narrowed the return type to `String`. The simple rule involved here is that variance is generally considered to be safe when _narrowing_ a return type or _widening_ a parameter type; this seems to agree with Postel's law: "Be liberal in what you accept, and conservative in what you send." Another "law" states: "Contra-variant parameters; covariant returns", which means: When narrowing a type, such as by extending a class or implementing an interface, method parameters can safely widen and return values can safely narrow.
+The interface defined a `find()` method that returned _any_ `Object`, but the class (which implemented the interface) explicitly narrowed the return type to `String`. The simple rule involved here is that variance is generally considered to be safe when _narrowing_ a return type or _widening_ a parameter type; this aligns well with Postel's law: "Be liberal in what you accept, and conservative in what you send." Another common law states: "Contra-variant parameters; covariant returns", which means: When narrowing a type, such as by extending a class or implementing an interface, method parameters can safely widen and return values can safely narrow.
 
-* **Invariance** - When a type narrows (e.g. when a class is subclassed) and the parameter and return types do not change, they are considered _invariant_.
-* **Covariance** - When a type narrows and either the parameter and/or return types narrow as well, they are considered _covariant_ (because they are varying in the same direction).
-* **Contra-variance** - When a type narrows and either the parameter and/or return types widen, they are considered _contra-variant_ (because they are varying in the opposite direction).
+* **Invariance** - When a type narrows (e.g. when a class is subclassed) and its method parameters and return types do not change, they are type _invariant_.
+* **Covariance** - When a type narrows and its method parameter and/or return types narrow as well, they are type _covariant_ (because they are varying in the same direction).
+* **Contra-variance** - When a type narrows and its method parameter and/or return types widen, they are type _contra-variant_ (because they are varying in the opposite direction).
 
-| :warning: WARNING          |
-|:---------------------------|
-| Technically advanced topic |
+| :warning: Advanced topic |
+|:-------------------------|
 
-Ecstasy defines two supporting terms to help clarify the variance rules:
+Ecstasy allows contra-variant parameters and covariant returns, and this is fully checked at compile time. Variance checks on generic types cannot be fully performed at compile time; generic types are are types that have type parameters. Ecstasy defines two terms that are used for the type variance rules on generic types:
 
  * **Consumes**: A type _consumes_ another type `T` iff it contains a method or property that consumes `T`. A method consumes `T` iff (i) it has a parameter of type `T`; (ii) it has a parameter of a type that produces `T`; or (iii) it has a return of a type that consumes `T`. A property consumes `T` iff (i) the type of the property is `T` and the property is settable; (ii) the type of the property produces `T` and the property is settable; or (iii) the type of the property consumes `T`.
  * **Produces**: A type _produces_ another type `T` iff it contains a method or property that produces `T`. A method produces `T` iff (i) it has a return of type `T`; (ii) it has a parameter of a type that consumes `T`; or (iii) it has a return of a type that produces `T`. A property produces `T` iff (i) the type of the property is `T`; (ii) the type of the property consumes `T` and the property is settable; or (iii) the type of the property produces `T`.
 
-TODO  the compiler cannot prove type incompatibility, but also cannot _absolutely_ prove type compatibility. In most cases, the compiler raises an error when it cannot prove type compatibility, but there are several common use cases in which type variance at runtime is both desirable and correct, so the compiler chooses to defer the remaining portion of the type compatibility proof until run-time (or earlier at link-time, if possible). These purposeful instances of compiler rule-bending are created to allow some common and useful programming practices, without dramatically increasing the complexity of the source code.
+Here is an example of a generic type that _produces_ the type parameter `Element`, but does not _consume_ `Element`:
 
-    static void sort(List<Orderable> list)
+    interface IndexedExtractor<Element>
+        {
+        Element getElement(Int index);
+        }
 
-* `B` is a parameterized `B1` and `A` is a parameterized `A1`, and `B1` _is-a_ `A1` **and** for each parameter `Pb` of `B`, either `A` has no corresponding parameter `Pa`, or `Pa` _is-a_ `Pb` ... TODO explain co-variance and contra-variance, and consumes/produces
+Let's consider four different possible assignments of this type, parameterized by two different values of `Element`:
+
+    // these two assignments are obviously correct;
+    // the left hand side type and right hand side type match
+    IndexedExtractor<Object> objExtractor1 = new IndexedExtractor<Object>() {...}
+    IndexedExtractor<String> strExtractor1 = new IndexedExtractor<String>() {...}
+
+    // if an extractor produces a String, and a String "is a" Object, then it is
+    // reasonable to assume that a String extractor "is a" Object extractor, and
+    // Ecstasy allows this to compile, even though it may need to add run-time
+    // checks as a result
+    IndexedExtractor<Object> objExtractor2 = strExtractor1;
+    
+    // an Object extractor is allowed to produce any Object, while a String
+    // Extractor can only produce String objects, so an IndexedExtractor<Object>
+    // does not meet the contract of the IndexedExtractor<String> type, and the
+    // compiler will reject this assignment as a type error 
+    IndexedExtractor<String> strExtractor2 = objExtractor1;
+
+In other words, when a type only _produces_ a type parameter, as illustrated in this `IndexedExtractor<Element>` example, the widening of the type parameter `Element` results in the widening of the type `IndexedExtractor<Element>`, and assignment is allowed because `IndexedExtractor<String>` _is-a_ `IndexedExtractor<Object>` -- _although only weakly so_. This is an example of type covariance, since the generic type and its type parameter both widen and narrow together.
+
+Here is an example of a type that _consumes_ the type parameter `Element`, but does not _produce_ `Element`:
+
+    interface Logger<Element>
+        {
+        public void add(Element value);
+        }
+
+Let's consider four different possible assignments of this type, parameterized by two different values of `Element`:
+
+    // these two assignments are obviously correct;
+    // the left hand side type and right hand side type match
+    Logger<Object> objLogger1 = new Logger<Object>() {...}
+    Logger<String> strLogger1 = new Logger<String>() {...}
+
+    // if there is a logger than will only log String values, and we need a
+    // reference to a logger that will log any Object, then it's obvious that
+    // a Logger<String> cannot meet the contract of the Logger<Object> type, 
+    // and the compiler will reject this assignment as a type error  
+    Logger<Object> objLogger2 = strLogger1;
+    
+    // if there is a logger that will log any Object, and a String "is a" Object,
+    // then it is reasonable to assume that a Object logger "is a" String logger,
+    // and Ecstasy allows this to compile, even though it may need to add run-time
+    // checks as a result
+    Logger<String> strLogger2 = objLogger1;
+
+In other words, when a type only _consumes_ a type parameter, as illustrated in this `Logger<Element>` example, the narrowing of the type parameter `Element` results in the widening of the type `Logger<Element>`, and assignment is allowed because `Logger<Object>` _is-a_ `Logger<String>` -- _although only weakly so_. This is an example of type contra-variance, since the generic type widens when its type parameter narrows, and vice-versa.
+
+Not coincidentally, the Ecstasy [`Array`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Array.x) class, which implements the [`List`](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/List.x) interface, has a legal _is-a_ relationship (via duck typing) with the two example interfaces above:
+
+    Array<String>            strs          = ["hello", "world"];
+    IndexedExtractor<String> strExtractor3 = strs;
+    Logger<String>           strLogger3    = strs;
+
+The `Array` type both _consumes_ **and** _produces_ the type parameter `Element`, which affects the "_is-a_" rules for type variance. Once again, let's consider four different possible assignments of the type, parameterized by two different values of `Element`:
+
+    // these two assignments are obviously correct;
+    // the left hand side type and right hand side type match
+    Array<Object> objArray1 = [1, "test", Null];
+    Array<String> strArray1 = ["hello", "world"];
+
+    // this is the big question: is an "Array of String" an "Array of Object"?
+    // after all, a String is-a Object, and an Array is-a Array, so Ecstasy 
+    // chooses to allow "Array<String> is-a Array<Object>" to be (weakly) true
+    Array<Object> objArray2 = strArray1;
+
+    // an Object array could contain anything, while a String array can only
+    // contain String objects, so an Array<Object> does not meet the contract
+    // of the Array<String> type, and the compiler will reject this assignment
+    // as a type error
+    Array<String> strArray2 = objArray1;
+
+Up until this point, all of the "weak" _is-a_ examples of type variance with generic types have been fairly straight-forward from a technical standpoint, but this `Array` example is different: It's quite simple to abuse this "weak" _is-a_ result by employing the classic cliché "cats and dogs" example:
+
+    Cat[]    cats    = [new Cat("Tabby"), new Cat("Russian Blue")];
+    Animal[] animals = cats;
+    animals += new Dog("Wolf");   // <- throws an exception!
+
+The exception itself is worth looking at:
+
+    Exception: Missing operation "+" on Array<test:Cat>
+        at run() (test.x:9)
+
+The exception tells us that the source code was in the aptly-named file "test.x" and that the exception occurred at line 9, where an attempt was made to add a `Dog` object to an `Array<Cat>`. It's not a type mismatch exception, though; instead, it's an exception that says "the compiler assumed that there would be an operator on the underlying type that could add a Dog to the array, and the actual type at runtime didn't have any such operator". In other words, the compiler purposefully allowed what it knew to be a potentially incorrect assumption, in order to support covariant generic types.
+
+Many languages, including Java and C#, are purposefully type invariant for generic types; in Java or C#, a `List<Cat>` cannot be assigned to a `List<Animal>`. Java supports a limited wild-card syntax, combinable with `super` and `extends` keywords, that in practice is nearly unusable. C# does support limited type variance _for interfaces_ by adding `in` and `out` keywords to an interface's type parameters that need to be allowed to vary; Scala supports a similar notation using `+`/`-`. After carefully evaluating the approaches used in a dozen popular languages, for the design of the Ecstasy language we chose to automatically infer type variance based on the produces/consumes rules, instead of either (i) disallowing variance or (ii) introducing a complicated explicit syntax. The Ecstasy design is based on the real-world utility of type variance to developers, the benefits of automatically inferring valid type variance, and the near-zero incidence of real-world errors caused by type variance -- even in the absence of the additional rule-based compile-time type checking that Ecstasy applies to generic types. And regarding the dogs and cats: No animals were harmed in the making of this language.
+
+The real goal in the Ecstasy design was to somehow automatically "do the right thing", without the developer actually having to stop their progress and switch gears to "[cut](https://stackoverflow.com/questions/1368166/what-is-a-difference-between-super-e-and-extends-e)-and-[paste](https://stackoverflow.com/questions/12604477/use-of-extends-and-super-in-collection-generics) from StackOverflow.com" mode, to look up the [complex rules](https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance) of [type variance](https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance) in the [language documentation](https://docs.scala-lang.org/tour/variances.html), or to try [random code incantations](https://stackoverflow.com/questions/7054842/java-generics-hell) until something actually compiles and looks-like-it-works without ever understanding the underlying technical concerns.
 
 | Prev: [Understanding classes](./lang-classes)	| Next: [Basic building blocks](./core-types)	|
 |----------------------------------------------	|----------------------------------------------	|
