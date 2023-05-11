@@ -85,13 +85,21 @@ When a reference to a service object is passed through a service boundary, the o
 
 With respect to all other services, each service executes asynchronously, concurrently, and when possible, in parallel.
 
-When a call is made to a service proxy, the service represented by the proxy creates a new fiber to execute the incoming call.
-
-All execution of Ecstasy code occurs within a fiber within an Ecstasy service; if Ecstasy code is running, it is running on a fiber as part of an Ecstasy service inside of an Ecstasy container.
-
-Within any service, at most one fiber is permitted to be executing at a time. Many fibers can exist concurrently within a service; when one fiber stops executing (or is waiting for a different service to respond), another fiber within that service may begin executing.
-
 A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to state and all mutation of state can only occur within the service that owns that state. Any attempt to access or modify state of a different service must occur by proxy.
+
+## Fibers
+
+When a call is made to a service proxy, the calling service creates a _future result_, and the service that is being called creates a new _fiber_ on which the incoming call will execute. 
+
+All execution of Ecstasy code occurs on a fiber within an Ecstasy service; if Ecstasy code is running, it is running on a fiber as part of an Ecstasy service inside of an Ecstasy container.
+
+A call to a service proxy can be either synchronous or asynchronous; a synchronous call will _block_ the calling fiber until a result is received from the called service.
+
+Within any service, at most one fiber is permitted to be actively executing code at any one time; there is no _parallel_ execution within a single service. Many fibers can exist concurrently within a service; when the currently executing fiber blocks or completes, another fiber within that service *may* begin executing.
+
+When a fiber completes, its result (return values or exception) will *complete* the future that was created within the calling service. If the caller had made a synchronous (i.e. blocking) call to the service proxy, then the fiber that made the call will receive the result and be able to continue executing from that point.
+
+A normal result from a synchronous call to a service will transfer all returned value(s) to the calling fiber. An exceptional result from a synchronous call to a service will raise an exception on the calling fiber.
 
 ## Moving on ...
 
