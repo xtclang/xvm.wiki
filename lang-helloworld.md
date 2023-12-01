@@ -47,9 +47,9 @@ To compile and run this example, you will need the compile (`xtc`) and run (`xec
 
 Assuming that this module is stored in a file `HelloWorld.x`, and that you are in a terminal/shell/command window with the current directory already configured to the location of `HelloWorld.x`, then compile the module using the following command:
 
-    xtc HelloWorld
+    xcc HelloWorld
 
-The `xtc` command will compile the `HelloWorld.x` source file to the `HelloWorld.xtc` compiled module file. (You can always specify the full name of the file; the command `xtc HelloWorld.x` will also compile it.) To run the resulting `HelloWorld.xtc` file:
+The `xcc` command will compile the `HelloWorld.x` source file to the `HelloWorld.xtc` compiled module file. (You can always specify the full name of the file; the command `xtc HelloWorld.x` will also compile it.) To run the resulting `HelloWorld.xtc` file:
 
     xec HelloWorld
                            
