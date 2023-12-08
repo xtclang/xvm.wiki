@@ -117,17 +117,14 @@ The full definition of the _is-a_ relationship is technically complex, but we ca
 
 With each of the above rules, it is possible to prove _absolutely_ that some type `B` _is-a_ type `A`. There are are also cases in which it is possible to _weakly_ prove that some type `B` _is-a_ type `A` at compile time; it is a _weak_ proof because it may actually be proven wrong at runtime. The technical reason why such a condition is permitted to exist is known as _type variance_; variance occurs when a type is permitted to vary, including (1) in a sub-class, (2) when an interface is implemented, (3) when a type is parameterized. Let's look at an example in which type variance is extremely safe:
 
-    interface Lookup
-        {
+    interface Lookup {
         Object find(String key);
-        }
+    }
 
-    class StringCache
-            implements Lookup
-        {
+    class StringCache implements Lookup {
         @Override
         String find(String key) {...}
-        }
+    }
 
 The interface defined a `find()` method that returned _any_ `Object`, but the class (which implemented the interface) explicitly narrowed the return type to `String`. The simple rule involved here is that variance is generally considered to be safe when _narrowing_ a return type or _widening_ a parameter type; this aligns well with Postel's law: "Be liberal in what you accept, and conservative in what you send." Another common law states: "Contra-variant parameters; covariant returns", which means: When narrowing a type, such as by extending a class or implementing an interface, method parameters can safely widen and return values can safely narrow.
 
@@ -145,10 +142,9 @@ Ecstasy allows contra-variant parameters and covariant returns, and this is full
 
 Here is an example of a generic type that _produces_ the type parameter `Element`, but does not _consume_ `Element`:
 
-    interface IndexedExtractor<Element>
-        {
+    interface IndexedExtractor<Element> {
         Element getElement(Int index);
-        }
+    }
 
 Let's consider four different possible assignments of this type, parameterized by two different values of `Element`:
 
@@ -173,10 +169,9 @@ In other words, when a type only _produces_ a type parameter, as illustrated in 
 
 Here is an example of a type that _consumes_ the type parameter `Element`, but does not _produce_ `Element`:
 
-    interface Logger<Element>
-        {
+    interface Logger<Element> {
         public void add(Element value);
-        }
+    }
 
 Let's consider four different possible assignments of this type, parameterized by two different values of `Element`:
 
