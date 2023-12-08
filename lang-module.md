@@ -65,9 +65,7 @@ There are two ways to name the file that contains the module declaration code:
 
 In the `MyApp` example above, note how similarly the nested package structure is to the module structure itself. There is one important difference, though: A package is often represented simply by the _presence_ of a directory. In other words, a sub-directory in a source tree implies the presence of a package of that same name. If the `util.x` package source file in the example above were deleted, then the compiler would infer the following code for the package:
 
-    package util
-        {
-        }
+    package util {}
 
 In other words, the presence -- and just the presence! -- of that sub-directory _implies_ that there is a piece of code defining the package. That's about as simple as it gets.
 
@@ -77,11 +75,10 @@ Packages are name-spaces within a module, just like directories are name-spaces 
 
 The syntax for declaring a module or a package is the same syntax as declaring a class, except the keyword `module` or `package` is used instead of `class`. The name of the module can be a qualified name, which means that it is suffixed with a domain name indicating the organization responsible for the module:
 
-    module commons.apache.org
-        {
+    module commons.apache.org {
         // all the code for the entire module
         // could be placed right here
-        }
+    }
 
 The use of the domain name as part of the qualified module name is quite purposeful; here are some intended uses for leveraging the domain name:
 
@@ -90,42 +87,21 @@ The use of the domain name as part of the qualified module name is quite purpose
 
 It is helpful to think of a module in the way that you would think of a storage drive: The module corresponds to the root of the storage, packages are like directories within that storage, and classes are like files in those directories. The analogy is flawed, but it does provide a basis for visualizing the structure of a module. For example, the following module `M` contains the package `P1` that contains the package `P2` that contains the class `C`:
 
-    module M
-        {
-        package P1
-            {
-            package P2
-                {
-                class C
-                    {
-                    }
+    module M {
+        package P1 {
+            package P2 {
+                class C {
                 }
             }
         }
+    }
 
 This guide is intended to help developers quickly get acquainted with the language, and not as an exhaustive examination of all possible syntactic variations, so we won't go into arcane `module` and `package` examples with generic type parameters, constructor parameters, and so on. For future reference, just remember that all of the bells and whistles that can be applied to classes, can also be applied to modules and packages, with only a few exceptions.
 
-There is one fundamental syntax difference, which has bitten many first-time Ecstasy programmers: No code is permitted to be outside of the module structure itself, and that means that no statements -- _not even an_ `import` _statement_ -- can occur in the module source code file before the `module` statement itself. (_NOTE: This restriction is likely to be removed._) For example, this is currently illegal:
+Modules and packages can be annotated, extend an existing class, implement interfaces, and incorporate mixins. For example, the `Database` mixin from the `oodb.xtclang.org` module is used to indicate that a module is a database schema. However, to use that mixin, the using module _mounts_ the other module into its namespace as a package, so that the name `Database` can be resolved:
 
-    import ecstasy.collections.ReverseList;     // <- error
-    module MyApp
-        {
-        // ...
-        }
-
-While this is legal:
-
-    module MyApp
-        {
-        import ecstasy.collections.ReverseList; // <- OK!
-        // ...
-        }
-
-Modules and packages can be annotated, extend an existing class, implement interfaces, and incorporate mixins. For example, the `Database` mixin from the `oodb.xtclang.org` module is used to indicate that a module is a database schema. However, to use that mixin, the using module must _mount_ the other module into its namespace as package, so that the name `Database` can be resolved:
-
-    module AddressBookDB
-            incorporates Database
-        {
+    @Database
+    module AddressBookDB {
         // mount the library "oodb.xtclang.org" into this module as "oodb"
         package oodb import oodb.xtclang.org;
 
@@ -134,9 +110,9 @@ Modules and packages can be annotated, extend an existing class, implement inter
         import oodb.Database;
 
         // ...
-        }
+    }
 
-In the above example, the package statement does create a package `oodb` within the `AddressBookDB` module, but that package is just a reference (or a _redirect_) to a different module, in the same way that a file name is used as a _mount point_ in UNIX or Linux. In other words, the `AddressBookDB` module contains an empty `oodb` package that itself acts as a reference to the `oodb.xtclang.org` module. The only two places in the Ecstasy language that allow the use of the qualified module name are in the `module` declaration statement itself, and in the `package` declaration statement when it used to specify a module to import.
+In the above example, the package statement creates a package `oodb` within the `AddressBookDB` module, but that package is just a reference (or a _redirect_) to a different module, in the same way that a file name is used as a _mount point_ in UNIX or Linux. In other words, the `AddressBookDB` module contains an empty `oodb` package that itself acts as a reference to the `oodb.xtclang.org` module. The only two places in the Ecstasy language that allow the use of the qualified module name are in the `module` declaration statement itself, and in the `package` declaration statement when it used to specify a module to import.
 
 If you remember back to that initial Ecstasy "list of axioms", one was "_The Ecstasy language provides a core "ecstasy" module, which is automatically present in every type system._" The way that works is that every module implicitly contains a package named `ecstasy`, as if the following line of code were added to each module as part of its compilation:
 
@@ -150,7 +126,7 @@ This approach to name resolution means that you can place constants, functions, 
 
 * Modules and packages are `const` classes. Objects instantiated from `const` classes are immutable, and Ecstasy automatically provides an implementation of the [Comparable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Comparable.x), [Orderable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Orderable.x), [Hashable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Hashable.x), and [Stringable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/Stringable.x) interfaces, as specified by the [Const](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Const.x) interface. Examples of other `const` classes include [String](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/String.x) and [Int](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/numbers/Int64.x) classes, which should give you some idea of what a `const` is. (We'll cover this topic in detail in a subsequent chapter.)
 
-* A module or a package is a _singleton_ class. This means that the runtime will automatically instantiate and hold on to one instance of the class, and no other instance of the class can be created. Furthermore, it means that the singleton instance is always easily available -- by its name!
+* Modules and packages are _singleton_ classes. This means that the runtime will automatically instantiate and hold on to one instance of the class, and no other instance of the class can be created. Furthermore, it means that the singleton instance is always easily available -- by its name!
 
 * In the case of a module, because all the code in the module is nested inside of the module, the name of the module is visible from any of that code. Alternatively, a reference to the current module is always available as `this:module`. Take the example of `MyApp`, introduced previously in this chapter; anywhere inside of that application, one can obtain a reference to the module in either of the following ways:
 
