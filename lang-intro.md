@@ -20,14 +20,12 @@ To illustrate this sense of familiarity, we're pretty sure that you won't need a
 
 And while there may be a few details that raise questions, there is probably nothing baffling about the Ecstasy "Hello World" example, either:
 
-    module HelloWorld
-        {
-        @Inject Console console;
-        void run()
-            {
+    module HelloWorld {
+        void run() {
+            @Inject Console console;
             console.print("Hello World!");
-            }
         }
+    }
 
 Yet this simple familiarity also hides some fundamental differences in the design of the Ecstasy execution model. It is this model that we will briefly describe here, before we proceed on to the easy aspects of the language like _syntax_ and _structure_. This fundamental model is important to lay out up front, because understanding it will make almost everything else seem obvious.
 
@@ -41,13 +39,13 @@ An Ecstasy container has a type system; all Ecstasy code running in a container 
 
 Ecstasy containers are arranged hierarchically, like directories in a file system. But unlike a file system, it is not possible to navigate from a nested container up to its parent container; a parent container is invisible and inaccessible to any of the containers nested within it. Like directories, nesting is recursive, and can be arbitrarily deep.
 
-Type systems are both _closed_ and _immutable_. Closed means that there are no dangling pointers; it is illegal for a type system to not be fully consistent with itself, and the type compositions in the type system are fully structurally _verifiable_ by the rules of the XVM. Immutable means that new code cannot be introduced within a type system on the fly; once a container is created, its type system is guaranteed to be immutable.
+Type systems are both _closed_ and _immutable_. Closed means that there are no unknown or unresolved types; it is illegal for a type system to not be fully consistent with itself, and the type compositions in the type system are fully structurally verifiable by the rules of the XVM. Immutable means that new code cannot be introduced within a type system on the fly; once a container is created, its type system is immutable.
 
-New type systems can be created on the fly, and new nested containers can be created on the fly using those new type systems. As a result, it is possible to safely introduce new code, on the fly, into a running system -- but only in the form of a new container.
+New type systems can be created on the fly, and new nested containers can be created on the fly using those new type systems. As a result, it is possible to safely introduce new code on the fly into a running system, in the form of a new container.
 
-The deliberate safety of the container model is the result of the new container having no access to its parent container, or to its runtime environment, including the machine, the OS, the network, the local storage, and so on, _unless that access is explicitly injected into the new container by its parent container_. Furthermore, all access injected into a container is injected _by interface_, such that no other reflective details exist -- even using reflection, only the members of the interface exist on the injected object.
+The design deliberately disallows each container from (1) accessing (or even knowing about) its parent container, and (ii) accessing its runtime environment, including the machine, the OS, the network, the local storage, and so on. Access to any necessary capabilities can be explicitly injected into the new container by the parent container. Capabilities are injected by interface, such that no other reflective details exist, so that even using programmatic reflection, only the members of the injected interface will be present on the injected object.
 
-Ecstasy does not have a Foreign Function Interface (FFI); this was a careful and purposeful decision. **No native code** can exist inside of an Ecstasy container. All potentially-native operations, including all OS capabilities, can only be represented within a container by injected interfaces.
+Ecstasy does not have a Foreign Function Interface (FFI); this was a careful and purposeful decision. No native code can exist inside of an Ecstasy container. Native code, including all OS capabilities, is always represented within a container via injected interfaces.
 
 Security is _the_ fundamental principle of the Ecstasy container model.
 
@@ -59,7 +57,7 @@ Ecstasy is class based; all objects are of a class, and all classes come from mo
 
 In Ecstasy, everything is an object, and everything has a type.
 
-The Ecstasy language provides a core "ecstasy" module, which is automatically present in every type system. This module contains all of the fundamental classes defined by the Ecstasy language, including integers, booleans, strings, arrays, and so on. Even the most basic types in Ecstasy are classes, and even the most basic values are objects.
+The Ecstasy language provides a core "ecstasy" module, which is automatically present in every type system. This module contains all of the fundamental classes defined by the Ecstasy language, including integers, booleans, character strings, arrays, and so on. Even the most basic types in Ecstasy are classes, and even the most basic values are objects.
 
 ## Immutability
 
@@ -67,7 +65,9 @@ Objects can be immutable. Immutable state cannot be modified.
 
 An object can be instantiated immutable, or an object can be made immutable. Once an object is immutable, it cannot be made mutable again.
 
-Immutability is an explicit part of the type system. A type knows if it is explicitly immutable. An immutable object is always of an explicitly immutable type, so it is always easy to determine if an object is mutable or immutable.
+Whether or not an object is immutable is a property of that object. Object immutability is also indicated by the type system: An immutable object will be of an immutable type.
+
+An immutable type requires each instance of that type to be immutable. (There is no corresponding concept of a mutable type that requires each instance of that type to be mutable.)
 
 ## Services
 
@@ -79,13 +79,13 @@ Each container is a service.
 
 Each service is an object, and has a class.
 
-Any object passed into a service from another service goes through a _service boundary_. The only objects that can go through a service boundary are either (i) other services, or (ii) immutable objects.
+Any object passed into a service from another service goes through a _service boundary_. The only objects that can go through a service boundary are (i) proxies to other services, and (ii) immutable objects.
 
-When a reference to a service object is passed through a service boundary, the object that appears inside the target service boundary is a service _proxy_. Any call made to a service proxy will go back out through the service boundary to the other service represented by the proxy.
+When a call is made to a service proxy, all call arguments and subsequent return values are passed through the service boundary. The XVM can pass immutable objects through the service boundary either by-reference or by-value, precisely because the objects are immutable. Services on the other hand are always passed by-proxy through the service boundary. Calls made to a service proxy always pass through the service boundary to the service represented by the proxy.
 
 With respect to all other services, each service executes asynchronously, concurrently, and when possible, in parallel.
 
-A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to state and all mutation of state can only occur within the service that owns that state. Any attempt to access or modify state of a different service must occur by proxy.
+A service represents a mutable domain of state. Mutable information can neither leave nor enter a service. All access to mutable state and all mutation of state occurs within the service that owns that state. To access or modify state that is owned by a different service, those operations occur by proxy.
 
 ## Fibers
 
@@ -97,9 +97,9 @@ A call to a service proxy can be either synchronous or asynchronous; a synchrono
 
 Within any service, at most one fiber is permitted to be actively executing code at any one time; there is no _parallel_ execution within a single service. Many fibers can exist concurrently within a service; when the currently executing fiber blocks or completes, another fiber within that service *may* begin executing.
 
-When a fiber completes, its result (return values or exception) will *complete* the future that was created within the calling service. If the caller had made a synchronous (i.e. blocking) call to the service proxy, then the fiber that made the call will receive the result and be able to continue executing from that point.
+When a fiber completes, its result (return values or exception) will *complete* the future that was created within the calling service. If the caller made a synchronous (i.e. blocking) call to the service proxy, then the fiber on the calling service that made the call will receive the result and will then be able to continue executing.
 
-A normal result from a synchronous call to a service will transfer all returned value(s) to the calling fiber. An exceptional result from a synchronous call to a service will raise an exception on the calling fiber.
+A normal result from a synchronous call to a service will transfer all returned value(s) to the calling fiber. An exceptional result from a synchronous call to a service will raise a corresponding exception on the calling fiber.
 
 ## Moving on ...
 
