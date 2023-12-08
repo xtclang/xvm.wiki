@@ -7,10 +7,10 @@ Nonetheless, all of your information is stored in files, and those files are org
 Continuing the analogy, a `module` is like the root directory on a hard drive, and a `package` is like a sub-directory. Both modules and packages are classes, but they also provide the hierarchical organization that is similar to the directory structure on a hard drive. In addition to `module` and `package`, there are six other keywords that Ecstasy uses to define classes:
 
 * `interface` - a form of an abstract class that describes a set of properties and methods; as such, it is a reusable building block for building other classes. The term "interface" here has much the same meaning as when it is used in the term _application programming interface_ (API). The use of this keyword in Ecstasy is consistent with its use in Java and C#.
-* `mixin` - a class that can be _mixed into_ another class; a class can _incorporate_ a mixin. A mixin is a re-usable building block that can be added to other classes -- even classes that weren't designed to have such functionality added to them.
-* `const` - a specialized form of a class that is immutable by the time it completes construction.
+* `mixin` - a class that can be _mixed into_ another class; a class can _incorporate_ a mixin, or can be _annotated_ by the mixin. A mixin is a re-usable building block that can be added to other classes -- even classes that weren't designed to have such functionality added to them.
+* `const` - a specialized form of a class that is immutable by the time it completes construction; `const` classes are _value types_.
 * `enum` - a `const` class that defines a list of enumerated values. The use of this keyword in Ecstasy is consistent with its use in Java and C#.
-* `service` - a class that defines a (i) new domain of mutability, which is (ii) asynchronous, (iii) concurrent, and (iv) has an explicitly manageable lifecycle. The closest analog for a service is a Web Worker in JavaScript, or a Process in Erlang.
+* `service` - a class that defines a (i) new domain of mutability, which is (ii) asynchronous, (iii) concurrent, and (iv) has an explicitly manageable lifecycle. While services in Ecstasy are often used to replace threads in lower level languages like Java or C++, the closest analog for a service is a Web Worker in JavaScript, or a Process in Erlang.
 * `class` - the catch-all used to define any class that isn't covered by the previous keywords. The use of this keyword in Ecstasy is consistent with its use in C++, Java, and C#.
 
 # Objects versus Classes
@@ -113,15 +113,13 @@ Note the addition of the `conditional` keyword: `ListMap` is defining a blueprin
 There is one more way to specify a building block, which is the `delegates` clause, seen here in the [const ChickenOrEggMapping](https://github.com/xtclang/xvm/blob/master/lib_json/src/main/x/json/mappings/ChickenOrEggMapping.x) class, shown here in full:
 
     const ChickenOrEggMapping<Serializable>(function Mapping<Serializable>() egg)
-            delegates Mapping<Serializable>(chicken)
-        {
+            delegates Mapping<Serializable>(chicken) {
         private function Mapping<Serializable>() egg;
     
-        private @Lazy Mapping<Serializable> chicken.calc()
-            {
+        private @Lazy Mapping<Serializable> chicken.calc() {
             return egg();
-            }
         }
+    }
 
 The "egg" function is provided as part of the constructor, and then the "chicken" is lazily created the first time that it is needed -- by calling the "egg" function and caching the resulting "chicken". What the `delegates` clause does, though, is incredible: It will then automatically redirects all of the calls coming into the `ChickenOrEggMapping`, and it will send them to the newly hatched `chicken`. In other words, the `delegates` clause implements an entire interface by routing all of the interface methods to another object -- and it does all that in one simple and obvious line of code. By delegating all of the `Mapping` calls to the chicken, the `ChickenOrEggMapping` acts just like a chicken, even though it was constructed with only an egg. And by delegating to a `@Lazy` property, the first such delegating call to come in, will automatically cause the chicken to be hatched from that egg!
 
@@ -133,10 +131,9 @@ Enumerations in Ecstasy are fairly straight-forward. The syntax is largely based
 
 In this example, the `Event` class is compiled as an `@Abstract const` class, and the class object for the enumeration implements [the `Enumeration` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Enumeration.x), allowing easy programmatic access to the values of the enumeration, such as iterating through all of the enumeration's values:
 
-    for (Event event : Event.values)
-        {
+    for (Event event : Event.values) {
         console.print($"event={event}");
-        }
+    }
 
 Each enumeration value is a singleton `const` class that extends the enumeration class and implements [the `Enum` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Enum.x); in the example, `Created` is a singleton `const` that extends `Event`. This allows for simple and obvious usage of enumerations, such as:
 
@@ -144,10 +141,9 @@ Each enumeration value is a singleton `const` class that extends the enumeration
 
 And:
 
-    if (event != Deleted)
-        {
+    if (event != Deleted) {
         process(event);
-        }
+    }
 
 # Class Contents
 
@@ -164,19 +160,17 @@ As stated above, the contents of a class are: type parameters, constructors, met
 
 There's a lot to explain here, and there's no simple way to explain it. Let's start by illustrating the "no `this` required" column, which is the simple part of this topic:
 
-    class Example
-        {
-        static Int addOne(Int n)
-            {
+    class Example {
+        static Int addOne(Int n) {
             return n+One;
-            }
+        }
             
         static Int One = 1;
         
         typedef String as Text;
         
         static const Point(Int x, Int y);
-        }
+    }
 
 Notice that each one of these items is unrelated to its containing class, other than happening to exist syntactically within it:
 
@@ -199,59 +193,48 @@ Breaking this down:
 
 * The form of the class is a `const`, which defines a class whose objects are immutable by the time that they complete construction.
 * The name of the class is `Point`, likely referring to a Cartesian coordinate system.
-* No explicit building blocks are used to define the class. However, all classes automatically implement [Object](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Object.x), and all `const` classes automatically implement the [Const interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Const.x), which is itself composed of [Orderable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Orderable.x), [Hashable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Hashable.x), [Comparable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Comparable.x), [Stringable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/Stringable.x), and [Cloneable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Cloneable.x).
+* No explicit building blocks are used to define the class. However, all classes automatically implement [Object](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Object.x), and all `const` classes automatically implement the [Const interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Const.x), which is itself composed of [Orderable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Orderable.x), [Hashable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/collections/Hashable.x), [Comparable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/Comparable.x), and [Stringable](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/text/Stringable.x).
 * The declaration ends with `(Int x, Int y)`, which is short-hand notation for declaring two properties and defining an initializing constructor; the long-hand equivalent may be more familiar:
 
-      const Point
-          {
+      const Point {
           Int x;
           Int y;
 
-          construct(Int x, Int y)
-              {
+          construct(Int x, Int y) {
               this.x = x;
               this.y = y;
-              }
           }
+      }
 
 We'll cover properties in greater detail in a later chapter, but the important thing to keep in mind at this point is that each property on an object is itself an object that holds (or at least provides) a value; it is not a _field_. Let's add another property that measures the area of the region from the origin `(0, 0)` to the point:
 
-    const Point(Int x, Int y)
-        {
-        Int areaFromOrigin
-            {
+    const Point(Int x, Int y) {
+        Int areaFromOrigin {
             @Override
-            Int get()
-                {
+            Int get() {
                 return x.abs() * y.abs();
-                }
             }
         }
+    }
 
 This new property whose type is `Int` and whose name is `areaFromOrigin` looks a lot like a class inside of the `Point` class -- and it is! Every read-only property automatically extends a class that implements [the `Ref` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Ref.x), and every read/write property automatically extends a class that implements [the `Var` interface](https://github.com/xtclang/xvm/blob/master/lib_ecstasy/src/main/x/ecstasy/reflect/Var.x), which itself extends the `Ref` interface. While the class that implements read-only and read/write properties is _unknowable_, it must exist -- because properties exist, and they are objects, and objects come from classes. As with the `Module` implementation code in the previous chapter, the _linker_ is responsible for automatically providing an implementation of the `Ref` and `Var` interfaces for us.
 
 The above example code is a bit too wordy, though. Fortunately, there is a short-hand syntax for defining a single method (in this case, `get`) on a property:
 
-    const Point(Int x, Int y)
-        {
-        Int areaFromOrigin.get()
-            {
-            return x.abs() * y.abs();
-            }
-        }
+    const Point(Int x, Int y) {
+        Int areaFromOrigin.get() = x.abs() * y.abs();
+    }
 
 For purposes of making an example, and without involving any cats or dogs (which seems to be a requirement for books focused on Object Oriented programming), let's introduce a sub-class that works in three-dimensional space. Before discussing the example, we do need to apologize for abusing sub-classing in this manner; if we didn't need an easy-to-explain example, we would never have done this:
 
     const Point3D(Int x, Int y, Int z)
-            extends Point(x, y)
-        {
+            extends Point(x, y) {
         @Override
-        Int areaFromOrigin.get()
-            {
+        Int areaFromOrigin.get() {
             // technically this is volume, not area
             return (x * y * z).abs();
-            }
         }
+    }
 
 There are a few important reasons for showing this example at this point:
 
@@ -259,34 +242,26 @@ There are a few important reasons for showing this example at this point:
 * To show how one constructor can delegate to another using the short-hand notation; and
 * To have an excuse to show the long-hand form of the constructor:
 
-      construct(Int x, Int y, Int z)
-          {
+      construct(Int x, Int y, Int z) {
           this.z = z;
           construct Point(x, y);
-          }
+      }
 
-There are various rules about what you can and cannot do from a constructor, and these rules are stricter in Ecstasy than in most languages. In an Ecstasy constructor, the object being instantiated does not yet exist; the `this` that the constructor has access to is not a `Point` object, but is a _structure_ that will be used to instantiate the `Point` object after the constructors are all finished. The structure contains only the fields (the raw memory storage) for the Point, so the code `this.z = z` in the constructor is not setting a property, but is simply storing the value in the structure's field in memory. Similarly, the constructor cannot call any of Point's methods on `this`, because no `Point` object exists during the constructor. We'll get into more details about constructors later on, but if you're playing around with code examples, these details will hopefully save you some frustration.
+There are various rules about what you can and cannot do from a constructor, and these rules are stricter in Ecstasy than in most languages. In an Ecstasy constructor, the object being instantiated does not yet exist; the `this` that the constructor has access to is not a `Point` object, but is a _structure_ that will be used to instantiate the `Point` object after the constructors have all finished their execution. The structure contains only the fields (the raw memory storage) for the Point, so the code `this.z = z` in the constructor is not setting a property, but is simply storing the value in the structure's field in memory. Similarly, the constructor cannot call any of Point's methods on `this`, because the `Point` object doesn't yet exist during the constructor. We'll get into more details about constructors later on, but if you're playing around with code examples, these details will hopefully save you some frustration.
 
 Methods in Ecstasy follow a syntax that is based closely on Java and C#. Continuing the `Point` example from above, let's add two methods:
 
-    void print()
-        {
+    void print() {
         @Inject Console console;
         console.print($"point={this}");
-        }
+    }
 
-    Point double()
-        {
-        return new Point(x*2, y*2);
-        }
+    Point double() = new Point(x*2, y*2);
 
 If you're paying attention, we have now created a huge mess, because `Point3D` will return a `Point` from the `double()` method. Or does it? There's a subtle detail here that needs to be explained: When the class `Point` has a method that says it takes or returns a `Point`, the compiler assumes that the method does not actually take or return an object of the exact class `Point`, but rather the method takes or returns an object of the _current_ class. So on Point3D, we need simply to add this implementation:
 
     @Override
-    Point3D double()
-        {
-        return new Point3D(x*2, y*2, z*2);
-        }
+    Point3D double() = new Point3D(x*2, y*2, z*2);
 
 This behavior is called _auto-narrowing_: The `Point` type when used in a declaration on the `Point` class will be assumed to automatically narrow on sub-classes. If that assumed behavior is wrong, then the syntax to tell the compiler that we meant the exact `Point` class (and **not** the auto-narrowing class) is to use the type `Point!`, as in, "I really mean `Point`!" And remember that the `@Override` annotation on the method is required here; to avoid common programming errors, overriding a method in Ecstasy is a conscious and explicit decision. We'll cover these topics in more depth when we get to the virtual behavior and the virtual child class topics.
 
@@ -305,39 +280,32 @@ We just introduced the concept of a virtual child class with the simple and well
 
 Instead of going into depth on this topic here, we'll just give one example to whet your appetite:
 
-    module VirtualChildExample
-        {
+    module VirtualChildExample {
         @Inject Console console;
     
-        void run()
-            {
+        void run() {
             new SuperClass().doSomething();
             new SubClass().doSomething();
-            }
+        }
     
-        class SuperClass
-            {
-            void doSomething()
-                {
+        class SuperClass {
+            void doSomething() {
                 new Child().printSomething();
-                }
-    
-            class Child(String name="superclass")
-                {
-                void printSomething()
-                    {
-                    console.print($"{name} child");
-                    }
-                }
             }
     
-        class SubClass
-                extends SuperClass
-            {
-            @Override
-            class Child(String name="subclass");
+            class Child(String name="superclass") {
+                void printSomething() {
+                    console.print($"{name} child");
+                }
             }
         }
+    
+        class SubClass
+                extends SuperClass {
+            @Override
+            class Child(String name="subclass");
+        }
+    }
 
 Look carefully at the code: Nowhere does it ever say `new SubClass.Child()`. Yet when it's run, the output indicates otherwise:
 
