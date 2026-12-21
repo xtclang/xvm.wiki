@@ -38,21 +38,21 @@ Support for injection is a fundamental component of the Ecstasy container model.
 
 Finally, we get to that one remaining line of code in the module that calls `console.print`, which is fairly self-explanatory: It prints out the String "Hello World!", using the `Console` capability that was injected into the `console` variable.
                                        
-To compile and run this example, you will need the compile (`xcc`) and run (`xec`) commands that are installed with the Ecstasy Development Kit (XDK). If you haven't already installed the XDK, download a release from [Github](https://github.com/xtclang/xvm/releases), or get the latest build from [xtclang.org](https://xtclang.org/xdk-latest.html).
+To compile and run this example, you will need the `xtc` command that is installed with the Ecstasy Development Kit (XDK): `xtc build` compiles, and `xtc run` runs. If you haven't already installed the XDK, download a release from [Github](https://github.com/xtclang/xvm/releases), or get the latest build from [xtclang.org](https://xtclang.org/xdk-latest.html).
 
 Assuming that this module is stored in a file `HelloWorld.x`, and that you are in a terminal/shell/command window with the current directory already configured to the location of `HelloWorld.x`, then compile the module using the following command:
 
-    xcc HelloWorld
+    xtc build HelloWorld
 
-The `xcc` command will compile the `HelloWorld.x` source file to the `HelloWorld.xtc` compiled module file. (You can always specify the full name of the file; the command `xcc HelloWorld.x` will also compile it.) To run the resulting `HelloWorld.xtc` file:
+The `xtc build` command will compile the `HelloWorld.x` source file to the `HelloWorld.xtc` compiled module file. (You can always specify the full name of the file; the command `xtc build HelloWorld.x` will also compile it.) To run the resulting `HelloWorld.xtc` file:
 
-    xec HelloWorld
+    xtc run HelloWorld
                            
 Which should print out:
 
     Hello World!
 
-(Again, you can always specify the full name of the file; either of the commands `xec HelloWorld.x` or `xec HelloWorld.xtc` will run it.)
+(Again, you can always specify the full name of the file; either of the commands `xtc run HelloWorld.x` or `xtc run HelloWorld.xtc` will run it.)
 
 When we run the `HelloWorld` module from the command line, as shown above, the following things happen:
       
